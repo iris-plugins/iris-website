@@ -1,13 +1,15 @@
 ---
 title: Sidebar
 description: Where a plugin's sources, commands, episodes and settings appear in the new two-page sidebar (Playlist / Browse), and a few rules for plugin authors.
-iris: 0.0.35
+iris: 0.0.41
 ---
+
+import Since from '../../../../components/Since.astro';
 
 :::note
 The two-page sidebar is available from Iris v0.0.29. For how users work with it, see [Sidebar: Playlist and Browse](/iris-website/en/guide/sidebar/). v0.0.28 and earlier have four tabs: Files, Library, Plugins and Queue.
 
-The two-page sidebar **doesn't change the plugin API**: published plugins work in the new sidebar without a rebuild; only where things are shown changes.
+When v0.0.29 introduced the two-page sidebar it **didn't change the plugin API**: plugins published then worked without a rebuild; only where things were shown changed. The preset field that picks a sidebar page, `sidebar_mode`, only changed to `browse` / `playlist` in API `0.0.2`; see [Presets](/iris-website/en/reference/presets/#layout).
 :::
 
 ## Two pages
@@ -30,7 +32,7 @@ Plugins no longer get a page of their own.
 | Episodes / parts (`playlist` in the resolved media) | Listed by the host under Up next on the Playlist page. Many episodes with number-only titles use the [number grid](#number-grid) | A 96-episode short drama, Bilibili parts |
 | Settings (the sidebar panel, `SetSidebar`) | Plugins with sources: the gear on the right of the breadcrumb opens Home / plugin name / Settings. Plugins without sources: listed under Plugin panels at the end of the Browse home page; opening one shows its panel | Quality, subtitles, default line; composition guides |
 | Account status | On that settings page | The signed-in account, sign out |
-| Connection storage (`source_provider`, such as WebDAV) | Like any other sources: one item in Locations, each connection a tab | A NAS at home |
+| Connection storage (`source_provider`, such as WebDAV) | Like any other sources: one item in Locations, each connection a tab. The add button on the home page uses `short_name`, as in Add WebDAV | A NAS at home |
 | Exclusive preset (`exclusive_sidebar`) | Both pages stay; the root of Browse is locked to that plugin | Binge mode |
 
 ### Naming sources: "Plugin name · short label"
@@ -48,6 +50,19 @@ Once a source sits inside its plugin's item, the tab doesn't need to repeat the 
 Locations that still show the full name (such as Library in older Iris releases) then still tell which plugin a source belongs to.
 
 **Don't change a source's `id`.** The host keeps records for a source under its `id`; to rename it, change only `name`.
+
+### When a source fails
+
+When loading a source fails, the plugin answers with a `SourceError`. From API `0.0.2` <Since v="0.0.41" /> it can carry an error type, `kind`, and a form field to focus, `focus_field`. The host uses them to show a status and buttons in the failing tab:
+
+| `kind` | Status | Buttons (when the source is configurable) |
+|---|---|---|
+| `network` (default) | Offline | Retry, Edit |
+| `auth` | Auth Failed | Update Credentials, Retry |
+| `config` | Config Error | Edit Settings, Retry |
+| `not_found` | Not Found | Retry, Edit |
+
+When the source isn't configurable (`configurable` is false), there is only Retry. Update Credentials and Edit open the connection's edit form in place, with the cursor in the field named by `focus_field`; for a wrong password, send `"password"`. In the Rust SDK, use `iris_plugin_sdk::source::source_error(request_id, message, kind, focus_field)`.
 
 ### Plugin action buttons
 

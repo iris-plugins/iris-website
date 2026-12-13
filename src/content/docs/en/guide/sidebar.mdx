@@ -1,7 +1,7 @@
 ---
 title: 'Sidebar: Playlist and Browse'
 description: How the two sidebar pages work. Playlist is what plays next, Browse is for finding something else. Covers the queue, locations, plugin tabs and settings, and the sidebar in narrow windows.
-iris: 0.0.35
+iris: 0.0.41
 ---
 
 :::note
@@ -90,9 +90,9 @@ Click + Add WebDAV Storage and fill in, right in the sidebar:
 | User name, password | With user name and password, fill in both; with a token, put the token in the password field. The password is stored in the system keychain (Credential Manager on Windows), not in the settings file |
 | Start in folder | Leave empty to start at the root, or enter a path such as `/Movies` |
 
-When you're done you can click Test first; on success it shows a check mark and how many items the folder has. Save & Connect tests too, then saves and opens the folder.
+When you're done you can click Test first; on success it shows that it connected and how many items the folder has. Save & Connect tests too, then saves and opens the folder.
 
-NAS boxes, Nextcloud, AList, dufs and other WebDAV servers all work. If Iris can't connect, the folder list dims and a card above it explains why and what to do next (such as "The server says the user name or password is wrong"), with buttons such as Update Password, Retry or Edit Settings.
+NAS boxes, Nextcloud, AList, dufs and other WebDAV servers all work. If Iris can't connect, the folder list dims and a card above it explains why and what to do next (such as "The server says the user name or password is wrong"), with buttons such as Update Credentials, Retry or Edit Settings.
 
 :::note
 The WebDAV dialog is currently written only in Chinese.

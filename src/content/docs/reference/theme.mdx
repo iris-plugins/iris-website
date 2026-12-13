@@ -1,7 +1,7 @@
 ---
 title: 主题
-description: plugin.json 里 theme 对象的全部字段、默认值、取值范围，以及布局推荐和 shell。
-iris: 0.0.35
+description: plugin.json 里 theme 对象的全部字段、默认值、取值范围，以及 shell 外观字段。
+iris: 0.0.41
 ---
 
 import Since from '../../../components/Since.astro';
@@ -10,14 +10,11 @@ import Since from '../../../components/Since.astro';
 
 **所有字段都是可选的。** 没写的颜色和尺寸沿用 Iris 的默认主题（深色的 Graphite）。
 
-## 前向兼容
+## 严格校验
 
-和清单顶层不同，`theme` 和 `theme.shell` 对未知内容比较宽容（Iris v0.0.14 起）：
+`theme` 和 `theme.shell` 只接受本页列出的字段 <Since v="0.0.41" />。写了不认识的字段，或者枚举字段（如 `mode`）写了不认识的值，整个清单校验失败，插件装不上。
 
-- 不认识的字段直接忽略；
-- 枚举字段（如 `mode`、`preferred_chrome_style`）写了不认识的字符串，当作没写；但写成数字、布尔值等非字符串会报错。
-
-所以你可以为以后的 Iris 版本写新字段，v0.0.14 及以后的版本会忽略它们不认识的部分。Iris v0.0.13 不在此列，它遇到任何未知字段都会拒绝。
+v0.0.14–v0.0.39 会忽略不认识的字段，所以老主题里常见的 `preferred_chrome_style`、`density`，以及 `shell` 里的 `titlebar`、`dock`、`sidebar_entries`、`viewport_drag_window`、`fit_window_to_video`、`sidebar_width`，在 v0.0.41 上都要删掉。升级步骤见[兼容性](/iris-website/plugins/overview/#兼容性)。
 
 ## 基本信息
 
@@ -86,32 +83,17 @@ import Since from '../../../components/Since.astro';
 | `corner_radius` | 0 | 0–32 | 大圆角 |
 | `corner_radius_md` | `corner_radius` × 0.65 | 0–32 | 中圆角 |
 | `corner_radius_sm` | `corner_radius` × 0.40 | 0–32 | 小圆角 |
-| `density` | `standard` | `compact` / `standard` / `comfortable` | v0.0.33 及更早：控件高度分别乘 0.90 / 1.0 / 1.12。v0.0.34 起无效 |
 
 写入的数值必须是 0–512 之间的有限数，否则主题校验失败。
 
-上面的尺寸对应「标准」[界面大小](/iris-website/guide/appearance/#界面大小)。用户选了别的档位时，Iris 按比例放大或缩小，并保证至少能放下文字。v0.0.34 起 `density` 不再影响控件高度，写了也不会报错；想要更紧凑，直接改三个高度。Windows 上标题栏的默认高度是 32。
+上面的尺寸对应「标准」[界面大小](/iris-website/guide/appearance/#界面大小)。用户选了别的档位时，Iris 按比例放大或缩小，并保证至少能放下文字。想要更紧凑，直接改三个高度。Windows 上标题栏的默认高度是 32。
 
-## 布局推荐
+## shell 外观
 
-窗口和控制栏的样式由用户决定。主题只能推荐 <Since v="0.0.31" />，Iris 会在「设置 → 外观 → 主题与字体」里显示这个推荐，用户点「应用」才生效。更早的版本在用户选「跟随主题」时直接采用。
-
-`preferred_chrome_style` 对应的推荐：
-
-| 值 | 窗口 | 控制栏 |
-|---|---|---|
-| `standard` | 标准 | 贴底 |
-| `dual_row` | 标准 | 双行 |
-| `floating` | 无边框 | 悬浮胶囊 |
-| `minimal` | 无边框 | 贴底 |
-
-## shell 布局
-
-`shell` 里有三个字段直接生效：
+窗口（标准、无边框）和控制栏（贴底、悬浮胶囊）由用户在「设置 → 外观」里选，主题不能改，也不再推荐布局 <Since v="0.0.41" />。`shell` 只调外观，选用主题后直接生效：
 
 ```json
 "theme": {
-  "preferred_chrome_style": "floating",
   "shell": {
     "hide_dividers": true,
     "dock_margin": 12,
@@ -126,16 +108,9 @@ import Since from '../../../components/Since.astro';
 | `floating_dock_max_width` | 数字 | 悬浮控制栏的最大宽度。`0` 表示通栏，其他值取 420–1600 |
 | `dock_margin` | 数字 | 悬浮控制栏四周的留白，取 0–48 |
 
-两个字段会改变推荐的布局：
+写入时的校验范围：`floating_dock_max_width` 0–4096、`dock_margin` 0–128，超出则主题校验失败；在范围内的值再截到上表的有效范围。
 
-| 字段 | 取值 | 推荐 |
-|---|---|---|
-| `titlebar` | `docked` / `overlay_hover` / `hidden` | `docked` 推荐标准窗口，另外两个推荐无边框 |
-| `dock` | `docked` / `floating_auto_hide` / `bottom_hover` / `hidden` | `floating_auto_hide` 推荐悬浮胶囊，其他值不改变推荐 |
-
-下面几个字段 v0.0.31 起不再有作用，写了也不会报错：`sidebar_entries`、`viewport_drag_window`、`fit_window_to_video`、`sidebar_width`。只有要兼顾更早的 Iris 时才需要写。
-
-写入时的校验范围：`sidebar_width` 0–1024、`floating_dock_max_width` 0–4096、`dock_margin` 0–128，超出则主题校验失败。
+想让用户一键换到某种布局，可以在同一个插件里提供[预设](/iris-website/reference/presets/)，用 `window_frame` 和 `dock_style` 指定窗口和控制栏。
 
 ## 侧栏用到的键
 
@@ -205,9 +180,8 @@ SVG 的限制：
   "corner_radius": 6,
   "dock_height": 34,
   "mono_font": "IBM Plex Mono",
-  "preferred_chrome_style": "minimal",
   "shell": { "hide_dividers": true }
 }
 ```
 
-真实可用的例子见 [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) 和 iris 仓库的 [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.35/examples/plugins)。
+真实可用的例子见 [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) 和 iris 仓库的 [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.41/examples/plugins)。

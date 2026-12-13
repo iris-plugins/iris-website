@@ -1,7 +1,7 @@
 ---
 title: Theme
-description: Every field of the theme object in plugin.json, with defaults and ranges, plus the recommended layout and shell.
-iris: 0.0.35
+description: Every field of the theme object in plugin.json, with defaults and ranges, plus the shell appearance fields.
+iris: 0.0.41
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -10,14 +10,11 @@ A theme goes in the `theme` object of `plugin.json`, and the plugin needs the `u
 
 **Every field is optional.** Colors and sizes you leave out keep the values of the Iris default theme (the dark Graphite theme).
 
-## Forward compatibility
+## Strict validation
 
-Unlike the top level of the manifest, `theme` and `theme.shell` are lenient about content they don't know (from Iris v0.0.14):
+`theme` and `theme.shell` accept only the fields listed on this page <Since v="0.0.41" />. An unknown field, or an enum field (such as `mode`) with a value Iris doesn't know, makes the whole manifest fail validation, and the plugin can't be installed.
 
-- Unknown fields are ignored.
-- An enum field (such as `mode` or `preferred_chrome_style`) with a string Iris doesn't know is treated as not set. A number, boolean or other non-string value is still an error.
-
-So you can write fields meant for later versions of Iris, and v0.0.14 and later ignore what they don't know. Iris v0.0.13 is different: it refuses any unknown field.
+v0.0.14–v0.0.39 ignore unknown fields, so older themes often still carry `preferred_chrome_style` and `density`, or `titlebar`, `dock`, `sidebar_entries`, `viewport_drag_window`, `fit_window_to_video` and `sidebar_width` inside `shell`. Remove them all for v0.0.41. For the upgrade steps, see [Compatibility](/iris-website/en/plugins/overview/#compatibility).
 
 ## Basic fields
 
@@ -86,32 +83,17 @@ Sizes are in logical pixels. Values out of range are clamped into it.
 | `corner_radius` | 0 | 0–32 | Large corner radius |
 | `corner_radius_md` | `corner_radius` × 0.65 | 0–32 | Medium corner radius |
 | `corner_radius_sm` | `corner_radius` × 0.40 | 0–32 | Small corner radius |
-| `density` | `standard` | `compact` / `standard` / `comfortable` | v0.0.33 and earlier: control heights are multiplied by 0.90 / 1.0 / 1.12. No effect from v0.0.34 |
 
 A number you write must be finite and between 0 and 512, or the theme fails validation.
 
-These sizes are for the Standard [interface size](/iris-website/en/guide/appearance/#interface-size). When the user picks another one, Iris scales them in proportion and keeps them tall enough for the text. From v0.0.34 `density` no longer changes control heights, though writing it isn't an error; for a tighter look, set the three heights yourself. On Windows the default title bar height is 32.
+These sizes are for the Standard [interface size](/iris-website/en/guide/appearance/#interface-size). When the user picks another one, Iris scales them in proportion and keeps them tall enough for the text. For a tighter look, set the three heights yourself. On Windows the default title bar height is 32.
 
-## Recommended layout
+## Shell appearance
 
-The window and control styles are the user's choice. A theme can only recommend them <Since v="0.0.31" />: Iris shows the recommendation in Settings → Appearance → Theme & Fonts, and it applies when the user clicks Apply. Earlier releases followed it directly when the user had chosen to follow the theme.
-
-What `preferred_chrome_style` recommends:
-
-| Value | Window | Controls |
-|---|---|---|
-| `standard` | Standard | Bottom Bar |
-| `dual_row` | Standard | Dual Row |
-| `floating` | Frameless | Floating |
-| `minimal` | Frameless | Bottom Bar |
-
-## Shell layout
-
-Three fields in `shell` take effect directly:
+The window (standard or frameless) and the controls (bottom bar or floating) are the user's choice in Settings → Appearance. A theme can't change them, and no longer recommends a layout <Since v="0.0.41" />. `shell` only adjusts the look, and takes effect as soon as the theme is selected:
 
 ```json
 "theme": {
-  "preferred_chrome_style": "floating",
   "shell": {
     "hide_dividers": true,
     "dock_margin": 12,
@@ -126,16 +108,9 @@ Three fields in `shell` take effect directly:
 | `floating_dock_max_width` | number | Maximum width of the floating controls. `0` means full width; other values are clamped to 420–1600 |
 | `dock_margin` | number | Space around the floating controls, clamped to 0–48 |
 
-Two fields change the recommended layout:
+The ranges checked when validating are `floating_dock_max_width` 0–4096 and `dock_margin` 0–128. A value outside them makes the theme fail validation; a value inside is then clamped to the effective range in the table above.
 
-| Field | Value | Recommendation |
-|---|---|---|
-| `titlebar` | `docked` / `overlay_hover` / `hidden` | `docked` recommends the standard window, the other two frameless |
-| `dock` | `docked` / `floating_auto_hide` / `bottom_hover` / `hidden` | `floating_auto_hide` recommends floating controls; the others change nothing |
-
-These fields have no effect from v0.0.31, though writing them isn't an error: `sidebar_entries`, `viewport_drag_window`, `fit_window_to_video` and `sidebar_width`. Set them only to support earlier releases.
-
-The ranges checked when validating are `sidebar_width` 0–1024, `floating_dock_max_width` 0–4096 and `dock_margin` 0–128. A value outside them makes the theme fail validation.
+To let users switch to a layout in one step, ship a [preset](/iris-website/en/reference/presets/) in the same plugin and set the window and controls with `window_frame` and `dock_style`.
 
 ## Keys the sidebar uses
 
@@ -205,9 +180,8 @@ If any icon breaks these rules, the whole theme fails validation and the plugin 
   "corner_radius": 6,
   "dock_height": 34,
   "mono_font": "IBM Plex Mono",
-  "preferred_chrome_style": "minimal",
   "shell": { "hide_dividers": true }
 }
 ```
 
-For real, working examples, see [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) and [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.35/examples/plugins) in the iris repository.
+For real, working examples, see [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) and [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.41/examples/plugins) in the iris repository.

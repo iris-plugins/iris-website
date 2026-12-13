@@ -1,12 +1,12 @@
 ---
 title: 清单与权限
 description: plugin.json 全部字段、取值限制和 17 项权限的说明。
-iris: 0.0.35
+iris: 0.0.41
 ---
 
 import Since from '../../../components/Since.astro';
 
-每个插件包的根目录都有一个 `plugin.json`。它是严格校验的 JSON：**顶层出现不认识的字段，整个插件会被拒绝安装**。`theme` 和 `preset` 内部是例外，见[主题参考](/iris-website/reference/theme/#前向兼容)和[工作区预设](/iris-website/reference/presets/#前向兼容)。
+每个插件包的根目录都有一个 `plugin.json`。它是严格校验的 JSON：**出现不认识的字段，整个插件会被拒绝安装**。v0.0.39 及更早的版本对 `theme` 和 `preset` 内部比较宽容，v0.0.41 起它们也一样严格，见[主题参考](/iris-website/reference/theme/#严格校验)和[工作区预设](/iris-website/reference/presets/#严格校验)。
 
 ## 最小示例
 
@@ -17,7 +17,7 @@ import Since from '../../../components/Since.astro';
   "version": "0.1.0",
   "protocol": 2,
   "abi": 2,
-  "api_version": "0.0.1",
+  "api_version": "0.0.2",
   "entry": "plugin.wasm",
   "permissions": ["ui_status"]
 }
@@ -30,7 +30,7 @@ import Since from '../../../components/Since.astro';
   "version": "0.1.0",
   "protocol": 2,
   "abi": 2,
-  "api_version": "0.0.1",
+  "api_version": "0.0.2",
   "entry": null,
   "permissions": ["ui_theme"],
   "theme": { "name": "Midnight", "window_bg": "#0F1420" }
@@ -46,7 +46,7 @@ import Since from '../../../components/Since.astro';
 | `version` | 字符串 | 是 | 版本号，单行，最多 64 字节。建议用 SemVer，如 `0.1.0` |
 | `protocol` | 数字 | 是 | 固定为 `2` |
 | `abi` | 数字 | 是 | 固定为 `2` |
-| `api_version` <Since v="0.0.27" /> | 字符串 | 是 | 插件接口版本，目前写 `"0.0.1"`。必须是 `主.次.修订` 三段，最多 32 字节。宿主按 Cargo 的 `^` 规则判断兼容；不写或不兼容时拒绝安装和加载，并提示更新插件。Rust 插件和 `iris-plugin-sdk` 的版本保持一致 |
+| `api_version` <Since v="0.0.27" /> | 字符串 | 是 | 插件接口版本，目前写 `"0.0.2"`。必须是 `主.次.修订` 三段，最多 32 字节。`0.0.x` 阶段要求和 Iris 的接口版本完全相等；不写或不兼容时拒绝安装和加载，并提示该更新插件还是 Iris。Rust 插件和 `iris-plugin-sdk` 的版本保持一致 |
 | `author` | 字符串 | 否 | 作者，最多 256 字节 |
 | `description` | 字符串 | 否 | 简介，最多 2048 字节 |
 | `entry` | 字符串或 `null` | 是 | Wasm 插件写 `"plugin.wasm"`（只能是这个值），声明式插件（只有主题或预设）写 `null`。`entry` 为 `null` 时，`theme` 和 `preset` 至少要写一个 |
@@ -62,9 +62,7 @@ import Since from '../../../components/Since.astro';
 | `subscribe_events` | 字符串数组 | 否 | 额外订阅的宿主事件：`media_closed`、`media_ended`、`seeked`、`workspace_changed`、`queue_changed`。不订阅就收不到。不能重复，最多 64 个 |
 | `settings_command_id` | 字符串 | 否 | 在插件详情页显示「插件设置」按钮，点击时执行这条命令。必须是 `commands` 里声明过的 ID |
 
-`subscribe_events` 和 `settings_command_id` 在 Iris v0.0.13 上会导致安装失败；`api_version` 和 `preset` 在 v0.0.26 及更早的版本上会导致安装失败，所以按现在的写法打包的插件需要 Iris v0.0.27 或更新版本，见[兼容性](/iris-website/plugins/overview/#兼容性)。
-
-已经移除的 `chrome` 字段会被拒绝，推荐布局改用 `theme.preferred_chrome_style`。
+清单的每一层都只接受文档列出的字段 <Since v="0.0.41" />：顶层、`theme`、`theme.shell`、`preset` 里写了不认识的字段或取值，都会拒绝安装。写 `"api_version": "0.0.2"` 的插件需要 Iris v0.0.41 或更新版本，见[兼容性](/iris-website/plugins/overview/#兼容性)。
 
 ### ID 规则
 
@@ -118,10 +116,14 @@ import Since from '../../../components/Since.astro';
 `source_provider` 用于用户可以添加多个连接的情况（比如多个 WebDAV 服务器）：
 
 ```json
-"source_provider": { "label": "WebDAV 服务器", "add_command_id": "add_server" }
+"source_provider": { "label": "WebDAV 服务器", "short_name": "WebDAV", "add_command_id": "add_server" }
 ```
 
-`label` 不能为空，`add_command_id` 必须是 `commands` 里声明过的命令。
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `label` | 是 | 提供方的名字，单行，不能为空，最多 256 字节 |
+| `short_name` <Since v="0.0.41" /> | 否 | 在位置紧凑的地方显示的短名字，比如浏览首页的「添加 WebDAV」按钮。单行，不能为空白，最多 64 字节。不写就用 `label` |
+| `add_command_id` | 是 | 用户点「添加」时执行的命令，必须是 `commands` 里声明过的 ID |
 
 ## 地址匹配
 

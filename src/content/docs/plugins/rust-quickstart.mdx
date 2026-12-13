@@ -1,7 +1,7 @@
 ---
 title: 快速开始：Rust 插件
 description: 用脚手架生成一个 Rust Wasm 插件，构建、测试、打包并装进 Iris。
-iris: 0.0.35
+iris: 0.0.41
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -11,17 +11,19 @@ import Since from '../../../components/Since.astro';
 
 <Aside type="tip" title="更快的方式：模板仓库">
 在 GitHub 上打开 [iris-plugin-template](https://github.com/iris-plugins/iris-plugin-template)，点 **Use this template** 在自己的账号下建仓库，不需要 clone iris 仓库，也不需要 Python 3.11：SDK 依赖、单测和打包脚本都已配好，推送 `v*` 标签就会自动发版。照着模板 README 改名即可。这一页讲的是从零开始的做法，适合想弄清每一步的人。
+
+模板里 `plugin.json` 的 `api_version` 如果还是 `0.0.1`，先按[从 0.0.1 升到 0.0.2](/iris-website/plugins/overview/#从-001-升到-002)改过再用。
 </Aside>
 
 ## 准备
 
-- Iris v0.0.27 或更新版本。本页按 v0.0.35 核对，下面的仓库也固定在这一版；SDK 的版本跟随插件接口，目前是 0.0.1。和更早版本的差别见[兼容性](/iris-website/plugins/overview/#兼容性)。
+- Iris v0.0.41 或更新版本。本页按 v0.0.41 核对，下面的仓库也固定在这一版；SDK 的版本跟随插件接口，目前是 0.0.2。更早的 Iris 用的是接口 0.0.1，装不上这里做出来的插件，见[兼容性](/iris-website/plugins/overview/#兼容性)。
 - [rustup](https://rustup.rs)。脚手架生成的 `rust-toolchain.toml` 固定了 Rust 1.100.0 和 `wasm32-unknown-unknown` 目标，rustup 会自动安装。
 - Python 3.11 及以上。macOS 自带的 `python3` 是 3.9，运行脚本会报 `No module named 'tomllib'`，需要另装新版（比如 `brew install python`）。
 - 一份和本页同版本的 iris 仓库，用来运行脚手架脚本：
 
   ```bash
-  git clone --branch v0.0.35 --depth 1 https://github.com/Alpenl/iris.git
+  git clone --branch v0.0.41 --depth 1 https://github.com/Alpenl/iris.git
   ```
 
 ## 步骤
@@ -39,20 +41,25 @@ import Since from '../../../components/Since.astro';
 
    ```text
    hello-iris/
-   ├── .github/workflows/release.yml   # 推送 v* 标签时自动打包并发布 Release
+   ├── .github/
+   │   ├── iris-plugin.py              # 打包脚本，和生成时的 iris 同一版
+   │   └── workflows/release.yml       # 推送 v* 标签时自动打包并发布 Release
    ├── .gitignore
    ├── Cargo.toml
    ├── plugin.json
    ├── rust-toolchain.toml
-   └── src/lib.rs
+   ├── src/lib.rs
+   └── vendor/                         # iris-plugin-sdk 和 iris-api 的源码
    ```
 
-2. 改 SDK 依赖。脚手架在 iris 仓库里运行时，会把 SDK 写成指向本地的相对路径。把 `Cargo.toml` 里这一行改成 crates.io 上的 [`iris-plugin-sdk`](https://crates.io/crates/iris-plugin-sdk)，项目才能脱离本地的 iris 仓库单独构建。SDK 的版本跟随插件接口版本（与 `plugin.json` 的 `api_version` 一致），不跟随 Iris 版本：
+2. 确认 SDK 依赖。SDK 0.0.2 还没有发布到 crates.io，脚手架把它和 `iris-api` 的源码复制进项目的 `vendor/`，`Cargo.toml` 指向这份本地副本：
 
    ```toml title="Cargo.toml"
    [dependencies]
-   iris-plugin-sdk = "0.0.1"
+   iris-plugin-sdk = { path = "vendor/iris-plugin-sdk" }
    ```
+
+   把 `vendor/` 和 `.github/` 一起提交到插件仓库，开发机和 CI 用的就是同一份源码；它们不会进安装包。等 [`iris-plugin-sdk`](https://crates.io/crates/iris-plugin-sdk) 发布 0.0.2 后，可以改成 `iris-plugin-sdk = "0.0.2"` 并删掉 `vendor/`。SDK 的版本跟随插件接口版本（与 `plugin.json` 的 `api_version` 一致），不跟随 Iris 版本。
 
 3. 运行单元测试。SDK 自带 `MockHost`，测试在本机直接跑，不需要 Iris：
 
@@ -64,7 +71,7 @@ import Since from '../../../components/Since.astro';
 4. 构建并打包。`pack` 会先用 `cargo build --release --target wasm32-unknown-unknown` 编译，再打成安装包：
 
    ```bash
-   python3 ../iris/scripts/iris-plugin.py pack .
+   python3 .github/iris-plugin.py pack .
    ```
 
    输出 `dist/yourname.hello-v0.1.0.irisplugin` 和 `dist/SHA256SUMS`。
@@ -104,7 +111,7 @@ HostEvent::Window { window, generation, body } => Ok(self
 
 - 大多数事件包在 `HostEvent::Window` 里，带着窗口 ID 和代次（generation）。`WindowMap::route` 按窗口找到状态；代次变了（比如换了一个媒体）就先调用第一个闭包重置状态。
 - `Command` 是用户执行了 `plugin.json` 里声明的命令，`Action` 是用户点了插件放在界面上的控件。两者用同一个 `id` 即可同等处理。
-- 返回的 `HostCommand` 由宿主执行。`StatusBadgeBuilder` 生成 `SetStatus` 命令（需要 `ui_status` 权限），`toast` 生成提示（需要 `notifications` 权限）。
+- 返回的 `HostCommand` 由宿主执行。`StatusBadgeBuilder` 生成 `SetStatuses` 命令（需要 `ui_status` 权限），`toast` 生成提示（需要 `notifications` 权限）。
 - 文件末尾的 `export_typed_plugin!` 生成 Wasm 导出函数，负责和宿主之间的消息编解码。
 
 ## 开发时热重载
@@ -112,7 +119,7 @@ HostEvent::Window { window, generation, body } => Ok(self
 在「设置 → 插件 → 发现」里打开「开发者模式」<Since v="0.0.30" />，再点「开发目录…」，就能直接加载一个解压的插件目录，载入时同样会弹出权限审核；之后改了代码，重新打包并在插件详情页点「热重载」即可，不用重装。
 
 ```bash
-python3 ../iris/scripts/iris-plugin.py pack . --dev-dir ./dist/dev
+python3 .github/iris-plugin.py pack . --dev-dir ./dist/dev
 ```
 
 权限和网络声明没有扩大时，热重载会保留插件的状态和凭据；扩大了则重新弹出审核框。
@@ -121,4 +128,4 @@ python3 ../iris/scripts/iris-plugin.py pack . --dev-dir ./dist/dev
 
 - 清单里每个字段的含义：[清单与权限参考](/iris-website/reference/manifest/)
 - 发给别人用：[打包与发布](/iris-website/plugins/publish/)
-- 更完整的例子：iris 仓库里的 [`examples/plugins/watch-stats`](https://github.com/Alpenl/iris/tree/v0.0.35/examples/plugins/watch-stats) 和 [`virtual-audio`](https://github.com/Alpenl/iris/tree/v0.0.35/examples/plugins/virtual-audio)，以及官方 WebDAV 插件 [`crates/iris-plugin-webdav`](https://github.com/Alpenl/iris/tree/v0.0.35/crates/iris-plugin-webdav)。
+- 更完整的例子：iris 仓库里的 [`examples/plugins/watch-stats`](https://github.com/Alpenl/iris/tree/v0.0.41/examples/plugins/watch-stats) 和 [`virtual-audio`](https://github.com/Alpenl/iris/tree/v0.0.41/examples/plugins/virtual-audio)，以及官方 WebDAV 插件 [`crates/iris-plugin-webdav`](https://github.com/Alpenl/iris/tree/v0.0.41/crates/iris-plugin-webdav)。

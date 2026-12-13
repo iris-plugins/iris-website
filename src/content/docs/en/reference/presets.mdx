@@ -1,7 +1,7 @@
 ---
 title: Workspace presets
 description: How a plugin provides workspace presets — the preset field in plugin.json, every setting it can change, the permissions it needs, and the runtime commands and events.
-iris: 0.0.35
+iris: 0.0.41
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -32,7 +32,7 @@ You can provide presets without writing code: set `entry` to `null` and write on
   "version": "0.1.0",
   "protocol": 2,
   "abi": 2,
-  "api_version": "0.0.1",
+  "api_version": "0.0.2",
   "entry": null,
   "permissions": ["ui_theme"],
   "theme": { "name": "Focus", "window_bg": "#0F1420" },
@@ -42,8 +42,9 @@ You can provide presets without writing code: set `entry` to `null` and write on
     "icon": "layers",
     "layout": {
       "theme": "self",
-      "chrome_style": "minimal",
-      "fit_window_to_video": "on",
+      "window_frame": "frameless",
+      "dock_style": "standard",
+      "fit_window_to_video": true,
       "directory_open": false
     }
   }
@@ -71,13 +72,14 @@ Every setting in `layout` and `playback` is optional. Anything you leave out kee
 
 | Field | Values | Notes |
 |---|---|---|
-| `theme` | `"self"` or a built-in theme ID | `"self"` uses this plugin's theme. It needs `ui_theme` and is ignored without it. Built-in themes: `graphite` `oled` `nord` `warm` `daylight` `paper`. `nord` and `warm` pass validation, but v0.0.35 has no colors for them and shows the default Graphite instead, so avoid them for now. Another plugin's theme can't be used |
-| `chrome_style` | `auto` / `standard` / `floating` / `dual_row` / `minimal` | Window and controls (from v0.0.31): `auto` keeps the user's layout; `standard` is Standard + Bottom Bar; `floating` is Frameless + Floating; `dual_row` is Standard + Dual Row; `minimal` is Frameless + Bottom Bar |
-| `fit_window_to_video` | `auto` / `on` / `off` | Fit window to video. From v0.0.31 `auto` means `off` |
+| `theme` | `"self"` or a built-in theme ID | `"self"` uses this plugin's theme. It needs `ui_theme` and is ignored without it. Built-in themes: `graphite` `oled` `studio` `glacier` `daylight` `paper` (written `nord` and `warm` in v0.0.39 and earlier). Another plugin's theme can't be used |
+| `window_frame` <Since v="0.0.41" /> | `standard` / `frameless` | Standard or frameless window |
+| `dock_style` <Since v="0.0.41" /> | `standard` / `floating` | Controls docked at the bottom or floating |
+| `fit_window_to_video` | boolean | Fit window to video |
 | `directory_side` | `left` / `right` | Which side the sidebar is on |
 | `directory_width` | number | Sidebar width, 160–640 |
 | `directory_open` | boolean | Whether the sidebar is open |
-| `sidebar_mode` | `files` / `sources` / `queue` / `plugins` | Which sidebar page to show. From v0.0.29 the sidebar has [two pages](/iris-website/en/guide/sidebar/): `queue` opens Playlist and the other three open Browse. Earlier versions open the Files / Library / Queue / Plugins tab |
+| `sidebar_mode` | `browse` / `playlist` | Which [sidebar page](/iris-website/en/guide/sidebar/) to show: Browse or Playlist |
 | `always_on_top` | boolean | Keep the window on top. Needs `control_playback`; ignored without it |
 | `photo_filmstrip` | boolean | Whether to show the filmstrip when viewing photos |
 | `osd_anchor` | `top_center` / `top_left` / `top_right` / `bottom_center` | Where on-screen messages appear |
@@ -145,24 +147,39 @@ In the Rust SDK, use `PresetLayoutBuilder::new().exclusive_sidebar(true)`.
 - Switching back to Default always restores the user's own settings.
 - Reset appearance (<kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>R</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd>) leaves any plugin preset.
 
-## Forward compatibility
+## Strict validation
 
-Unlike the top level of the manifest, `layout` and `playback` ignore fields they don't know, and an enum value they don't know (such as a chrome style added later) counts as not set. So you can write options meant for later versions of Iris, and the current version skips what it doesn't know.
+`preset`, `layout` and `playback` accept only the fields and values on this page <Since v="0.0.41" />. An unknown field or value means the plugin can't be installed.
+
+v0.0.39 and earlier used different spellings, which v0.0.41 refuses. Change them as follows:
+
+| Old | New |
+|---|---|
+| `chrome_style: "standard"` | `window_frame: "standard"`, `dock_style: "standard"` |
+| `chrome_style: "floating"` | `window_frame: "frameless"`, `dock_style: "floating"` |
+| `chrome_style: "minimal"` | `window_frame: "frameless"`, `dock_style: "standard"` |
+| `chrome_style: "dual_row"` | `window_frame: "standard"`, `dock_style: "standard"` (the two-row control bar is retired) |
+| `chrome_style: "auto"` | leave it out |
+| `fit_window_to_video: "on"` / `"off"` / `"auto"` | `true` / `false` / leave it out |
+| `sidebar_mode: "queue"` | `"playlist"` |
+| `sidebar_mode: "files"` / `"sources"` / `"plugins"` | `"browse"` |
+| `theme: "nord"` / `"warm"` | `"glacier"` / `"studio"` |
 
 ## Switching at runtime
 
 A Wasm plugin can also change its preset and ask to switch at runtime. Use the `iris_plugin_sdk::preset` module of the Rust SDK:
 
 ```rust
-use iris_plugin_sdk::api::{PresetChromeStyle, PresetFitWindow};
+use iris_plugin_sdk::api::{PresetDockStyle, PresetWindowFrame};
 use iris_plugin_sdk::preset::{self, PresetBuilder, PresetLayoutBuilder};
 
 let focus = PresetBuilder::new("Focus")
     .icon("layers")
     .layout(
         PresetLayoutBuilder::new()
-            .chrome_style(PresetChromeStyle::Minimal)
-            .fit_window_to_video(PresetFitWindow::On)
+            .window_frame(PresetWindowFrame::Frameless)
+            .dock_style(PresetDockStyle::Standard)
+            .fit_window_to_video(true)
             .directory_open(false),
     )
     .build();
@@ -186,7 +203,7 @@ When the plugin switches, the permission rules are stricter than when the user s
 | The preset contains | Permission needed |
 |---|---|
 | Any `playback` setting, or `always_on_top` or `window_size` | `control_playback` |
-| `theme`, `chrome_style`, `fit_window_to_video`, `osd_anchor` or `photo_filmstrip` | `ui_theme` or `control_playback` |
+| `theme`, `window_frame`, `dock_style`, `fit_window_to_video`, `osd_anchor` or `photo_filmstrip` | `ui_theme` or `control_playback` |
 | `directory_side`, `directory_width`, `directory_open` or `sidebar_mode` | `ui_sidebar` or `ui_theme` |
 | `open_source_id` | `media_source` |
 

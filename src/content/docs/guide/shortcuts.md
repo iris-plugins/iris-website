@@ -1,7 +1,7 @@
 ---
 title: 快捷键与鼠标
 description: 四套快捷键方案的完整对照表，怎么改键，以及鼠标、滚轮和触控板的用法。
-iris: 0.0.35
+iris: 0.0.41
 tableOfContents:
   maxHeadingLevel: 3
 ---
@@ -98,6 +98,22 @@ tableOfContents:
 | 缩小画面 | <kbd>-</kbd> | <kbd>-</kbd> | <kbd>-</kbd> | <kbd>-</kbd> |
 | 显示 / 隐藏缩略图条 | <kbd>G</kbd> | <kbd>G</kbd> | <kbd>G</kbd> | <kbd>G</kbd> |
 | 开始 / 暂停照片幻灯片 | <kbd>P</kbd> | <kbd>P</kbd> | <kbd>P</kbd> | <kbd>P</kbd> |
+| 随机播放照片 | <kbd>Shift</kbd><kbd>P</kbd> | <kbd>Shift</kbd><kbd>P</kbd> | <kbd>Shift</kbd><kbd>P</kbd> | <kbd>Shift</kbd><kbd>P</kbd> |
+| 照片图库 | <kbd>Shift</kbd><kbd>G</kbd> | <kbd>Shift</kbd><kbd>G</kbd> | <kbd>Shift</kbd><kbd>G</kbd> | <kbd>Shift</kbd><kbd>G</kbd> |
+| 并排比较照片 | <kbd>C</kbd> | <kbd>C</kbd> | <kbd>C</kbd> | <kbd>C</kbd> |
+| 翻页保持缩放和位置 | <kbd>K</kbd> | <kbd>K</kbd> | <kbd>K</kbd> | <kbd>K</kbd> |
+| 按住临时查看原图或全图 | <kbd>Z</kbd> | <kbd>Z</kbd> | <kbd>Z</kbd> | <kbd>Z</kbd> |
+| 照片评为 1 星 | <kbd>1</kbd> | <kbd>Mod</kbd><kbd>1</kbd> | <kbd>1</kbd> | <kbd>1</kbd> |
+| 照片评为 2 星 | <kbd>2</kbd> | <kbd>Mod</kbd><kbd>2</kbd> | <kbd>2</kbd> | <kbd>2</kbd> |
+| 照片评为 3 星 | <kbd>3</kbd> | <kbd>Mod</kbd><kbd>3</kbd> | <kbd>3</kbd> | <kbd>3</kbd> |
+| 照片评为 4 星 | <kbd>4</kbd> | <kbd>Mod</kbd><kbd>4</kbd> | <kbd>4</kbd> | <kbd>4</kbd> |
+| 照片评为 5 星 | <kbd>5</kbd> | <kbd>Mod</kbd><kbd>5</kbd> | <kbd>5</kbd> | <kbd>5</kbd> |
+| 清除照片评分 | <kbd>X</kbd> | <kbd>X</kbd> | <kbd>X</kbd> | <kbd>X</kbd> |
+| 切换照片淘汰标记 | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> |
+| 撤销照片标记 | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> |
+| 重做照片标记 | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> |
+
+v0.0.38 起才有幻灯片之后的这些键。mpv 方案里 <kbd>1</kbd> 已经用来切换原始尺寸，所以评分要加 <kbd>Mod</kbd>。
 
 ### 列表与文件
 

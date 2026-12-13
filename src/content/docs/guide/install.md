@@ -1,7 +1,7 @@
 ---
 title: 安装 Iris
 description: 下载 Iris，以及首次打开未签名安装包的方法。
-iris: 0.0.35
+iris: 0.0.41
 ---
 
 Iris 支持 macOS（Apple Silicon 和 Intel）与 Windows（x86_64）。暂不支持 Linux。
@@ -43,6 +43,8 @@ Iris 不会改动你的本地或远程媒体文件。设置、播放记录和插
 
 Iris 默认在后台检查并下载新版本，下载好后提示你重启安装。不想自动下载，到「设置 → 关于」里改成「仅提醒」或「关闭」。每个版本有什么变化，见[每个版本加了什么](/iris-website/guide/whats-new/)。
 
+macOS 上从 v0.0.41 起，Iris 用一张固定的自签证书签名。第一次更新到这类版本后，系统可能会问 Iris 能否访问钥匙串，确认是 Iris 发起的请求后可以选「始终允许」。之后用同一张证书的更新通常不会再问。
+
 装好之后，从[快速上手](/iris-website/guide/getting-started/)开始。
 
 ## 从源码构建
@@ -50,7 +52,7 @@ Iris 默认在后台检查并下载新版本，下载好后提示你重启安装
 需要 Rust 1.100.0（仓库里的 `rust-toolchain.toml` 会让 rustup 自动安装）和 libmpv。macOS 上用 `brew install mpv`；Windows 的做法见 [iris 仓库 README](https://github.com/Alpenl/iris#build-from-source)。
 
 ```bash
-git clone --branch v0.0.35 https://github.com/Alpenl/iris.git
+git clone --branch v0.0.41 https://github.com/Alpenl/iris.git
 cd iris
 cargo build --release
 ./target/release/iris

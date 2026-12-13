@@ -1,7 +1,7 @@
 ---
 title: Appearance and presets
 description: Themes, window and control styles, interface size, fonts, and workspace presets that switch a whole layout at once.
-iris: 0.0.35
+iris: 0.0.41
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -32,21 +32,20 @@ Choose the window and the controls separately, in any combination <Since v="0.0.
 | Window | What it does |
 |---|---|
 | Standard | Has a title bar |
-| Frameless | The picture fills the window. Drag the picture to move it; move the pointer to the top edge for the window buttons |
+| Frameless | The picture fills the window; drag the picture to move it. The top bar stays visible on the home screen and while the sidebar is docked. When you watch media on its own, it appears only when the pointer reaches the top edge, without moving the picture <Since v="0.0.39" /> |
 
 | Controls | What it does |
 |---|---|
 | Bottom Bar | Sits on the bottom edge, across the full width |
 | Floating | Floats over the picture, clear of the edges |
-| Dual Row | Like Bottom Bar, plus frame-step and A-B loop buttons when the window is wide enough |
 
-All three hide when you don't need them. Move the pointer to the bottom of the picture to bring them back.
+The Dual Row controls were retired in v0.0.41; if you used them, you get Bottom Bar instead. Both kinds hide when you don't need them. Move the pointer to the bottom of the picture to bring them back.
 
 ![Frameless window with floating controls](../../../../assets/shots/floating-en.webp)
 
-<kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>B</kbd> switches between Standard and Frameless.
+Click the button next to the workspace picker in the top bar, or press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>B</kbd>, to switch between Standard and Frameless. Switching to Frameless or closing a docked sidebar fits the window to the video once, removing the space the sidebar left; once you resize the window yourself, it stops adjusting.
 
-On macOS there is a blue button next to the red, yellow and green ones. It keeps the window on top.
+The pin button sits right next to the red, yellow and green buttons on macOS, and with minimize, maximize and close on Windows. Click it to keep the window on top. While the window is pinned, the button keeps showing a pin.
 
 ## Interface size
 

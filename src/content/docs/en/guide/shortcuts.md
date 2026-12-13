@@ -1,7 +1,7 @@
 ---
 title: Shortcuts and mouse
 description: The full table for all four shortcut schemes, how to rebind keys, and what the mouse, wheel and trackpad do.
-iris: 0.0.35
+iris: 0.0.41
 tableOfContents:
   maxHeadingLevel: 3
 ---
@@ -98,6 +98,22 @@ These are the same in every scheme and can't be changed:
 | Zoom Out | <kbd>-</kbd> | <kbd>-</kbd> | <kbd>-</kbd> | <kbd>-</kbd> |
 | Show / Hide Filmstrip | <kbd>G</kbd> | <kbd>G</kbd> | <kbd>G</kbd> | <kbd>G</kbd> |
 | Start / Pause Slideshow | <kbd>P</kbd> | <kbd>P</kbd> | <kbd>P</kbd> | <kbd>P</kbd> |
+| Shuffle Photos | <kbd>Shift</kbd><kbd>P</kbd> | <kbd>Shift</kbd><kbd>P</kbd> | <kbd>Shift</kbd><kbd>P</kbd> | <kbd>Shift</kbd><kbd>P</kbd> |
+| Photo Gallery | <kbd>Shift</kbd><kbd>G</kbd> | <kbd>Shift</kbd><kbd>G</kbd> | <kbd>Shift</kbd><kbd>G</kbd> | <kbd>Shift</kbd><kbd>G</kbd> |
+| Compare Photos Side by Side | <kbd>C</kbd> | <kbd>C</kbd> | <kbd>C</kbd> | <kbd>C</kbd> |
+| Keep Zoom and Position | <kbd>K</kbd> | <kbd>K</kbd> | <kbd>K</kbd> | <kbd>K</kbd> |
+| Hold for Actual Size or Fit | <kbd>Z</kbd> | <kbd>Z</kbd> | <kbd>Z</kbd> | <kbd>Z</kbd> |
+| Rate Photo 1 Star | <kbd>1</kbd> | <kbd>Mod</kbd><kbd>1</kbd> | <kbd>1</kbd> | <kbd>1</kbd> |
+| Rate Photo 2 Stars | <kbd>2</kbd> | <kbd>Mod</kbd><kbd>2</kbd> | <kbd>2</kbd> | <kbd>2</kbd> |
+| Rate Photo 3 Stars | <kbd>3</kbd> | <kbd>Mod</kbd><kbd>3</kbd> | <kbd>3</kbd> | <kbd>3</kbd> |
+| Rate Photo 4 Stars | <kbd>4</kbd> | <kbd>Mod</kbd><kbd>4</kbd> | <kbd>4</kbd> | <kbd>4</kbd> |
+| Rate Photo 5 Stars | <kbd>5</kbd> | <kbd>Mod</kbd><kbd>5</kbd> | <kbd>5</kbd> | <kbd>5</kbd> |
+| Clear Photo Rating | <kbd>X</kbd> | <kbd>X</kbd> | <kbd>X</kbd> | <kbd>X</kbd> |
+| Toggle Photo Rejection | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> |
+| Undo Photo Mark | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> |
+| Redo Photo Mark | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> |
+
+The keys after the slideshow are new in v0.0.38. mpv Classic already uses <kbd>1</kbd> for actual size, so its ratings add <kbd>Mod</kbd>.
 
 ### Files and library
 

@@ -1,7 +1,7 @@
 ---
 title: Install and manage plugins
 description: Install plugins from the community directory, GitHub or a local package, review permissions, and manage updates.
-iris: 0.0.35
+iris: 0.0.41
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -46,6 +46,12 @@ A SHA-256 match only shows that you got the file the publisher uploaded. It does
 
 For what each permission means, see the [manifest and permissions reference](/iris-website/en/reference/manifest/#permissions).
 
+## Plugin versions and Iris versions
+
+Each plugin states which version of the plugin API it was written for. Iris v0.0.41 moved the plugin API to 0.0.2 <Since v="0.0.41" />, and plugins built for the old API, 0.0.1, don't run on v0.0.41. One that is already installed still appears on the Installed tab but doesn't start, and its detail page says its plugin API version is too old. In the community directory such an entry shows a "Plugin needs update" badge instead of an install button, and installing it from GitHub or a local package is refused too.
+
+When that happens, wait for the plugin's author to release a version for the new API, then check for updates on the detail page. A plugin with automatic updates on switches to the new version once it is released.
+
 ## Manage installed plugins
 
 Click a plugin on the Installed tab to open its detail page. There you can:
@@ -64,8 +70,6 @@ The Permissions tab groups the permissions held by all installed plugins by cate
 After installing a theme plugin, choose it in Settings → Appearance → Theme & Fonts.
 
 Themes change only colors, sizes, fonts and icons <Since v="0.0.31" />. You choose the window and control styles yourself under Window & Controls on the same page, and changing themes doesn't touch them.
-
-Some themes recommend a layout. Iris then shows a hint such as "Slate recommends: Frameless · Floating". Click Apply to use it, or ignore it and keep what you have.
 
 If a theme makes the UI unusable, press <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>R</kbd> (<kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd> on Windows) to restore the default appearance. This also switches back to the default theme.
 

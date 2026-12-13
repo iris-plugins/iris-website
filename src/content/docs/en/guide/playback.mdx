@@ -1,7 +1,7 @@
 ---
 title: Play video and audio
-description: Seeking, speed, chapters, loops, playback modes, time markers, screenshots, picture adjustments and media info.
-iris: 0.0.35
+description: Seeking, speed, chapters, loops, playback modes, skipping intros and outros, time markers, screenshots, picture adjustments and media info.
+iris: 0.0.41
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -60,6 +60,15 @@ Iris remembers where you stopped in each file and continues from there, for loca
 - To stop remembering: turn off Resume Playback in Settings → Playback.
 - To clear one file: right-click it under Continue Watching and choose Reset Playback Progress.
 - To leave no trace for a while: turn on [privacy mode](/iris-website/en/guide/privacy/#privacy-mode).
+
+## Skip intros and outros
+
+<Since v="0.0.38" /> Episodes in the same folder usually have intros and outros of the same length. Open one local video from the folder, then enter the seconds under Skip Intro and Outro by Folder in Settings → Playback → Video. Every video in that folder then skips them.
+
+- **Skip Intro**: the next time a video opens, it starts after the intro. If its resume point is later than the intro, the resume point wins.
+- **Skip Outro**: when playback reaches the outro, the episode counts as finished, and Iris stops or plays the next one according to the [playback mode](#when-a-file-ends).
+
+Set 0 to turn it off. You can still rewind into the intro or seek into the credits yourself. In [privacy mode](/iris-website/en/guide/privacy/#privacy-mode) the setting has no effect and can't be changed.
 
 ## Screenshots
 

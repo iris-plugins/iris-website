@@ -1,7 +1,7 @@
 ---
 title: Data, privacy and backup
 description: What Iris keeps on your computer, when it uses the network, and how to use privacy mode, clear history and back up settings.
-iris: 0.0.35
+iris: 0.0.41
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -27,7 +27,9 @@ Turn it on with <kbd>⌘</kbd><kbd>⇧</kbd><kbd>N</kbd> / <kbd>Ctrl</kbd><kbd>S
 
 - doesn't record recent files or playback positions;
 - hides history on the welcome screen and in the sidebar;
-- clears its entries from the system taskbar and recent documents.
+- clears its entries from the system taskbar and recent documents;
+- hides photo ratings, color labels and rejects, and doesn't let you change them or copy photos <Since v="0.0.38" />;
+- pauses [skipping intros and outros by folder](/iris-website/en/guide/playback/#skip-intros-and-outros) <Since v="0.0.38" />.
 
 Your earlier records are kept and come back when you turn it off. The queue also returns to what it was before, and temporary changes are dropped <Since v="0.0.35" />.
 
@@ -52,6 +54,10 @@ Click Export Backup in Settings → General → Data & Backup, then Import Backu
 
 Importing replaces what you have for those items. If any step fails, Iris puts the original files back and tells you which part didn't work. Backups from v0.0.11 can be imported too; Iris first says what it will skip.
 
+If Iris quits in the middle of an import, the next launch first tries to put your settings, shortcuts, bookmarks and presets back the way they were before the import <Since v="0.0.38" />. If that can't be done safely, Iris keeps the files as they are, stops starting up and explains why.
+
+Importing a full backup file as a shortcuts file leaves your shortcuts unchanged <Since v="0.0.41" />.
+
 ## Where files are
 
 | Platform | Data | Passwords | Log |
@@ -68,7 +74,8 @@ The main files in the data folder:
 | `keymap.json` | Shortcuts |
 | `locations.json` | Bookmarks |
 | `queue.json` | The play queue |
-| `annotations.json` | Time markers, ratings and color labels |
+| `annotations.json` | Time markers, and photo ratings, color labels and rejects |
+| `folder-skips.json` | Seconds to skip at the start and end, per folder |
 | `records.tsv`, `recent.tsv` | Favorites, resume positions and recent items |
 | `plugins-v2/`, `plugin-v2-state/` | Installed plugins and their settings |
 

@@ -1,7 +1,7 @@
 ---
 title: What each release added
-description: New features, improvements and notable fixes in every Iris release from v0.0.7 to v0.0.35.
-iris: 0.0.35
+description: New features, improvements and notable fixes in every Iris release from v0.0.7 to v0.0.41.
+iris: 0.0.41
 tableOfContents:
   minHeadingLevel: 2
   maxHeadingLevel: 2
@@ -10,6 +10,70 @@ tableOfContents:
 A few lines per release on what changes for you. For the full technical list, see [GitHub Releases](https://github.com/Alpenl/iris/releases). For plugin API changes, see [Versions and changes](/iris-website/en/reference/versions/).
 
 Iris checks for updates by itself. You can also check in Settings → About, or [download the installer](/iris-website/en/guide/install/) and install over the old version. Your settings and history stay.
+
+## v0.0.41
+
+2026-12-13 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.41)
+
+v0.0.40 was never published, so you can update straight from v0.0.39.
+
+**Plugins need updates**
+
+Iris's plugin API moves to 0.0.2. Plugins and themes built for the old API work again only once their authors release new versions; installed ones still appear on the Installed tab but don't run. See [Plugin versions and Iris versions](/iris-website/en/guide/plugins/#plugin-versions-and-iris-versions). The WebDAV and composition-guide plugins that come with Iris are already updated. Plugin authors, see [Upgrading from 0.0.1 to 0.0.2](/iris-website/en/plugins/overview/#upgrading-from-001-to-002).
+
+**Photos and playback**
+
+- Supported local photos open in Iris's own viewer by default: a preview first, then the detail. For a format, size or color profile it doesn't support, Iris uses mpv instead.
+- Switching to mpv keeps rotation, mirroring and privacy choices. Changing shortcut schemes keeps your custom navigation keys, so turning the page no longer rates a photo by mistake.
+- Frameless windows fit the video even when its size arrives late. Resizing the window yourself cancels the pending adjustment.
+
+**Controls and plugins**
+
+- Narrow windows move plugin buttons into the More menu. Short windows scroll the form field you're filling into view.
+- Switching sign-in methods in the WebDAV form keeps what you typed and clears outdated connection results. Testing a connection again no longer blocks saving.
+- A plugin update waits until no window is still playing from that plugin before replacing it.
+
+**Settings and updates**
+
+- The Dual Row controls are retired; if you used them, you get Bottom Bar instead.
+- If a preset can't be read, Iris keeps the original file, loads the other presets as usual and doesn't export an incomplete backup.
+- Importing a full backup as a shortcuts file leaves your shortcuts unchanged.
+- Iris checks the downloaded app again before installing an update. On macOS, the first update to this release may ask for keychain access; see [Updates](/iris-website/en/guide/install/#updates).
+
+## v0.0.39
+
+2026-12-13 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.39)
+
+- The button next to the workspace picker switches between standard and frameless windows. The top bar shows in full on the home screen and while the sidebar is docked; when you watch media on its own, it appears only when the pointer reaches the top, without moving the picture.
+- Switching to frameless or closing a docked sidebar fits the window to the video once, removing the space the sidebar left. Your Fit Window to Video setting is unchanged.
+- In narrow windows the sidebar opens as a drawer, and opening or closing it leaves the window size alone.
+- The sidebar button is on the same side of the top bar in both window modes.
+
+## v0.0.38
+
+2026-12-13 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.38)
+
+v0.0.36 and v0.0.37 were never published, so you can update straight from v0.0.35. This release is mostly about [viewing photos](/iris-website/en/guide/photos/).
+
+**Browse and compare**
+
+- <kbd>Shift</kbd><kbd>G</kbd> opens the photo gallery. Press Enter or double-click to open a photo, and <kbd>Esc</kbd> to go back to where you were.
+- The arrow keys move between photos only, without jumping into videos; <kbd>Page Up</kbd> <kbd>Page Down</kbd> include other media. <kbd>Shift</kbd><kbd>P</kbd> plays a shuffled slideshow.
+- Double-click a detail for a 1:1 view. Click the zoom percentage to pick a scale or fit a long image to the window width. Transparent images can have a dark, light or checkerboard background.
+- <kbd>C</kbd> compares two photos from the same folder side by side, zooming and panning both together. Hold <kbd>Z</kbd> to peek at 1:1 or the whole photo, and press <kbd>K</kbd> to keep zoom and position between photos.
+- GIF, APNG and animated WebP loop on their own; Space pauses them. Supported RAW and JPEG XL files can be previewed.
+
+**Pick and copy**
+
+- <kbd>1</kbd>–<kbd>5</kbd> rate a photo, <kbd>X</kbd> clears the rating and <kbd>Shift</kbd><kbd>X</kbd> marks it as rejected, with undo and redo. Marks stay in Iris and never change the originals.
+- <kbd>I</kbd> opens the info panel, where you can filter by rating or color label and hide rejects. Right-click to copy the image or the file, or copy all the filtered originals to a folder.
+
+**Playback and more**
+
+- [Skip intros and outros by folder](/iris-website/en/guide/playback/#skip-intros-and-outros). Thanks to [309316640](https://github.com/309316640) for the suggestion ([#250](https://github.com/Alpenl/iris/issues/250)).
+- Rapid clicks and drags on the timeline go to the last place you chose.
+- If Iris quits during a backup import, the next launch tries to restore your previous settings; see [Back up](/iris-website/en/guide/privacy/#back-up-or-move-to-another-computer).
+- On macOS and Windows, the always-on-top button matches the window buttons next to it.
 
 ## v0.0.35
 

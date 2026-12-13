@@ -1,7 +1,7 @@
 ---
 title: 工作区预设
 description: 插件怎样提供工作区预设：plugin.json 里的 preset 字段、全部可调项、权限要求，以及运行时的命令和事件。
-iris: 0.0.35
+iris: 0.0.41
 ---
 
 import Since from '../../../components/Since.astro';
@@ -32,7 +32,7 @@ import Since from '../../../components/Since.astro';
   "version": "0.1.0",
   "protocol": 2,
   "abi": 2,
-  "api_version": "0.0.1",
+  "api_version": "0.0.2",
   "entry": null,
   "permissions": ["ui_theme"],
   "theme": { "name": "Focus", "window_bg": "#0F1420" },
@@ -42,8 +42,9 @@ import Since from '../../../components/Since.astro';
     "icon": "layers",
     "layout": {
       "theme": "self",
-      "chrome_style": "minimal",
-      "fit_window_to_video": "on",
+      "window_frame": "frameless",
+      "dock_style": "standard",
+      "fit_window_to_video": true,
       "directory_open": false
     }
   }
@@ -71,13 +72,14 @@ import Since from '../../../components/Since.astro';
 
 | 字段 | 取值 | 说明 |
 |---|---|---|
-| `theme` | `"self"` 或内置主题 ID | `"self"` 用本插件的主题，需要 `ui_theme` 权限，没有就忽略。内置主题：`graphite` `oled` `nord` `warm` `daylight` `paper`。`nord` 和 `warm` 能通过校验，但 v0.0.35 没有对应的配色，会显示成默认的石墨模块，先不要用。不能引用其他插件的主题 |
-| `chrome_style` | `auto` / `standard` / `floating` / `dual_row` / `minimal` | 窗口和控制栏（v0.0.31 起）：`auto` 保持用户现在的布局；`standard` 标准窗口 + 贴底；`floating` 无边框 + 悬浮胶囊；`dual_row` 标准窗口 + 双行；`minimal` 无边框 + 贴底 |
-| `fit_window_to_video` | `auto` / `on` / `off` | 窗口贴合视频。v0.0.31 起 `auto` 等于 `off` |
+| `theme` | `"self"` 或内置主题 ID | `"self"` 用本插件的主题，需要 `ui_theme` 权限，没有就忽略。内置主题：`graphite` `oled` `studio` `glacier` `daylight` `paper`（v0.0.39 及更早写作 `nord`、`warm`）。不能引用其他插件的主题 |
+| `window_frame` <Since v="0.0.41" /> | `standard` / `frameless` | 标准窗口或无边框窗口 |
+| `dock_style` <Since v="0.0.41" /> | `standard` / `floating` | 控制栏贴底或悬浮胶囊 |
+| `fit_window_to_video` | 布尔 | 窗口贴合视频 |
 | `directory_side` | `left` / `right` | 侧栏在左边还是右边 |
 | `directory_width` | 数字 | 侧栏宽度，取 160–640 |
 | `directory_open` | 布尔 | 侧栏是否展开 |
-| `sidebar_mode` | `files` / `sources` / `queue` / `plugins` | 侧栏显示哪一页。v0.0.29 起侧栏改为[两页](/iris-website/guide/sidebar/)，`queue` 打开「播放列表」，其余三个值都打开「浏览」；更早的版本分别打开文件 / 媒体库 / 队列 / 插件标签 |
+| `sidebar_mode` | `browse` / `playlist` | 侧栏显示[哪一页](/iris-website/guide/sidebar/)：「浏览」或「播放列表」 |
 | `always_on_top` | 布尔 | 窗口置顶。需要 `control_playback` 权限，没有就忽略 |
 | `photo_filmstrip` | 布尔 | 看图时是否显示底部胶片条 |
 | `osd_anchor` | `top_center` / `top_left` / `top_right` / `bottom_center` | 画面提示文字的位置 |
@@ -145,24 +147,39 @@ Rust SDK 里用 `PresetLayoutBuilder::new().exclusive_sidebar(true)`。
 - 切回「默认工作区」，总是恢复用户自己的设置。
 - 恢复默认外观（<kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>R</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd>）会退出插件的预设。
 
-## 前向兼容
+## 严格校验
 
-和清单顶层不同，`layout` 和 `playback` 里不认识的字段会被忽略，不认识的枚举值（比如以后新增的界面样式）当作没写。所以可以为以后的 Iris 版本写新选项，当前版本会跳过它不认识的部分。
+`preset`、`layout` 和 `playback` 只接受本页列出的字段和取值 <Since v="0.0.41" />，写了不认识的字段或取值，插件装不上。
+
+v0.0.39 及更早用的是另一套写法，在 v0.0.41 上会被拒绝，要按下表改：
+
+| 旧写法 | 新写法 |
+|---|---|
+| `chrome_style: "standard"` | `window_frame: "standard"`，`dock_style: "standard"` |
+| `chrome_style: "floating"` | `window_frame: "frameless"`，`dock_style: "floating"` |
+| `chrome_style: "minimal"` | `window_frame: "frameless"`，`dock_style: "standard"` |
+| `chrome_style: "dual_row"` | `window_frame: "standard"`，`dock_style: "standard"`（双行控制栏已取消） |
+| `chrome_style: "auto"` | 不写 |
+| `fit_window_to_video: "on"` / `"off"` / `"auto"` | `true` / `false` / 不写 |
+| `sidebar_mode: "queue"` | `"playlist"` |
+| `sidebar_mode: "files"` / `"sources"` / `"plugins"` | `"browse"` |
+| `theme: "nord"` / `"warm"` | `"glacier"` / `"studio"` |
 
 ## 运行时切换
 
 Wasm 插件还可以在运行时改预设、请求切换。用 Rust SDK 的 `iris_plugin_sdk::preset` 模块：
 
 ```rust
-use iris_plugin_sdk::api::{PresetChromeStyle, PresetFitWindow};
+use iris_plugin_sdk::api::{PresetDockStyle, PresetWindowFrame};
 use iris_plugin_sdk::preset::{self, PresetBuilder, PresetLayoutBuilder};
 
 let focus = PresetBuilder::new("专注")
     .icon("layers")
     .layout(
         PresetLayoutBuilder::new()
-            .chrome_style(PresetChromeStyle::Minimal)
-            .fit_window_to_video(PresetFitWindow::On)
+            .window_frame(PresetWindowFrame::Frameless)
+            .dock_style(PresetDockStyle::Standard)
+            .fit_window_to_video(true)
             .directory_open(false),
     )
     .build();
@@ -186,7 +203,7 @@ let cmds = vec![
 | 预设包含 | 需要的权限 |
 |---|---|
 | 任何 `playback` 项，或 `always_on_top`、`window_size` | `control_playback` |
-| `theme`、`chrome_style`、`fit_window_to_video`、`osd_anchor`、`photo_filmstrip` | `ui_theme` 或 `control_playback` |
+| `theme`、`window_frame`、`dock_style`、`fit_window_to_video`、`osd_anchor`、`photo_filmstrip` | `ui_theme` 或 `control_playback` |
 | `directory_side`、`directory_width`、`directory_open`、`sidebar_mode` | `ui_sidebar` 或 `ui_theme` |
 | `open_source_id` | `media_source` |
 
