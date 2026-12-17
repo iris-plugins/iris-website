@@ -1,10 +1,10 @@
 ---
 title: Manifest and permissions
-description: Every plugin.json field, its limits, and the 17 permissions.
-iris: 0.0.26
+description: Every plugin.json field, its limits, and the 19 permissions.
+iris: 0.0.43
 ---
 
-Every plugin package has a `plugin.json` at its root. It is strictly checked JSON: **if the top level has a field Iris doesn't know, the whole plugin is refused**. The insides of `theme` and `presets` are the exceptions; see the [theme reference](/iris-website/en/reference/theme/#forward-compatibility) and [Workspace presets](/iris-website/en/reference/presets/#forward-compatibility).
+Unknown fields are rejected, including nested theme and preset keys.
 
 ## Minimal examples
 
@@ -15,6 +15,7 @@ Every plugin package has a `plugin.json` at its root. It is strictly checked JSO
   "version": "0.1.0",
   "protocol": 2,
   "abi": 2,
+  "api_version": "0.0.3",
   "entry": "plugin.wasm",
   "permissions": ["ui_status"]
 }
@@ -27,6 +28,7 @@ Every plugin package has a `plugin.json` at its root. It is strictly checked JSO
   "version": "0.1.0",
   "protocol": 2,
   "abi": 2,
+  "api_version": "0.0.3",
   "entry": null,
   "permissions": ["ui_theme"],
   "theme": { "name": "Midnight", "window_bg": "#0F1420" }
@@ -41,23 +43,24 @@ Every plugin package has a `plugin.json` at its root. It is strictly checked JSO
 | `name` | string | yes | Display name: one line, not empty, at most 256 bytes |
 | `version` | string | yes | Version: one line, at most 64 bytes. SemVer such as `0.1.0` is recommended |
 | `protocol` | number | yes | Always `2` |
+| `api_version` | string | yes | `0.0.3` for Iris v0.0.43 |
 | `abi` | number | yes | Always `2` |
 | `author` | string | no | Author, at most 256 bytes |
 | `description` | string | no | Summary, at most 2048 bytes |
-| `entry` | string or `null` | yes | `"plugin.wasm"` for a Wasm plugin (no other value is allowed), `null` for a declarative plugin (theme or presets only). When `entry` is `null`, at least one of `theme` and `presets` must be present |
+| `entry` | string or `null` | yes | `"plugin.wasm"` for a Wasm plugin (no other value is allowed), `null` for a declarative plugin (theme or presets only). When `entry` is `null`, at least one of `theme` and `preset` must be present |
 | `permissions` | array of strings | no | Requested permissions; see [Permissions](#permissions). No duplicates |
 | `network` | object | no | What the plugin may reach on the network; see [Network](#network) |
 | `commands` | array | no | Commands; see [Commands](#commands). At most 256 |
 | `sources` | array | no | Data sources; see [Sources](#sources). Only useful with the `media_source` permission. At most 256 |
 | `source_provider` | object | no | A data source the user can add connections to; see [Sources](#sources) |
 | `theme` | object | no | A theme; see the [theme reference](/iris-website/en/reference/theme/). Needs the `ui_theme` permission |
-| `presets` | array | no | Workspace presets; see [Workspace presets](/iris-website/en/reference/presets/). At most 16. Supported from Iris v0.0.23 |
+| `preset` | object | no | One workspace preset |
 | `url_patterns` | array of strings | no | Web page addresses a `url_resolver` plugin can handle; see [URL patterns](#url-patterns). At most 64 |
 | `sensitive_keys` | array of strings | no | Sensitive parameter names specific to the plugin (such as cookie names). The host masks their values in logs. At most 64, each 3–128 bytes, only letters, digits, `_` and `-`, deduplicated without regard to case |
 | `subscribe_events` | array of strings | no | Extra host events to receive: `media_closed`, `media_ended`, `seeked`, `workspace_changed`, `queue_changed`. Without subscribing, the plugin doesn't get them. No duplicates, at most 64 |
 | `settings_command_id` | string | no | Shows a Settings button on the plugin's detail page that runs this command. Must be an ID declared in `commands` |
 
-`subscribe_events` and `settings_command_id` make the install fail on Iris v0.0.13, and `presets` makes it fail on every version before v0.0.23. See [Compatibility](/iris-website/en/plugins/overview/#compatibility).
+See the [complete manifest schema](https://github.com/Alpenl/iris/blob/v0.0.43/crates/iris-api/src/v2/manifest.rs).
 
 The removed `chrome` field is refused. Use `theme.preferred_chrome_style` for the chrome style instead.
 
@@ -180,6 +183,8 @@ For local network services such as a NAS, the plugin asks the user to confirm th
 | `ui_theme` | Providing a theme and changing it at runtime | |
 | `net_http` | HTTP/HTTPS requests | Permission for a destination (see [Network](#network)) |
 | `net_ws` | WebSocket connections | Same as above |
+| `read_chapters` | Read chapters | No access to paths |
+| `subtitle_translate` | Translate subtitles | Requires `subtitle_transfer`, excludes direct networking |
 | `net_tcp` | Raw TCP / TLS connections | Same as above |
 
 Writing logs with the `Log` command needs no permission. The host limits it to 20 lines per second and redacts it like all other logs.

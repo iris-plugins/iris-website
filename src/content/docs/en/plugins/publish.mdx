@@ -1,7 +1,7 @@
 ---
 title: Package and publish
 description: Publish a plugin on GitHub Releases so users can install and update it with owner/repo, and submit it to the community directory.
-iris: 0.0.26
+iris: 0.0.43
 ---
 
 The easiest way for users to install a plugin is to type your GitHub repository into Iris. For that, the repository's GitHub Release needs two files: the `.irisplugin` package and `SHA256SUMS`.
@@ -105,7 +105,8 @@ Iris releases so far only show directory entries from the iris-plugins organizat
   "author": "Your Name",
   "tags": ["theme", "dark"],
   "homepage": "https://github.com/yourname/iris-plugin-midnight",
-  "min_iris_version": "0.0.16",
+  "api_version": "0.0.3",
+  "min_iris_version": "0.0.43",
   "permissions_hint": ["ui_theme"]
 }
 ```
@@ -117,4 +118,4 @@ Iris releases so far only show directory entries from the iris-plugins organizat
 - `min_iris_version` (optional): Iris releases below it can't install the plugin. See [Setting the minimum version](/iris-website/en/plugins/overview/#setting-the-minimum-version).
 - `permissions_hint` is only a hint while browsing. The real permissions are the ones in the package's `plugin.json`, shown in the review dialog.
 
-Iris v0.0.26 reads the directory from [`examples/registry.json`](https://github.com/Alpenl/iris/blob/main/examples/registry.json) in the iris repository. For every field and its length limits, see the [community directory spec](https://github.com/Alpenl/iris/blob/v0.0.26/docs/PLUGIN_REGISTRY.md).
+See the [live registry](https://github.com/iris-plugins/.github/blob/main/registry.json).
