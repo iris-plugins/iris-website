@@ -1,10 +1,9 @@
 ---
 title: 主题
-description: plugin.json 里 theme 对象的全部字段、默认值、取值范围，以及界面样式和 shell 布局。
-iris: 0.0.26
+description: Iris 主题的配色、字体、尺寸、图标与布局设置。
+iris: 0.0.43
 ---
 
-import Since from '../../../components/Since.astro';
 
 主题写在 `plugin.json` 的 `theme` 对象里，插件需要 `ui_theme` 权限。Wasm 插件也可以在运行时用 `SetTheme` 命令替换或清除自己的主题。
 
@@ -12,12 +11,7 @@ import Since from '../../../components/Since.astro';
 
 ## 前向兼容
 
-和清单顶层不同，`theme` 和 `theme.shell` 对未知内容比较宽容（Iris v0.0.14 起）：
-
-- 不认识的字段直接忽略；
-- 枚举字段（如 `mode`、`preferred_chrome_style`）写了不认识的字符串，当作没写；但写成数字、布尔值等非字符串会报错。
-
-所以你可以为以后的 Iris 版本写新字段，v0.0.14 及以后的版本会忽略它们不认识的部分。Iris v0.0.13 不在此列，它遇到任何未知字段都会拒绝。
+Iris v0.0.43 对嵌套对象也会拒绝未知字段和非法枚举值。请声明 API `0.0.3`，用 `iris --check-plugin-archive 文件路径` 验证最终安装包。
 
 ## 基本信息
 
@@ -86,53 +80,19 @@ import Since from '../../../components/Since.astro';
 | `corner_radius` | 0 | 0–32 | 大圆角 |
 | `corner_radius_md` | `corner_radius` × 0.65 | 0–32 | 中圆角 |
 | `corner_radius_sm` | `corner_radius` × 0.40 | 0–32 | 小圆角 |
-| `density` | `standard` | `compact` / `standard` / `comfortable` | 控件密度，高度分别乘 0.90 / 1.0 / 1.12 |
 
 写入的数值必须是 0–512 之间的有限数，否则主题校验失败。实际显示的高度还会乘上用户设置的界面缩放（85%–135%），并保证至少能放下文字。
 
-## 界面样式
-
-`preferred_chrome_style` 推荐一种界面样式：
-
-| 值 | 设置里的名字 | 标题栏 | 底栏 |
-|---|---|---|---|
-| `standard` | 标准停靠 | 固定显示 | 固定显示 |
-| `dual_row` | 双行工作台 | 固定显示 | 固定显示（双行布局） |
-| `floating` | 悬浮沉浸 | 悬停时浮出 | 悬浮，自动隐藏 |
-| `minimal` | 极简 | 隐藏 | 指针移到画面底部时出现 |
-
-`floating` 和 `minimal` 还允许拖动画面移动窗口；`minimal` 另外隐藏布局分隔线，标题栏里的入口移到侧栏底部。
-
-这只是推荐。**只有用户把「界面样式」设为「跟随主题」时才生效**，用户手动选了样式就以用户为准。
-
 ## shell 布局
 
-`shell` 在推荐样式的基础上逐项调整布局，同样只在「跟随主题」时生效：
+窗口边框和控制栏样式由 `preset.layout` 控制。`theme.shell` 支持以下三个可选设置。
 
-```json
-"theme": {
-  "preferred_chrome_style": "floating",
-  "shell": {
-    "dock": "bottom_hover",
-    "hide_dividers": true,
-    "dock_margin": 12
-  }
-}
-```
 
 | 字段 | 取值 | 说明 |
 |---|---|---|
-| `titlebar` | `docked` / `overlay_hover` / `hidden` | 标题栏：固定 / 悬停浮出 / 隐藏 |
-| `dock` | `docked` / `floating_auto_hide` / `bottom_hover` / `hidden` | 底栏：固定 / 悬浮自动隐藏 / 底部悬停出现 / 隐藏 |
-| `hide_dividers` | 布尔 | 隐藏分隔线：标题栏和底栏的边框、侧栏的分区线和边线、底栏按钮分组之间的竖线。间距不变 |
-| `sidebar_entries` | `auto` / `top` / `bottom` / `hidden` | 设置等入口在侧栏的位置。`auto` 表示标题栏隐藏时放在侧栏底部，否则不放 |
-| `viewport_drag_window` | 布尔 | 拖动画面是否移动窗口 |
-| `fit_window_to_video` <Since v="0.0.17" /> | 布尔 | 窗口是否贴合视频比例（去掉黑边、缩放时保持比例）。不写时所有样式都默认关；v0.0.17–v0.0.24 的 `minimal` 样式默认开。侧栏展开时暂停贴合（v0.0.25 起）。用户在设置里把「窗口贴合视频」设为「开启」或「关闭」时，以用户为准。v0.0.14–v0.0.16 会忽略这个字段 |
-| `sidebar_width` | 数字 | 侧栏宽度建议，实际取 160–640，窗口太窄时会再变窄。只在本次运行有效，用户拖动调整过则以用户为准。不写时侧栏宽度随窗口自适应（v0.0.25 起） |
+| `hide_dividers` | 布尔 | 隐藏分隔线并保留间距 |
 | `floating_dock_max_width` | 数字 | 悬浮底栏最大宽度。`0` 表示通栏，其他值取 420–1600 |
 | `dock_margin` | 数字 | 悬浮或悬停底栏四周的留白，取 0–48 |
-
-写入时的校验范围：`sidebar_width` 0–1024、`floating_dock_max_width` 0–4096、`dock_margin` 0–128，超出则主题校验失败。
 
 ## 新侧栏用到的键
 
@@ -203,11 +163,9 @@ SVG 的限制：
   "timeline_ab": "#E0AF68",
   "corner_radius": 6,
   "dock_height": 34,
-  "density": "compact",
   "mono_font": "IBM Plex Mono",
-  "preferred_chrome_style": "minimal",
-  "shell": { "sidebar_entries": "bottom" }
+  "shell": { "hide_dividers": true }
 }
 ```
 
-真实可用的例子见 [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) 和 iris 仓库的 [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.26/examples/plugins)。
+真实可用的例子见 [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) 和 iris 仓库的 [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins)。

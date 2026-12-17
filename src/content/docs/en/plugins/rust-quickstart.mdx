@@ -103,7 +103,7 @@ HostEvent::Window { window, generation, body } => Ok(self
 
 - Most events arrive wrapped in `HostEvent::Window`, with a window ID and a generation. `WindowMap::route` finds the state for that window. If the generation changed (for example, a different media file was opened), it calls the first closure to reset the state first.
 - `Command` means the user ran a command declared in `plugin.json`. `Action` means the user clicked a control the plugin put in the UI. Give them the same `id` to handle both the same way.
-- The host runs the `HostCommand`s you return. `StatusBadgeBuilder` builds a `SetStatus` command (needs the `ui_status` permission), and `toast` builds a notification (needs the `notifications` permission).
+- The host runs the `HostCommand`s you return. `StatusBadgeBuilder` builds a `SetStatuses` command (needs the `ui_status` permission), and `toast` builds a notification (needs the `notifications` permission).
 - `export_typed_plugin!` at the end of the file generates the Wasm exports and handles encoding and decoding messages to and from the host.
 
 ## Hot reload during development

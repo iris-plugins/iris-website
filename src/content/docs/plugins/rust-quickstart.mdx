@@ -103,7 +103,7 @@ HostEvent::Window { window, generation, body } => Ok(self
 
 - 大多数事件包在 `HostEvent::Window` 里，带着窗口 ID 和代次（generation）。`WindowMap::route` 按窗口找到状态；代次变了（比如换了一个媒体）就先调用第一个闭包重置状态。
 - `Command` 是用户执行了 `plugin.json` 里声明的命令，`Action` 是用户点了插件放在界面上的控件。两者用同一个 `id` 即可同等处理。
-- 返回的 `HostCommand` 由宿主执行。`StatusBadgeBuilder` 生成 `SetStatus` 命令（需要 `ui_status` 权限），`toast` 生成提示（需要 `notifications` 权限）。
+- 返回的 `HostCommand` 由宿主执行。`StatusBadgeBuilder` 生成 `SetStatuses` 命令（需要 `ui_status` 权限），`toast` 生成提示（需要 `notifications` 权限）。
 - 文件末尾的 `export_typed_plugin!` 生成 Wasm 导出函数，负责和宿主之间的消息编解码。
 
 ## 开发时热重载

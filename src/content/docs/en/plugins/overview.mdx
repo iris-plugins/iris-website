@@ -48,3 +48,7 @@ Iris v0.0.43 requires `protocol: 2`, `abi: 2` and `api_version: "0.0.3"` for eve
 ## Setting the minimum version
 
 Set `min_iris_version` to `0.0.43` in the directory for API 0.0.3. Keep the plugin ID and repository unchanged, increment the plugin version and publish a new release.
+
+## Targeting multiple hosts
+
+The [0.1 proposal](https://github.com/Alpenl/iris/pull/271) keeps API 0.0.3 as its baseline. A plugin that declares 0.1.0 will not install in Iris v0.0.43. Keep the minimum API your package actually needs, subscribe to optional events through `subscribe_events`, and check the host API and granted permissions before using an optional operation. Test the same archive with both the oldest supported app and the release candidate.

@@ -47,7 +47,7 @@ Unknown fields are rejected, including nested theme and preset keys.
 | `abi` | number | yes | Always `2` |
 | `author` | string | no | Author, at most 256 bytes |
 | `description` | string | no | Summary, at most 2048 bytes |
-| `entry` | string or `null` | yes | `"plugin.wasm"` for a Wasm plugin (no other value is allowed), `null` for a declarative plugin (theme or presets only). When `entry` is `null`, at least one of `theme` and `preset` must be present |
+| `entry` | string or null | yes | `"plugin.wasm"` for Wasm or `null` for a declarative package |
 | `permissions` | array of strings | no | Requested permissions; see [Permissions](#permissions). No duplicates |
 | `network` | object | no | What the plugin may reach on the network; see [Network](#network) |
 | `commands` | array | no | Commands; see [Commands](#commands). At most 256 |
@@ -55,6 +55,11 @@ Unknown fields are rejected, including nested theme and preset keys.
 | `source_provider` | object | no | A data source the user can add connections to; see [Sources](#sources) |
 | `theme` | object | no | A theme; see the [theme reference](/iris-website/en/reference/theme/). Needs the `ui_theme` permission |
 | `preset` | object | no | One workspace preset |
+| `workbench` | object | no | Custom workspace |
+| `locales` | object | no | Localization catalogs |
+| `subtitle_transfer` | object | no | Subtitle transport policy |
+| `component_slots` | array | no | Workbench slot contributions |
+| `auto_rules` | array | no | Automation rules |
 | `url_patterns` | array of strings | no | Web page addresses a `url_resolver` plugin can handle; see [URL patterns](#url-patterns). At most 64 |
 | `sensitive_keys` | array of strings | no | Sensitive parameter names specific to the plugin (such as cookie names). The host masks their values in logs. At most 64, each 3–128 bytes, only letters, digits, `_` and `-`, deduplicated without regard to case |
 | `subscribe_events` | array of strings | no | Extra host events to receive: `media_closed`, `media_ended`, `seeked`, `workspace_changed`, `queue_changed`. Without subscribing, the plugin doesn't get them. No duplicates, at most 64 |
@@ -62,7 +67,7 @@ Unknown fields are rejected, including nested theme and preset keys.
 
 See the [complete manifest schema](https://github.com/Alpenl/iris/blob/v0.0.43/crates/iris-api/src/v2/manifest.rs).
 
-The removed `chrome` field is refused. Use `theme.preferred_chrome_style` for the chrome style instead.
+Set window and dock styles in `preset.layout.window_frame` and `preset.layout.dock_style`.
 
 ### ID rules
 

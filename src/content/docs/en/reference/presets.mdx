@@ -1,14 +1,14 @@
 ---
 title: Workspace presets
-description: How a plugin provides workspace presets — the presets field in plugin.json, every setting it can change, the permissions it needs, and the runtime commands and events.
-iris: 0.0.26
+description: Declare a workspace preset and switch it from a user action.
+iris: 0.0.43
 ---
 
 import Since from '../../../../components/Since.astro';
 
 A workspace preset is a named set of interface and playback settings, such as "Focus: minimal chrome, window fits the video, sidebar closed". The user switches to it in one click, and switching back to Default restores their own settings.
 
-A plugin can ship its own presets <Since v="0.0.23" />. `presets` is a top-level manifest field, so older versions don't know it and refuse to install the whole plugin (see [Compatibility](/iris-website/en/plugins/overview/#compatibility)). v0.0.23 can crash while showing a long Chinese preset description, so when you submit to the community directory, set `min_iris_version` to `"0.0.24"`.
+Each plugin can provide one `preset` object. For API 0.0.3 set the directory minimum Iris version to `0.0.43`.
 
 ## Where the user sees them
 
@@ -23,7 +23,7 @@ The user always decides when to switch. A plugin can't switch on its own in the 
 
 ## Minimal example
 
-You can provide presets without writing code: set `entry` to `null` and write only `presets` (or `presets` together with `theme`).
+You can provide presets without writing code: set `entry` to `null` and write only `preset` (or `preset` together with `theme`).
 
 ```json title="plugin.json"
 {
@@ -31,36 +31,30 @@ You can provide presets without writing code: set `entry` to `null` and write on
   "name": "Focus",
   "version": "0.1.0",
   "protocol": 2,
+  "api_version": "0.0.3",
   "abi": 2,
   "entry": null,
   "permissions": ["ui_theme"],
   "theme": { "name": "Focus", "window_bg": "#0F1420" },
-  "presets": [
-    {
-      "id": "focus",
-      "name": "Focus",
-      "description": "Minimal chrome, window fits the video, sidebar closed",
-      "icon": "layers",
-      "layout": {
-        "theme": "self",
-        "chrome_style": "minimal",
-        "fit_window_to_video": "on",
-        "directory_open": false
-      }
+  "preset": {
+    "name": "Focus",
+    "layout": {
+      "theme": "self",
+      "window_frame": "frameless",
+      "dock_style": "floating",
+      "fit_window_to_video": true,
+      "directory_open": false
     }
-  ]
+  }
 }
 ```
 
-`"theme": "self"` means the preset uses the plugin's own theme, so the plugin needs a `theme` and the `ui_theme` permission. A preset that only uses a built-in theme (such as `"oled"`) needs no permission at all.
-
 ## Preset fields
 
-`presets` is an array of at most 16 presets. Each preset has:
+Iris identifies the preset by its plugin ID.
 
 | Field | Required | Notes |
 |---|---|---|
-| `id` | yes | Follows the [ID rules](/iris-website/en/reference/manifest/#id-rules), at most 64 bytes, unique within the plugin |
 | `name` | yes | Display name: one line, not empty, at most 64 bytes |
 | `description` | no | At most 160 bytes |
 | `icon` | no | A host icon name such as `layers` (see [Icons](/iris-website/en/reference/theme/#icons)), at most 64 bytes. Without one, or if the name isn't found, a puzzle icon is shown |
@@ -68,19 +62,20 @@ You can provide presets without writing code: set `entry` to `null` and write on
 | `playback` | no | Playback, subtitles and audio; see [playback](#playback) |
 | `open_source_id` | no | A source to open when the preset is switched on. It must be one this plugin declares, and it needs the `media_source` permission. At most 128 bytes |
 
-Every setting in `layout` and `playback` is optional. Anything you leave out keeps the user's own setting. The ranges in the tables below aren't checks: a value outside the range is clamped into it.
+Leave a setting out to preserve the user’s choice. Values outside the validated range fail package checks.
 
 ## layout
 
 | Field | Values | Notes |
 |---|---|---|
-| `theme` | `"self"` or a built-in theme ID | `"self"` uses this plugin's theme. It needs `ui_theme` and is ignored without it. Built-in themes: `graphite` `oled` `nord` `warm` `daylight` `paper`. Another plugin's theme can't be used |
-| `chrome_style` | `auto` / `standard` / `floating` / `dual_row` / `minimal` | Chrome style: follow theme / standard / floating / dual row / minimal |
-| `fit_window_to_video` | `auto` / `on` / `off` | Fit window to video: follow layout / on / off |
+| `theme` | `"self"` or a built-in theme ID | `"self"` uses this plugin's theme. It needs `ui_theme` and is ignored without it. Built-in themes: `graphite` `oled` `studio` `glacier` `daylight` `paper`. Another plugin's theme can't be used |
+| `window_frame` | `standard` / `frameless` | Window frame |
+| `dock_style` | `standard` / `floating` | Control dock |
+| `fit_window_to_video` | boolean | Fit window to video |
 | `directory_side` | `left` / `right` | Which side the sidebar is on |
 | `directory_width` | number | Sidebar width, 160–640 |
 | `directory_open` | boolean | Whether the sidebar is open |
-| `sidebar_mode` | `files` / `sources` / `queue` / `plugins` | Which sidebar tab to show: Files / Library / Queue / Plugins. With the [two-page sidebar](/iris-website/en/guide/sidebar/), `queue` opens Playlist and the other three open Browse |
+| `sidebar_mode` | `browse` / `playlist` | Sidebar tab |
 | `always_on_top` | boolean | Keep the window on top. Needs `control_playback`; ignored without it |
 | `photo_filmstrip` | boolean | Whether to show the filmstrip when viewing photos |
 | `osd_anchor` | `top_center` / `top_left` / `top_right` / `bottom_center` | Where on-screen messages appear |
@@ -92,7 +87,7 @@ Every setting in `layout` and `playback` is optional. Anything you leave out kee
 | Field | Values | Notes |
 |---|---|---|
 | `speed` | 0.25–4 | Playback speed. Needs `control_playback` |
-| `on_eof` | `pause` / `next` / `loop` | At the end: pause / next / loop |
+| `on_eof` | `pause` / `next` / `loop` / `repeat_all` / `shuffle` | End of playback |
 | `seek_step` | 1–60 | Seek step in seconds |
 | `sub_scale` | 0.5–2.5 | Subtitle scale |
 | `sub_pos` | 0–100 | Subtitle vertical position. Needs `control_playback` |
@@ -124,26 +119,6 @@ The sidebar is only taken over when both of these hold; otherwise it stays as us
 - The plugin has the `ui_sidebar` permission.
 - The plugin has put up a sidebar panel. If the plugin isn't ready yet, has crashed or has cleared its panel, the normal sidebar comes back, so the sidebar is never left empty.
 
-Taking over only changes what is shown. The user's saved sidebar tab isn't changed, and switching to another preset brings everything back. The preset menu, Settings and the app menu always stay, so the user can always leave. v0.0.23–v0.0.25 ignore the field.
-
-With the [two-page sidebar](/iris-website/en/guide/sidebar/), taking over no longer hides pages: the sidebar keeps Playlist and Browse, Browse is locked to this plugin with no home page, and the plugin's panel opens from the gear.
-
-```json title="plugin.json"
-{
-  "presets": [
-    {
-      "id": "browse",
-      "name": "Browse",
-      "layout": {
-        "directory_open": true,
-        "exclusive_sidebar": true
-      }
-    }
-  ]
-}
-```
-
-In the Rust SDK, use `PresetLayoutBuilder::new().exclusive_sidebar(true)`.
 
 ## What the host keeps
 
@@ -152,55 +127,8 @@ In the Rust SDK, use `PresetLayoutBuilder::new().exclusive_sidebar(true)`.
 - Reset appearance (<kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>R</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd>) leaves any plugin preset.
 
 ## Forward compatibility
-
-Unlike the top level of the manifest, `layout` and `playback` ignore fields they don't know, and an enum value they don't know (such as a chrome style added later) counts as not set. So you can write options meant for later versions of Iris, and the current version skips what it doesn't know.
+Iris v0.0.43 rejects unknown fields and unsupported enum values, including those inside nested objects. Use API `0.0.3` and check the final package with `iris --check-plugin-archive FILE`.
 
 ## Switching at runtime
 
-A Wasm plugin can also change its presets and ask to switch at runtime (v0.0.24 or later is recommended: on v0.0.23 a `SetPresets` sent by the plugin could be dropped after switching media). Use the `iris_plugin_sdk::preset` module of the Rust SDK:
-
-```rust
-use iris_plugin_sdk::api::{PresetChromeStyle, PresetFitWindow};
-use iris_plugin_sdk::preset::{self, PresetBuilder, PresetLayoutBuilder};
-
-let focus = PresetBuilder::new("focus", "Focus")
-    .icon("layers")
-    .layout(
-        PresetLayoutBuilder::new()
-            .chrome_style(PresetChromeStyle::Minimal)
-            .fit_window_to_video(PresetFitWindow::On)
-            .directory_open(false),
-    )
-    .build();
-
-// Commands returned to the host
-let cmds = vec![
-    preset::set_presets(vec![focus]), // replace this plugin's preset list
-    preset::activate_preset("focus"), // switch to focus
-];
-```
-
-| Command | What it does |
-|---|---|
-| `SetPresets { presets }` | Replaces the manifest's `presets` with a new list. An empty array clears them. The rules are the same as in the manifest. An update less than 500 ms after the previous one is dropped |
-| `ActivatePreset { preset_id }` | With one of this plugin's preset IDs, switches to it. With `null`, leaves this plugin's current preset and goes back to Default |
-
-`ActivatePreset` only works in an event the user caused: running a command (`Command`), clicking one of the plugin's buttons (`Action`), submitting a dialog (`ModalSubmit`) or clicking an action on a source entry (`SourceEntryAction`). Sent at any other time, such as from a timer or a playback event, it is refused.
-
-When the plugin switches, the permission rules are stricter than when the user switches by hand. If the preset contains any of the following, the plugin must hold the matching permission, or the whole switch is refused:
-
-| The preset contains | Permission needed |
-|---|---|
-| Any `playback` setting, or `always_on_top` or `window_size` | `control_playback` |
-| `theme`, `chrome_style`, `fit_window_to_video`, `osd_anchor` or `photo_filmstrip` | `ui_theme` or `control_playback` |
-| `directory_side`, `directory_width`, `directory_open` or `sidebar_mode` | `ui_sidebar` or `ui_theme` |
-| `open_source_id` | `media_source` |
-
-After a switch, the plugin gets an event. It doesn't need to subscribe in `subscribe_events`, and only the plugin that owns the preset gets it:
-
-| Event | When |
-|---|---|
-| `PresetActivated { preset_id }` | One of this plugin's presets was switched on |
-| `PresetDeactivated { preset_id }` | This plugin's preset was switched off |
-
-`preset_id` is the ID written in the plugin (such as `focus`). A declarative plugin without Wasm doesn't get these events.
+Use `preset::set_preset(Some(spec))` to replace the preset or `preset::set_preset(None)` to clear it. Call `preset::activate_preset()` or `preset::deactivate_preset()` only in response to a user action. The owner receives `PresetActivated` and `PresetDeactivated` without an ID.

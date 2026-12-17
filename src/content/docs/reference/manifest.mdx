@@ -47,7 +47,7 @@ iris: 0.0.43
 | `abi` | 数字 | 是 | 固定为 `2` |
 | `author` | 字符串 | 否 | 作者，最多 256 字节 |
 | `description` | 字符串 | 否 | 简介，最多 2048 字节 |
-| `entry` | 字符串或 `null` | 是 | Wasm 插件写 `"plugin.wasm"`（只能是这个值），声明式插件（只有主题或预设）写 `null`。`entry` 为 `null` 时，`theme` 和 `preset` 至少要写一个 |
+| `entry` | 字符串或 null | 是 | Wasm 插件填 `"plugin.wasm"`，声明式包填 `null` |
 | `permissions` | 字符串数组 | 否 | 申请的权限，见[权限](#权限)。不能重复 |
 | `network` | 对象 | 否 | 网络访问范围，见[网络声明](#网络声明) |
 | `commands` | 数组 | 否 | 命令，见[命令](#命令)。最多 256 条 |
@@ -55,6 +55,11 @@ iris: 0.0.43
 | `source_provider` | 对象 | 否 | 让用户能「添加连接」的数据源，见[数据源](#数据源) |
 | `theme` | 对象 | 否 | 主题，见[主题参考](/iris-website/reference/theme/)。需要 `ui_theme` 权限 |
 | `preset` | 对象 | 否 | 一个工作区预设 |
+| `workbench` | 对象 | 否 | 自定义工作台 |
+| `locales` | 对象 | 否 | 本地化资源 |
+| `subtitle_transfer` | 对象 | 否 | 字幕传输策略 |
+| `component_slots` | 数组 | 否 | 工作台组件槽位 |
+| `auto_rules` | 数组 | 否 | 自动化规则 |
 | `url_patterns` | 字符串数组 | 否 | `url_resolver` 插件能处理的网页地址，见[地址匹配](#地址匹配)。最多 64 条 |
 | `sensitive_keys` | 字符串数组 | 否 | 插件特有的敏感参数名（如 Cookie 名），宿主写日志时会把它们的值打码。最多 64 个，每个 3–128 字节，只能含字母、数字、`_`、`-`，不区分大小写去重 |
 | `subscribe_events` | 字符串数组 | 否 | 额外订阅的宿主事件：`media_closed`、`media_ended`、`seeked`、`workspace_changed`、`queue_changed`。不订阅就收不到。不能重复，最多 64 个 |
@@ -62,7 +67,7 @@ iris: 0.0.43
 
 详见[完整清单定义](https://github.com/Alpenl/iris/blob/v0.0.43/crates/iris-api/src/v2/manifest.rs).
 
-已经移除的 `chrome` 字段会被拒绝，界面样式改用 `theme.preferred_chrome_style`。
+在 `preset.layout.window_frame` 和 `preset.layout.dock_style` 中分别设置窗口与控制栏样式。
 
 ### ID 规则
 

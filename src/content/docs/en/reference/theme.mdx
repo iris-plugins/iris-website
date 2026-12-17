@@ -1,10 +1,9 @@
 ---
 title: Theme
-description: Every field of the theme object in plugin.json, with defaults and ranges, plus chrome styles and the shell layout.
-iris: 0.0.26
+description: Theme colors, typography, dimensions, icons and shell settings for Iris.
+iris: 0.0.43
 ---
 
-import Since from '../../../../components/Since.astro';
 
 A theme goes in the `theme` object of `plugin.json`, and the plugin needs the `ui_theme` permission. A Wasm plugin can also replace or clear its own theme at runtime with the `SetTheme` command.
 
@@ -12,12 +11,7 @@ A theme goes in the `theme` object of `plugin.json`, and the plugin needs the `u
 
 ## Forward compatibility
 
-Unlike the top level of the manifest, `theme` and `theme.shell` are lenient about content they don't know (from Iris v0.0.14):
-
-- Unknown fields are ignored.
-- An enum field (such as `mode` or `preferred_chrome_style`) with a string Iris doesn't know is treated as not set. A number, boolean or other non-string value is still an error.
-
-So you can write fields meant for later versions of Iris, and v0.0.14 and later ignore what they don't know. Iris v0.0.13 is different: it refuses any unknown field.
+Iris v0.0.43 rejects unknown fields and unsupported enum values, including those inside nested objects. Use API `0.0.3` and check the final package with `iris --check-plugin-archive FILE`.
 
 ## Basic fields
 
@@ -86,53 +80,19 @@ Sizes are in logical pixels. Values out of range are clamped into it.
 | `corner_radius` | 0 | 0–32 | Large corner radius |
 | `corner_radius_md` | `corner_radius` × 0.65 | 0–32 | Medium corner radius |
 | `corner_radius_sm` | `corner_radius` × 0.40 | 0–32 | Small corner radius |
-| `density` | `standard` | `compact` / `standard` / `comfortable` | Control density; heights are multiplied by 0.90 / 1.0 / 1.12 |
 
 A number you write must be finite and between 0 and 512, or the theme fails validation. The height on screen is also multiplied by the user's UI scale setting (85%–135%), and is always at least tall enough for the text.
 
-## Chrome styles
-
-`preferred_chrome_style` suggests a chrome style:
-
-| Value | Name in settings | Title bar | Dock |
-|---|---|---|---|
-| `standard` | Standard | Always shown | Always shown |
-| `dual_row` | Dual Row | Always shown | Always shown (two-row layout) |
-| `floating` | Floating | Appears on hover | Floating, hides automatically |
-| `minimal` | Minimal | Hidden | Appears when the pointer moves to the bottom of the video |
-
-`floating` and `minimal` also let you drag the video to move the window. `minimal` also hides the layout dividers, and the entries from the title bar move to the bottom of the sidebar.
-
-This is only a suggestion. **It only takes effect when the user's Chrome Style setting is Auto.** If the user picks a style themselves, their choice wins.
-
 ## Shell layout
 
-`shell` adjusts the layout item by item on top of the suggested style. It also only takes effect when Chrome Style is Auto:
+Use `preset.layout` for the window frame and dock style. The `theme.shell` object accepts three optional settings.
 
-```json
-"theme": {
-  "preferred_chrome_style": "floating",
-  "shell": {
-    "dock": "bottom_hover",
-    "hide_dividers": true,
-    "dock_margin": 12
-  }
-}
-```
 
 | Field | Value | Meaning |
 |---|---|---|
-| `titlebar` | `docked` / `overlay_hover` / `hidden` | Title bar: always shown / appears on hover / hidden |
-| `dock` | `docked` / `floating_auto_hide` / `bottom_hover` / `hidden` | Dock: always shown / floating and auto-hiding / appears at the bottom on hover / hidden |
-| `hide_dividers` | boolean | Hide divider lines: titlebar and dock borders, sidebar section lines and edges, and the vertical lines between button groups in the dock. Spacing stays the same |
-| `sidebar_entries` | `auto` / `top` / `bottom` / `hidden` | Where entries such as Settings go in the sidebar. `auto` puts them at the bottom of the sidebar when the title bar is hidden, and nowhere otherwise |
-| `viewport_drag_window` | boolean | Whether dragging the video moves the window |
-| `fit_window_to_video` <Since v="0.0.17" /> | boolean | Whether the window fits the video's aspect ratio (no black bars, and resizing keeps the ratio). Off by default in every style; in v0.0.17–v0.0.24 it was on by default for `minimal`. Fitting pauses while the sidebar is open (from v0.0.25). If the user sets Fit Window to Video to On or Off in Settings, the user's choice wins. v0.0.14–v0.0.16 ignore the field |
-| `sidebar_width` | number | Suggested sidebar width, clamped to 160–640 and narrowed further when the window is too narrow. Only applies to the current run, and a width the user set by dragging wins. When it isn't set, the sidebar width follows the window width (from v0.0.25) |
+| `hide_dividers` | boolean | Hide separator lines while preserving spacing |
 | `floating_dock_max_width` | number | Maximum width of the floating dock. `0` means full width; other values are clamped to 420–1600 |
 | `dock_margin` | number | Space around a floating or hover dock, clamped to 0–48 |
-
-The ranges checked when validating are `sidebar_width` 0–1024, `floating_dock_max_width` 0–4096 and `dock_margin` 0–128. A value outside them makes the theme fail validation.
 
 ## Keys the new sidebar uses
 
@@ -203,11 +163,9 @@ If any icon breaks these rules, the whole theme fails validation and the plugin 
   "timeline_ab": "#E0AF68",
   "corner_radius": 6,
   "dock_height": 34,
-  "density": "compact",
   "mono_font": "IBM Plex Mono",
-  "preferred_chrome_style": "minimal",
-  "shell": { "sidebar_entries": "bottom" }
+  "shell": { "hide_dividers": true }
 }
 ```
 
-For real, working examples, see [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) and [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.26/examples/plugins) in the iris repository.
+For real, working examples, see [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) and [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins) in the iris repository.
