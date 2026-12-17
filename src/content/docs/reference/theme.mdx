@@ -1,17 +1,20 @@
 ---
 title: 主题
-description: Iris 主题的配色、字体、尺寸、图标与布局设置。
+description: plugin.json 里 theme 对象的全部字段、默认值、取值范围，以及 shell 外观字段。
 iris: 0.0.43
 ---
 
+import Since from '../../../components/Since.astro';
 
 主题写在 `plugin.json` 的 `theme` 对象里，插件需要 `ui_theme` 权限。Wasm 插件也可以在运行时用 `SetTheme` 命令替换或清除自己的主题。
 
 **所有字段都是可选的。** 没写的颜色和尺寸沿用 Iris 的默认主题（深色的 Graphite）。
 
-## 前向兼容
+## 严格校验
 
-Iris v0.0.43 对嵌套对象也会拒绝未知字段和非法枚举值。请声明 API `0.0.3`，用 `iris --check-plugin-archive 文件路径` 验证最终安装包。
+`theme` 和 `theme.shell` 只接受本页列出的字段 <Since v="0.0.41" />。写了不认识的字段，或者枚举字段（如 `mode`）写了不认识的值，整个清单校验失败，插件装不上。
+
+v0.0.14–v0.0.39 会忽略不认识的字段，所以老主题里常见的 `preferred_chrome_style`、`density`，以及 `shell` 里的 `titlebar`、`dock`、`sidebar_entries`、`viewport_drag_window`、`fit_window_to_video`、`sidebar_width`，在 v0.0.41 上都要删掉。升级步骤见[兼容性](/iris-website/plugins/overview/#兼容性)。
 
 ## 基本信息
 
@@ -81,26 +84,39 @@ Iris v0.0.43 对嵌套对象也会拒绝未知字段和非法枚举值。请声�
 | `corner_radius_md` | `corner_radius` × 0.65 | 0–32 | 中圆角 |
 | `corner_radius_sm` | `corner_radius` × 0.40 | 0–32 | 小圆角 |
 
-写入的数值必须是 0–512 之间的有限数，否则主题校验失败。实际显示的高度还会乘上用户设置的界面缩放（85%–135%），并保证至少能放下文字。
+写入的数值必须是 0–512 之间的有限数，否则主题校验失败。
 
-## shell 布局
+上面的尺寸对应「标准」[界面大小](/iris-website/guide/appearance/#界面大小)。用户选了别的档位时，Iris 按比例放大或缩小，并保证至少能放下文字。想要更紧凑，直接改三个高度。Windows 上标题栏的默认高度是 32。
 
-窗口边框和控制栏样式由 `preset.layout` 控制。`theme.shell` 支持以下三个可选设置。
+## shell 外观
 
+窗口（标准、无边框）和控制栏（贴底、悬浮胶囊）由用户在「设置 → 外观」里选，主题不能改，也不再推荐布局 <Since v="0.0.41" />。`shell` 只调外观，选用主题后直接生效：
+
+```json
+"theme": {
+  "shell": {
+    "hide_dividers": true,
+    "dock_margin": 12,
+    "floating_dock_max_width": 960
+  }
+}
+```
 
 | 字段 | 取值 | 说明 |
 |---|---|---|
-| `hide_dividers` | 布尔 | 隐藏分隔线并保留间距 |
-| `floating_dock_max_width` | 数字 | 悬浮底栏最大宽度。`0` 表示通栏，其他值取 420–1600 |
-| `dock_margin` | 数字 | 悬浮或悬停底栏四周的留白，取 0–48 |
+| `hide_dividers` | 布尔 | 隐藏分隔线：标题栏和底栏的边框、侧栏的分区线和边线、底栏按钮分组之间的竖线。间距不变 |
+| `floating_dock_max_width` | 数字 | 悬浮控制栏的最大宽度。`0` 表示通栏，其他值取 420–1600 |
+| `dock_margin` | 数字 | 悬浮控制栏四周的留白，取 0–48 |
 
-## 新侧栏用到的键
+写入时的校验范围：`floating_dock_max_width` 0–4096、`dock_margin` 0–128，超出则主题校验失败；在范围内的值再截到上表的有效范围。
 
-适用于 Iris 两页侧栏（播放列表 / 浏览，见[侧栏](/iris-website/plugins/sidebar/)）发布之后的版本。
+想让用户一键换到某种布局，可以在同一个插件里提供[预设](/iris-website/reference/presets/)，用 `window_frame` 和 `dock_style` 指定窗口和控制栏。
 
-新侧栏**没有新增主题键**，主题不用为它改 `plugin.json`。各个面取自现有的键：
+## 侧栏用到的键
 
-| 键 | 新侧栏里用在 |
+[两页侧栏](/iris-website/plugins/sidebar/) <Since v="0.0.29" /> **没有新增主题键**，主题不用为它改 `plugin.json`。各个面取自现有的键：
+
+| 键 | 用在 |
 |---|---|
 | `sidebar_bg` | 侧栏底色 |
 | `window_bg` | 「播放列表 / 浏览」切换的底、搜索框的底 |

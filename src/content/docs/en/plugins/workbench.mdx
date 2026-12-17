@@ -1,0 +1,211 @@
+---
+title: Custom workbench
+description: Give Iris a whole new player interface in JSON, from a round dial to a wall of posters. No code and no permissions needed.
+iris: 0.0.43
+---
+
+import Since from '../../../../components/Since.astro';
+
+A workbench <Since v="0.0.43" /> replaces the whole interface of a window with one your plugin designs. How it differs from a theme or a preset:
+
+| | What it changes |
+|---|---|
+| [Theme](/iris-website/en/reference/theme/) | Colors, sizes, fonts and icons |
+| [Preset](/iris-website/en/reference/presets/) | The layout and playback settings of Iris's own interface |
+| Workbench | The interface itself: which controls there are, where they go and how pages connect |
+
+A workbench is declarative: you describe the interface in JSON, and Iris draws it, plays the media and handles input. It needs no Wasm and no permissions.
+
+## Quick start
+
+You need Python 3.11 or later and the source of Iris v0.0.43. You don't need Rust.
+
+```bash
+git clone --depth 1 --branch v0.0.43 https://github.com/Alpenl/iris.git
+python3 iris/scripts/iris-plugin.py init my-workbench \
+  --template workbench --id yourname.my-workbench --name "My Workbench"
+python3 iris/scripts/iris-plugin.py pack my-workbench
+```
+
+In Settings → Plugins → Discover, under Manual Install, click Local Package… and choose the `.irisplugin` you built. Then click Switch to Workbench on the plugin's detail page.
+
+The scaffold creates:
+
+| File | Contents |
+|---|---|
+| `plugin.json` | The manifest |
+| `assets/player.json` | The interface |
+| `assets/play.svg` | An icon |
+| `assets/locales/*.json` | Text in each language |
+
+## Manifest
+
+```json title="plugin.json"
+{
+  "id": "yourname.my-workbench",
+  "name": "My Workbench",
+  "version": "0.1.0",
+  "protocol": 2,
+  "abi": 2,
+  "api_version": "0.0.3",
+  "entry": null,
+  "permissions": [],
+  "workbench": {
+    "view": "assets/player.json",
+    "window": { "frame": "frameless", "initial_size": [680, 360] },
+    "icons": { "play": "assets/play.svg" },
+    "auxiliary": [
+      { "id": "lyrics", "view": "assets/lyrics.json", "initial_size": [560, 160] }
+    ]
+  },
+  "locales": {
+    "default_locale": "en",
+    "files": {
+      "en": "assets/locales/en.json",
+      "zh-Hans": "assets/locales/zh-Hans.json"
+    }
+  }
+}
+```
+
+| `workbench` field | Required | Meaning |
+|---|---|---|
+| `view` | yes | The main interface file, a `.json` under `assets/` |
+| `window.frame` | no | `standard` (with a title bar) or `frameless` |
+| `window.initial_size` | no | `[width, height]`, width 240–3840, height 120–2160 |
+| `icons` | no | Icon names mapped to `.svg` files under `assets/`, at most 128 |
+| `auxiliary` | no | Auxiliary windows, at most 8. An `open_auxiliary` button opens them, and they can't hold the video |
+
+## The interface file
+
+The interface is a tree of nodes, and `kind` says what each node is. The smallest useful player:
+
+```json title="assets/player.json"
+{
+  "kind": "flow",
+  "id": "layout",
+  "direction": "column",
+  "background": "#101318",
+  "children": [
+    { "kind": "viewport", "id": "screen" },
+    {
+      "kind": "flow",
+      "id": "controls",
+      "direction": "row",
+      "compact_below": 480,
+      "gap": 8,
+      "padding": 10,
+      "children": [
+        { "kind": "button", "id": "transport", "action": "toggle_playback",
+          "icon": "play", "label": { "message_key": "player.play" } },
+        { "kind": "range", "id": "seek", "bind": "playback.position",
+          "action": "seek_absolute", "step": 5,
+          "shape": { "kind": "bar", "width": 320, "height": 6, "radius": 3 },
+          "hit_width": 20, "track": "dim", "fill": "accent",
+          "label": { "message_key": "player.seek" } },
+        { "kind": "text", "id": "clock", "bind": "playback.position",
+          "format": "time", "foreground": "muted" }
+      ]
+    }
+  ]
+}
+```
+
+One interface holds at most 512 nodes, 16 levels deep. Colors are `white`, `muted`, `dim`, `dark`, `accent` or a hex value.
+
+### Layout
+
+| `kind` | Use | Main fields |
+|---|---|---|
+| `flow` | A row or a column | `direction` (`row` / `column`), `gap`, `padding`, `background`. A row becomes a column when there is less width than `compact_below` |
+| `canvas` | A fixed-size canvas whose children are placed by coordinates | `size` (at most 4096 per side), `background` |
+| `pages` | Several pages, one shown at a time | `start`, the `id` of a direct child. Every child needs its own `id` |
+| `list` | A list | `bind`, `item` (the template for each row) |
+| `grid` | A wall of posters; the number of columns follows the width | `bind`, `item`, `min_column_width` (48–2048), `gap` (at most 256), `prefetch_rows` (at most 4) |
+
+### Controls
+
+| `kind` | Use | Main fields |
+|---|---|---|
+| `viewport` | The video | At most one at a time; not allowed in an auxiliary window, a list or a `region` |
+| `button` | A button | `action`, `target`, `label`, `icon`, `image`, `shape` (`circle` / `rect`), `fill`, `foreground` |
+| `range` | The seek bar | `bind` must be `playback.position` and `action` must be `seek_absolute`. `step` is the keyboard step in seconds, `hit_width` the width that can be dragged. The shape is a straight `bar` or an `arc` |
+| `text` | Text | One of `bind`, `value` and `message_key`; `format` (`time` / `percent` / `speed` / `plain`), `font_size` (6–160), `foreground` |
+| `slot` | Room for components from other plugins | `accept`; see [Component slots](#component-slots) |
+| `svg_decor` | A decorative image | `asset`, `center`, `size`, `tint`. `rotate_clock` makes it turn with playback, driven by Iris |
+| `line` | A line | `x1` `y1` `x2` `y2`, `width`, `color` |
+| `region` | A decorative area drawn by a Wasm plugin | `fallback`, what to show without Wasm |
+
+For an arc-shaped seek bar, write `shape` as `{ "kind": "arc", "center": [120, 120], "radius": 96, "start_deg": 135, "sweep_deg": 270, "width": 6 }`.
+
+### Button actions
+
+| `action` | What it does |
+|---|---|
+| `toggle_playback`, `toggle_fullscreen` | Play or pause; full screen |
+| `choose_subtitle`, `translate_track` | Choose a subtitle; translate the current one. Without a translation plugin installed, the translate button is disabled |
+| `open_auxiliary` | Open an auxiliary window; `target` is its `id` |
+| `navigate_to`, `navigate_back` | Go to the `target` page; go back |
+| `browse_source` | Open the chosen media source and go to the `target` page. For use in a list of sources |
+| `open_entry`, `play_entry` | Open or play the chosen entry and go to the `target` page |
+| `entry_actions` | Show more actions for the entry |
+
+### Data you can bind
+
+| `bind` | Contents |
+|---|---|
+| `playback.position` | The playback position |
+| `media.title` | The title of the current media |
+| `lyrics.current_line` | The current line of the lyrics |
+| `media.sources` | The user's media sources, for `list` / `grid` |
+| `source.entries` | The entries of the current source, for `list` / `grid` |
+| `selection.name` | The name of the opened entry |
+| `item.name`, `item.thumbnail` | The name and cover of this item, only inside the `item` of a `list` / `grid` |
+
+A thumbnail goes in a button's `image`, for example `"image": { "bind": "item.thumbnail", "aspect": [2, 3] }`.
+
+## Several languages
+
+`locales` lets a plugin ship its text in several languages. Each file is a table of keys and text:
+
+```json title="assets/locales/en.json"
+{
+  "messages": {
+    "player.play": "Play / Pause",
+    "player.seek": "Drag to seek"
+  }
+}
+```
+
+The interface refers to them with `message_key`. If a language lacks a key, the text from `default_locale` is used. A plugin can have up to 32 languages, with at most 512 messages per file and 1024 bytes per message.
+
+## Drawing decorations with Wasm
+
+A Wasm plugin can draw a `region`, for example to mark chapters. It receives `WorkbenchRegionRequest` and answers with `SetWorkbenchRegion`, holding at most 256 shapes: lines, arcs, circles and polylines. They can't be clicked and can't contain text.
+
+If chapters are all you need, request `read_chapters` rather than the broader `read_state`. For a complete example, see [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial-marks).
+
+## Component slots
+
+A workbench can leave room with a `slot`, and other plugins put components there with `component_slots` in their manifest. The names must match: the slot's `accept` is the component's `slot_kind`.
+
+```json title="The plugin that provides the component"
+"component_slots": [
+  { "id": "tools", "slot_kind": "media.tools", "view": "assets/tools.json", "title": "Tools" }
+]
+```
+
+## What the user sees
+
+- Installing a workbench plugin **doesn't switch the interface**. The user switches from the plugin's detail page or the window's Iris menu, and Iris asks for confirmation first.
+- A workbench affects only the current window, and playback keeps its position.
+- Moving the pointer to the top of the window always offers a way out. A plugin can't cover it.
+- After an update or a reinstall, the user has to confirm again.
+
+## Examples
+
+- [amber-dial](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial): a round dial with an arc-shaped seek bar, a lyrics window and three languages;
+- [deep-cinema](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/deep-cinema): a list of sources, a wall of posters, a detail page and a player page;
+- [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial-marks): chapter marks for the dial, drawn with Wasm.
+
+When it's ready, follow [Package and publish](/iris-website/en/plugins/publish/) to release it on GitHub.

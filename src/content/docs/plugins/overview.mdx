@@ -10,18 +10,20 @@ Iris 插件是一个 `.irisplugin` 包（ZIP 格式），根目录有一个 `plu
 
 ## 两种插件
 
-| | 声明式（主题、预设） | Wasm 插件 |
+| | 声明式（主题、预设、工作台） | Wasm 插件 |
 |---|---|---|
-| 内容 | 只有 `plugin.json`，`entry` 为 `null`，写 `theme`、`preset` 或两者都写 | `plugin.json` + `plugin.wasm` |
+| 内容 | `plugin.json`，`entry` 为 `null`，写 `theme`、`preset`、`workbench`、`component_slots` 里的一项或几项。工作台还要带 `assets/` 里的视图文件 | `plugin.json` + `plugin.wasm` |
 | 要写代码吗 | 不用 | 用 Rust（或其他能编译到 `wasm32-unknown-unknown` 的语言） |
-| 能做什么 | 配色、尺寸、字体、图标、推荐界面样式；[工作区预设](/iris-website/reference/presets/)（v0.0.23 起） | 数据源、侧栏和弹窗、状态和工具栏按钮、画面叠层、命令、网络访问等，也可以在运行时设置主题和预设 |
-| 从哪开始 | [快速开始：主题](/iris-website/plugins/theme-quickstart/) | [快速开始：Rust 插件](/iris-website/plugins/rust-quickstart/) |
+| 能做什么 | 配色、尺寸、字体、图标、分隔线和悬浮控制栏的外观；[工作区预设](/iris-website/reference/presets/)；[自定义工作台](/iris-website/plugins/workbench/) <Since v="0.0.43" /> | 数据源、侧栏和弹窗、状态和工具栏按钮、画面叠层、命令、网络访问等，也可以在运行时设置主题和预设，或者给自定义工作台画装饰 |
+| 从哪开始 | [快速开始：主题](/iris-website/plugins/theme-quickstart/)、[自定义工作台](/iris-website/plugins/workbench/) | [快速开始：Rust 插件](/iris-website/plugins/rust-quickstart/) |
 
 ## 运行方式
 
 - Wasm 模块运行在 [Wasmtime](https://wasmtime.dev) 沙箱里，目标是 `wasm32-unknown-unknown`，**没有 WASI**：插件不能直接读写文件、开网络连接或启动进程，这些事都要向宿主提交请求，由宿主按权限执行。
 - 宿主和插件之间用有界的 JSON 消息通信（插件协议 2，ABI 2）。单条消息上限 64 KiB。
+- 插件接口另有一个版本号 `api_version` <Since v="0.0.27" />，目前是 `0.0.3` <Since v="0.0.43" />，和 Iris 本身的版本号分开：Iris 升级时它通常不变，只有插件接口变了才升。Rust SDK `iris-plugin-sdk` 的版本和它一致。
 - 宿主调用插件是事件驱动的：窗口打开、开始播放、用户点了按钮或命令，宿主都会发一个事件，插件返回一组命令（比如更新状态徽标、弹提示）。网络请求等耗时操作是异步的，结果以事件的形式送回，插件的回调里不能阻塞等待。
+- Wasm 插件按需启动 <Since v="0.0.43" />：打开 Iris 时只读清单，用户第一次用到它（执行命令、浏览数据源、打开匹配的链接等）才加载。没有事情做之后进入待机，30 秒后释放实例，需要时再启动。要留到下次的数据请存进状态存储，不要只放在内存里。
 - 一个插件只运行一份实例，所有窗口共用它的内存。Iris 从 v0.0.26 起可以开多个窗口，同时最多四个窗口运行插件，再开的窗口不加载插件。宿主发来的事件会注明来自哪个窗口，用 SDK 里的 `WindowMap` 按窗口分开保存状态。
 
 协议的完整定义在 iris 仓库的 [`crates/iris-api`](https://github.com/Alpenl/iris/tree/v0.0.43/crates/iris-api)，Rust SDK 在 [`crates/iris-plugin-sdk`](https://github.com/Alpenl/iris/tree/v0.0.43/crates/iris-plugin-sdk)。
@@ -36,19 +38,66 @@ Iris 插件是一个 `.irisplugin` 包（ZIP 格式），根目录有一个 `plu
 
 插件改不了下面这些，保证用户总能把界面恢复过来：
 
-- 用户在设置里手动选的界面样式，优先于主题的推荐。
+- 窗口和控制栏的样式始终由用户决定，主题改不了 <Since v="0.0.31" />。插件的[预设](/iris-website/reference/presets/)可以指定布局，但要用户自己切换到这个预设。
 - <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>R</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd> 恢复默认外观。
+- 窗口顶部始终有「退出工作台」，自定义工作台挡不住它。
+- 安全模式（`--safe-mode`）不加载任何插件，用户可以在里面停用或卸载插件，见[故障排查](/iris-website/guide/troubleshooting/#插件让-iris-打不开)。
 - 权限审核框等安全相关的对话框，始终用宿主自己的样式。
 - 主题的窗口背景色 `window_bg` 总是被强制为不透明。
 
 ## 兼容性
 
-Iris v0.0.43 对所有插件和主题都要求 `protocol: 2`、`abi: 2` 和 `api_version: "0.0.3"`。请用 SDK 0.0.3 重新构建 Wasm，并运行 `iris --check-plugin-archive 文件路径` 检查发布包。清单各层均拒绝未知字段。
+从 v0.0.27 起，清单必须写 `api_version`，宿主在安装、加载和自动更新时都检查它。`0.0.x` 阶段要求**完全相等**：插件写的接口版本必须和 Iris 的一样，不一样就拒绝安装和运行，并提示该更新插件还是 Iris。
+
+| Iris 版本 | 插件接口 | 能装的插件 |
+|---|---|---|
+| v0.0.43 | `0.0.3` | 写 `"api_version": "0.0.3"` 的插件 |
+| v0.0.41–v0.0.42 | `0.0.2` | 写 `"api_version": "0.0.2"` 的插件 |
+| v0.0.27–v0.0.39 | `0.0.1` | 写 `"api_version": "0.0.1"` 的插件 |
+| v0.0.26 及更早 | 无 | 没写 `api_version` 的插件 |
+
+所以 `0.0.2` 和 `0.0.1` 的插件在 v0.0.43 上装不上；已经装好的仍显示在设置里，但不会运行，作者发布 `0.0.3` 的新版后更新即可。现在的模板、脚手架和 SDK 都按 `0.0.3` 生成。
+
+从 `0.0.1` 直接升到 `0.0.3` 时，先按[从 0.0.1 升到 0.0.2](#从-001-升到-002)改字段，再按下面改版本号。
+
+### 从 0.0.2 升到 0.0.3
+
+`0.0.3` 没有删除 `0.0.2` 的字段和消息，主要是新增能力。大多数插件只要换版本、重新发布：
+
+1. `plugin.json` 的 `api_version` 改成 `"0.0.3"`；Rust 插件把 `iris-plugin-sdk` 换成 `0.0.3`，重新编译 Wasm。
+2. 检查预设里的数值：超出[范围](/iris-website/reference/presets/#layout)的值现在会拒绝安装，不再截到范围以内。
+3. 用 `iris --check-plugin-archive <文件>` 校验打好的包。
+4. 调高插件自己的 `version`，发布新的 Release。插件 ID 和仓库保持不变，用户才能原地更新，账号和设置也会保留。
+5. 社区目录里的条目把 `api_version` 改成 `"0.0.3"`，`min_iris_version` 改成 `"0.0.43"`。
+
+提醒用户**用更新，不要先卸载再装**：卸载时选了删除数据，登录状态就没了。
+
+新增的内容有自定义工作台、插件自带的多语言文字、组件插槽、自动化规则、受限的字幕翻译，以及只读章节的权限 `read_chapters`。详见[版本与变更](/iris-website/reference/versions/#v0043)。
+
+### 从 0.0.1 升到 0.0.2
+
+`0.0.2` 起，清单的所有部分（包括 `theme`、`theme.shell` 和 `preset`）只接受文档列出的字段，写了不认识的字段或取值会拒绝安装。升级时按下面改：
+
+1. Rust 插件升级 `iris-plugin-sdk`，见[快速开始：Rust 插件](/iris-website/plugins/rust-quickstart/#步骤)。版本号直接写 `0.0.3`。
+2. 主题删掉 `preferred_chrome_style` 和 `density`，`shell` 只留 `hide_dividers`、`floating_dock_max_width`、`dock_margin`，见[主题](/iris-website/reference/theme/#shell-外观)。
+3. 预设的 `chrome_style` 换成 `window_frame` 和 `dock_style`，`fit_window_to_video` 改写布尔值，`sidebar_mode` 改成 `browse` 或 `playlist`，内置主题 `nord`、`warm` 改成 `glacier`、`studio`，见[预设](/iris-website/reference/presets/#layout)。
+4. Rust 代码：`export_plugin!` 换成 `export_typed_plugin!`；`SetStatus` 换成 `SetStatuses`；`Init` 不再有 `features` 和 `has_feature`，按 `api_version` 判断。
+
+逐项的对照见 iris 仓库的[迁移说明](https://github.com/Alpenl/iris/blob/v0.0.43/docs/PLUGIN_API_0_0_1_MIGRATION.md)（英文）。
+
+`0.0.2` 还新增了几样东西：弹窗控件按其他字段的值显示或隐藏（`visible_when`）、弹窗的次要按钮和状态行、带类型的数据源错误，以及数据源提供方的短名称。详见[版本与变更](/iris-website/reference/versions/#v0041)。
+
+### 行为变化
+
+还有几处行为变化会影响已有的插件：
+
+- **v0.0.43** 起，Wasm 插件按需启动，空闲后会释放，不再从打开窗口起一直运行。同时只有一个窗口在放视频或音频，另一个窗口开始播放时，你的插件会收到暂停后的状态。
+- **v0.0.39** 起，无边框窗口在首页和停靠侧栏时显示完整顶栏，单独看媒体时把指针移到上沿才出现。
+- **v0.0.31** 起，窗口和控制栏的样式由用户决定；提供数据源或链接解析的插件，工具栏按钮和状态徽标只在播放它的内容时显示。
+- **v0.0.29** 起侧栏改为「播放列表」「浏览」两页，见[侧栏](/iris-website/plugins/sidebar/)。
+
+更早的版本差异见[版本与变更](/iris-website/reference/versions/)。
 
 ## 设置最低版本
 
-在社区目录中为 API 0.0.3 填写 `min_iris_version: "0.0.43"`。保留插件 ID 和仓库，递增插件自身的版本号并发布新包。
-
-## 同时支持多个宿主版本
-
-[0.1 系列改动](https://github.com/Alpenl/iris/pull/271)保留 API 0.0.3 作为最低契约。清单直接声明 0.1.0 会导致 Iris v0.0.43 拒绝安装。请按插件实际需要填写最低接口版本，通过 `subscribe_events` 订阅可选事件，在调用可选操作前检查宿主接口版本和已授权能力。每次发布都用最低支持版本和候选宿主校验同一份归档。
+提交到社区目录时（见[打包与发布](/iris-website/plugins/publish/#提交到社区目录)），把 `min_iris_version` 设为 `"0.0.43"`：接口 `0.0.3` 的插件在更早的版本上本来就装不上，写明之后旧版本会直接提示用户先升级 Iris。

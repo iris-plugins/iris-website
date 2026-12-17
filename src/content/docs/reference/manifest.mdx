@@ -4,7 +4,9 @@ description: plugin.json 全部字段、取值限制和 19 项权限的说明。
 iris: 0.0.43
 ---
 
-清单各层均拒绝未知字段，主题和预设也遵循该规则。
+import Since from '../../../components/Since.astro';
+
+每个插件包的根目录都有一个 `plugin.json`。它是严格校验的 JSON：**出现不认识的字段，整个插件会被拒绝安装**。v0.0.39 及更早的版本对 `theme` 和 `preset` 内部比较宽容，v0.0.41 起它们也一样严格，见[主题参考](/iris-website/reference/theme/#严格校验)和[工作区预设](/iris-website/reference/presets/#严格校验)。
 
 ## 最小示例
 
@@ -43,31 +45,29 @@ iris: 0.0.43
 | `name` | 字符串 | 是 | 显示名，单行，不能为空，最多 256 字节 |
 | `version` | 字符串 | 是 | 版本号，单行，最多 64 字节。建议用 SemVer，如 `0.1.0` |
 | `protocol` | 数字 | 是 | 固定为 `2` |
-| `api_version` | 字符串 | 是 | Iris v0.0.43 使用 `0.0.3` |
 | `abi` | 数字 | 是 | 固定为 `2` |
+| `api_version` <Since v="0.0.27" /> | 字符串 | 是 | 插件接口版本，目前写 `"0.0.3"`。必须是 `主.次.修订` 三段，最多 32 字节。`0.0.x` 阶段要求和 Iris 的接口版本完全相等；不写或不兼容时拒绝安装和加载，并提示该更新插件还是 Iris。Rust 插件和 `iris-plugin-sdk` 的版本保持一致 |
 | `author` | 字符串 | 否 | 作者，最多 256 字节 |
 | `description` | 字符串 | 否 | 简介，最多 2048 字节 |
-| `entry` | 字符串或 null | 是 | Wasm 插件填 `"plugin.wasm"`，声明式包填 `null` |
+| `entry` | 字符串或 `null` | 是 | Wasm 插件写 `"plugin.wasm"`（只能是这个值），声明式插件写 `null`。`entry` 为 `null` 时，`theme`、`preset`、`workbench`、`component_slots` 至少要写一个 |
 | `permissions` | 字符串数组 | 否 | 申请的权限，见[权限](#权限)。不能重复 |
 | `network` | 对象 | 否 | 网络访问范围，见[网络声明](#网络声明) |
 | `commands` | 数组 | 否 | 命令，见[命令](#命令)。最多 256 条 |
 | `sources` | 数组 | 否 | 数据源，见[数据源](#数据源)。需要 `media_source` 权限才有意义。最多 256 个 |
 | `source_provider` | 对象 | 否 | 让用户能「添加连接」的数据源，见[数据源](#数据源) |
 | `theme` | 对象 | 否 | 主题，见[主题参考](/iris-website/reference/theme/)。需要 `ui_theme` 权限 |
-| `preset` | 对象 | 否 | 一个工作区预设 |
-| `workbench` | 对象 | 否 | 自定义工作台 |
-| `locales` | 对象 | 否 | 本地化资源 |
-| `subtitle_transfer` | 对象 | 否 | 字幕传输策略 |
-| `component_slots` | 数组 | 否 | 工作台组件槽位 |
-| `auto_rules` | 数组 | 否 | 自动化规则 |
+| `preset` <Since v="0.0.27" /> | 对象 | 否 | 工作区预设，每个插件最多一个，见[工作区预设](/iris-website/reference/presets/)。v0.0.23–v0.0.26 的数组 `presets` 已移除，写了会被拒绝 |
+| `workbench` <Since v="0.0.43" /> | 对象 | 否 | 自定义工作台，见[自定义工作台](/iris-website/plugins/workbench/) |
+| `locales` <Since v="0.0.43" /> | 对象 | 否 | 工作台界面的多语言文字，见[多语言](/iris-website/plugins/workbench/#多语言) |
+| `component_slots` <Since v="0.0.43" /> | 数组 | 否 | 放进别的工作台里的组件，见[组件插槽](/iris-website/plugins/workbench/#组件插槽)。最多 16 个 |
+| `auto_rules` <Since v="0.0.43" /> | 数组 | 否 | 自动调整播放的规则，见[自动化规则](#自动化规则)。最多 16 条 |
+| `subtitle_transfer` <Since v="0.0.43" /> | 对象 | 否 | 字幕翻译时怎么传输字幕，见[字幕翻译](#字幕翻译)。有 `subtitle_translate` 权限时必填，没有时不能写 |
 | `url_patterns` | 字符串数组 | 否 | `url_resolver` 插件能处理的网页地址，见[地址匹配](#地址匹配)。最多 64 条 |
 | `sensitive_keys` | 字符串数组 | 否 | 插件特有的敏感参数名（如 Cookie 名），宿主写日志时会把它们的值打码。最多 64 个，每个 3–128 字节，只能含字母、数字、`_`、`-`，不区分大小写去重 |
 | `subscribe_events` | 字符串数组 | 否 | 额外订阅的宿主事件：`media_closed`、`media_ended`、`seeked`、`workspace_changed`、`queue_changed`。不订阅就收不到。不能重复，最多 64 个 |
 | `settings_command_id` | 字符串 | 否 | 在插件详情页显示「插件设置」按钮，点击时执行这条命令。必须是 `commands` 里声明过的 ID |
 
-详见[完整清单定义](https://github.com/Alpenl/iris/blob/v0.0.43/crates/iris-api/src/v2/manifest.rs).
-
-在 `preset.layout.window_frame` 和 `preset.layout.dock_style` 中分别设置窗口与控制栏样式。
+清单的每一层都只接受文档列出的字段 <Since v="0.0.41" />：顶层、`theme`、`theme.shell`、`preset` 里写了不认识的字段或取值，都会拒绝安装。写 `"api_version": "0.0.3"` 的插件需要 Iris v0.0.43，见[兼容性](/iris-website/plugins/overview/#兼容性)。
 
 ### ID 规则
 
@@ -103,7 +103,7 @@ iris: 0.0.43
 
 ## 数据源
 
-`sources` 声明插件提供的数据源，会出现在侧栏的「媒体库」里（Iris v0.0.22 之前这个标签叫「数据源」）。在[两页侧栏](/iris-website/guide/sidebar/)的版本里，一个插件的全部数据源合成浏览页「位置」里的一项，每个数据源是一个标签，命名建议见[侧栏 · 数据源的命名](/iris-website/plugins/sidebar/#数据源的命名插件名--短标签)。
+`sources` 声明插件提供的数据源。从 v0.0.29 的[两页侧栏](/iris-website/guide/sidebar/)起，一个插件的全部数据源合成浏览页「位置」里的一项，每个数据源是一个标签，命名建议见[侧栏 · 数据源的命名](/iris-website/plugins/sidebar/#数据源的命名插件名--短标签)。
 
 | 字段 | 必填 | 说明 |
 |---|---|---|
@@ -121,10 +121,14 @@ iris: 0.0.43
 `source_provider` 用于用户可以添加多个连接的情况（比如多个 WebDAV 服务器）：
 
 ```json
-"source_provider": { "label": "WebDAV 服务器", "add_command_id": "add_server" }
+"source_provider": { "label": "WebDAV 服务器", "short_name": "WebDAV", "add_command_id": "add_server" }
 ```
 
-`label` 不能为空，`add_command_id` 必须是 `commands` 里声明过的命令。
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `label` | 是 | 提供方的名字，单行，不能为空，最多 256 字节 |
+| `short_name` <Since v="0.0.41" /> | 否 | 在位置紧凑的地方显示的短名字，比如浏览首页的「添加 WebDAV」按钮。单行，不能为空白，最多 64 字节。不写就用 `label` |
+| `add_command_id` | 是 | 用户点「添加」时执行的命令，必须是 `commands` 里声明过的 ID |
 
 ## 地址匹配
 
@@ -168,6 +172,55 @@ iris: 0.0.43
 
 访问 NAS 等局域网服务时，插件通过宿主弹窗请用户确认具体地址，不能在清单里预先声明。
 
+## 自动化规则
+
+<Since v="0.0.43" /> 插件要自动改播放设置（比如按片源切换画面比例）时，用 `auto_rules` 说明每条规则会动什么。需要 Wasm 和 `control_playback` 权限。
+
+```json
+"auto_rules": [
+  {
+    "id": "aspect",
+    "title": "按片源切换画面比例",
+    "description": "检测到黑边时改为 21:9",
+    "controls": ["aspect_ratio"],
+    "default_enabled": true
+  }
+]
+```
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `id` | 是 | 规则的 ID |
+| `title` | 是 | 显示给用户的名字，最多 128 字节 |
+| `description` | 否 | 说明，最多 256 字节 |
+| `controls` | 是 | 会改动的设置：`playback_speed`、`aspect_ratio`、`subtitle_selection`、`deinterlace`、`audio_eq` |
+| `default_enabled` | 否 | 默认是否启用 |
+
+用户手动改过的设置以用户为准，直到换下一个媒体。两个插件抢同一项设置时，Iris 会显示冲突。
+
+## 字幕翻译
+
+<Since v="0.0.43" /> 有 `subtitle_translate` 权限的插件可以翻译用户选中的一条字幕。翻译由用户发起，每次都要确认。这个权限**不能和** `net_http`、`net_ws`、`net_tcp` 一起申请，所以字幕不会被插件自己发到别处。
+
+```json
+"permissions": ["subtitle_translate"],
+"subtitle_transfer": {
+  "mode": "host_mediated",
+  "endpoints": ["https://translate.example.com/v1/translate"],
+  "max_payload_bytes": 1048576,
+  "disclosure": "所选字幕的文字会发送到 translate.example.com 进行翻译。"
+}
+```
+
+| 字段 | 说明 |
+|---|---|
+| `mode` | `local_only`：插件在本机翻译，不联网。`host_mediated`：由 Iris 把字幕发到声明的地址，插件只准备请求和处理结果，看不到发出去的原文 |
+| `endpoints` | `host_mediated` 时写 1–8 个公网 HTTPS 地址；`local_only` 时不写 |
+| `max_payload_bytes` | 一次最多传多少，1 字节到 1 MiB |
+| `disclosure` | 确认框里给用户看的说明，最多 512 字节 |
+
+完整例子见 [subtitle-translator](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/subtitle-translator)。
+
 ## 权限
 
 | 权限 | 允许做什么 | 不包括 |
@@ -188,10 +241,10 @@ iris: 0.0.43
 | `ui_theme` | 提供主题、在运行时修改主题 | |
 | `net_http` | 发 HTTP/HTTPS 请求 | 目的地授权（见[网络声明](#网络声明)） |
 | `net_ws` | WebSocket 连接 | 同上 |
-| `read_chapters` | 读取章节 | 单独授权不含路径 |
-| `subtitle_translate` | 翻译字幕 | 要求 `subtitle_transfer`，与直接联网权限互斥 |
 | `net_tcp` | 原始 TCP / TLS 连接 | 同上 |
+| `read_chapters` <Since v="0.0.43" /> | 读取当前媒体的章节列表 | 播放进度和其他播放状态（用 `read_state`） |
+| `subtitle_translate` <Since v="0.0.43" /> | 翻译用户选中的一条字幕，每次都要用户确认 | 网络权限，见[字幕翻译](#字幕翻译) |
 
 不需要任何权限就能做的事：通过 `Log` 命令写日志（宿主限流到每秒 20 条，并统一脱敏）。
 
-多个插件同时往底栏放东西时，宿主限制可见数量：状态徽标最多 2 个，工具栏按钮最多 4 个，多出来的收进溢出菜单。
+提供数据源或链接解析的插件，状态徽标和工具栏按钮只在播放它的内容时显示 <Since v="0.0.31" />。宿主按底栏宽度限制数量：状态徽标显示 2–6 个；工具栏按钮在宽度小于 1120 时显示 2 个，达到 1120、1440、1760 时分别是 4、8、12 个。多出来的收进溢出菜单，底栏太窄时所有按钮都移进「更多」。界面调大后，按放大前的宽度折算。

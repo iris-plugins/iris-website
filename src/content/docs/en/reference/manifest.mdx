@@ -4,7 +4,9 @@ description: Every plugin.json field, its limits, and the 19 permissions.
 iris: 0.0.43
 ---
 
-Unknown fields are rejected, including nested theme and preset keys.
+import Since from '../../../../components/Since.astro';
+
+Every plugin package has a `plugin.json` at its root. It is strictly checked JSON: **if it has a field Iris doesn't know, the whole plugin is refused**. v0.0.39 and earlier were lenient inside `theme` and `preset`; from v0.0.41 they are just as strict. See the [theme reference](/iris-website/en/reference/theme/#strict-validation) and [Workspace presets](/iris-website/en/reference/presets/#strict-validation).
 
 ## Minimal examples
 
@@ -43,31 +45,29 @@ Unknown fields are rejected, including nested theme and preset keys.
 | `name` | string | yes | Display name: one line, not empty, at most 256 bytes |
 | `version` | string | yes | Version: one line, at most 64 bytes. SemVer such as `0.1.0` is recommended |
 | `protocol` | number | yes | Always `2` |
-| `api_version` | string | yes | `0.0.3` for Iris v0.0.43 |
 | `abi` | number | yes | Always `2` |
+| `api_version` <Since v="0.0.27" /> | string | yes | Plugin API version, currently `"0.0.3"`. Must be `major.minor.patch`, at most 32 bytes. While the API is at `0.0.x` it must equal Iris's API version exactly; when the field is missing or incompatible, install and loading are refused with a message saying whether the plugin or Iris needs updating. For Rust plugins it matches the `iris-plugin-sdk` version |
 | `author` | string | no | Author, at most 256 bytes |
 | `description` | string | no | Summary, at most 2048 bytes |
-| `entry` | string or null | yes | `"plugin.wasm"` for Wasm or `null` for a declarative package |
+| `entry` | string or `null` | yes | `"plugin.wasm"` for a Wasm plugin (no other value is allowed), `null` for a declarative plugin. When `entry` is `null`, at least one of `theme`, `preset`, `workbench` and `component_slots` must be present |
 | `permissions` | array of strings | no | Requested permissions; see [Permissions](#permissions). No duplicates |
 | `network` | object | no | What the plugin may reach on the network; see [Network](#network) |
 | `commands` | array | no | Commands; see [Commands](#commands). At most 256 |
 | `sources` | array | no | Data sources; see [Sources](#sources). Only useful with the `media_source` permission. At most 256 |
 | `source_provider` | object | no | A data source the user can add connections to; see [Sources](#sources) |
 | `theme` | object | no | A theme; see the [theme reference](/iris-website/en/reference/theme/). Needs the `ui_theme` permission |
-| `preset` | object | no | One workspace preset |
-| `workbench` | object | no | Custom workspace |
-| `locales` | object | no | Localization catalogs |
-| `subtitle_transfer` | object | no | Subtitle transport policy |
-| `component_slots` | array | no | Workbench slot contributions |
-| `auto_rules` | array | no | Automation rules |
+| `preset` <Since v="0.0.27" /> | object | no | A workspace preset, at most one per plugin; see [Workspace presets](/iris-website/en/reference/presets/). The `presets` array of v0.0.23–v0.0.26 was removed and is refused |
+| `workbench` <Since v="0.0.43" /> | object | no | A custom workbench; see [Custom workbench](/iris-website/en/plugins/workbench/) |
+| `locales` <Since v="0.0.43" /> | object | no | Workbench text in several languages; see [Several languages](/iris-website/en/plugins/workbench/#several-languages) |
+| `component_slots` <Since v="0.0.43" /> | array | no | Components placed in other workbenches; see [Component slots](/iris-website/en/plugins/workbench/#component-slots). At most 16 |
+| `auto_rules` <Since v="0.0.43" /> | array | no | Rules that adjust playback automatically; see [Automation rules](#automation-rules). At most 16 |
+| `subtitle_transfer` <Since v="0.0.43" /> | object | no | How subtitles travel when they are translated; see [Subtitle translation](#subtitle-translation). Required with the `subtitle_translate` permission and not allowed without it |
 | `url_patterns` | array of strings | no | Web page addresses a `url_resolver` plugin can handle; see [URL patterns](#url-patterns). At most 64 |
 | `sensitive_keys` | array of strings | no | Sensitive parameter names specific to the plugin (such as cookie names). The host masks their values in logs. At most 64, each 3–128 bytes, only letters, digits, `_` and `-`, deduplicated without regard to case |
 | `subscribe_events` | array of strings | no | Extra host events to receive: `media_closed`, `media_ended`, `seeked`, `workspace_changed`, `queue_changed`. Without subscribing, the plugin doesn't get them. No duplicates, at most 64 |
 | `settings_command_id` | string | no | Shows a Settings button on the plugin's detail page that runs this command. Must be an ID declared in `commands` |
 
-See the [complete manifest schema](https://github.com/Alpenl/iris/blob/v0.0.43/crates/iris-api/src/v2/manifest.rs).
-
-Set window and dock styles in `preset.layout.window_frame` and `preset.layout.dock_style`.
+Every level of the manifest accepts only the documented fields <Since v="0.0.41" />: an unknown field or value at the top level, in `theme`, in `theme.shell` or in `preset` means the install is refused. A plugin with `"api_version": "0.0.3"` needs Iris v0.0.43; see [Compatibility](/iris-website/en/plugins/overview/#compatibility).
 
 ### ID rules
 
@@ -103,7 +103,7 @@ A command in the right-click menu does not get the selected file or any extra pe
 
 ## Sources
 
-`sources` declares the data sources a plugin provides. They appear under Library in the sidebar (before Iris v0.0.22 this tab was called Sources). With the [two-page sidebar](/iris-website/en/guide/sidebar/), all of a plugin's sources become one entry in Locations on the Browse page, one tab per source; see [Sidebar](/iris-website/en/plugins/sidebar/) for naming them.
+`sources` declares the data sources a plugin provides. From the [two-page sidebar](/iris-website/en/guide/sidebar/) of v0.0.29, all of a plugin's sources become one entry in Locations on the Browse page, one tab per source; see [Sidebar](/iris-website/en/plugins/sidebar/) for naming them.
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -121,10 +121,14 @@ A command in the right-click menu does not get the selected file or any extra pe
 `source_provider` is for sources where the user can add several connections, such as several WebDAV servers:
 
 ```json
-"source_provider": { "label": "WebDAV server", "add_command_id": "add_server" }
+"source_provider": { "label": "WebDAV server", "short_name": "WebDAV", "add_command_id": "add_server" }
 ```
 
-`label` must not be empty, and `add_command_id` must be a command declared in `commands`.
+| Field | Required | Notes |
+|---|---|---|
+| `label` | yes | The provider's name: one line, not empty, at most 256 bytes |
+| `short_name` <Since v="0.0.41" /> | no | A shorter name for tight spaces, such as the Add WebDAV button on the Browse home page. One line, not blank, at most 64 bytes. Defaults to `label` |
+| `add_command_id` | yes | The command run when the user clicks Add. It must be an ID declared in `commands` |
 
 ## URL patterns
 
@@ -168,6 +172,55 @@ Declaring an address is not the same as being allowed to use it: the review dial
 
 For local network services such as a NAS, the plugin asks the user to confirm the specific address in a host dialog. It can't declare them in the manifest ahead of time.
 
+## Automation rules
+
+<Since v="0.0.43" /> When a plugin changes playback settings by itself, such as switching the aspect ratio to suit the video, `auto_rules` states what each rule touches. It needs Wasm and the `control_playback` permission.
+
+```json
+"auto_rules": [
+  {
+    "id": "aspect",
+    "title": "Match the aspect ratio to the video",
+    "description": "Switches to 21:9 when black bars are found",
+    "controls": ["aspect_ratio"],
+    "default_enabled": true
+  }
+]
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | The rule's ID |
+| `title` | yes | The name users see, at most 128 bytes |
+| `description` | no | A description, at most 256 bytes |
+| `controls` | yes | The settings it changes: `playback_speed`, `aspect_ratio`, `subtitle_selection`, `deinterlace`, `audio_eq` |
+| `default_enabled` | no | Whether the rule is on by default |
+
+A setting the user changes by hand stays theirs until the next media opens. When two plugins want the same setting, Iris shows the conflict.
+
+## Subtitle translation
+
+<Since v="0.0.43" /> A plugin with the `subtitle_translate` permission can translate one subtitle track the user picked. The user starts each translation and confirms it. The permission **can't be combined** with `net_http`, `net_ws` or `net_tcp`, so a plugin can't send the subtitles anywhere else.
+
+```json
+"permissions": ["subtitle_translate"],
+"subtitle_transfer": {
+  "mode": "host_mediated",
+  "endpoints": ["https://translate.example.com/v1/translate"],
+  "max_payload_bytes": 1048576,
+  "disclosure": "The text of the chosen subtitles is sent to translate.example.com for translation."
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `mode` | `local_only`: the plugin translates on this computer, with no network access. `host_mediated`: Iris sends the subtitles to a declared address; the plugin prepares the request and handles the result, and never sees the original text that is sent |
+| `endpoints` | 1–8 public HTTPS addresses for `host_mediated`; leave it out for `local_only` |
+| `max_payload_bytes` | The most that can be sent at once, from 1 byte to 1 MiB |
+| `disclosure` | What the confirmation tells the user, at most 512 bytes |
+
+For a complete example, see [subtitle-translator](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/subtitle-translator).
+
 ## Permissions
 
 | Permission | Allows | Does not include |
@@ -188,10 +241,10 @@ For local network services such as a NAS, the plugin asks the user to confirm th
 | `ui_theme` | Providing a theme and changing it at runtime | |
 | `net_http` | HTTP/HTTPS requests | Permission for a destination (see [Network](#network)) |
 | `net_ws` | WebSocket connections | Same as above |
-| `read_chapters` | Read chapters | No access to paths |
-| `subtitle_translate` | Translate subtitles | Requires `subtitle_transfer`, excludes direct networking |
 | `net_tcp` | Raw TCP / TLS connections | Same as above |
+| `read_chapters` <Since v="0.0.43" /> | Reading the current media's chapter list | The position and other playback state (use `read_state`) |
+| `subtitle_translate` <Since v="0.0.43" /> | Translating one subtitle track the user picked, confirmed each time | Network permissions; see [Subtitle translation](#subtitle-translation) |
 
 Writing logs with the `Log` command needs no permission. The host limits it to 20 lines per second and redacts it like all other logs.
 
-When several plugins put things in the dock, the host limits how many are visible: at most 2 status badges and 4 toolbar buttons. The rest go into an overflow menu.
+For plugins that provide sources or resolve links, status badges and toolbar buttons show only while something from that plugin is playing <Since v="0.0.31" />. The host limits how many fit by the width of the dock: 2–6 status badges, and 2 toolbar buttons below 1120, then 4, 8 and 12 from 1120, 1440 and 1760. The rest go into an overflow menu, and in a very narrow dock all buttons move into More. At larger interface sizes the width is scaled back down before counting.

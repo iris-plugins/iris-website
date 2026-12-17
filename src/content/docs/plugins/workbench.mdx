@@ -1,0 +1,211 @@
+---
+title: 自定义工作台
+description: 用 JSON 给 Iris 换一整套播放界面：圆形唱盘、影院式海报墙或极简播放条。不写代码，也不需要权限。
+iris: 0.0.43
+---
+
+import Since from '../../../components/Since.astro';
+
+工作台 <Since v="0.0.43" /> 把一个窗口的整个界面换成插件设计的样子。和主题、预设的区别：
+
+| | 改什么 |
+|---|---|
+| [主题](/iris-website/reference/theme/) | 颜色、尺寸、字体和图标 |
+| [预设](/iris-website/reference/presets/) | Iris 自带界面的布局和播放设置 |
+| 工作台 | 界面本身：有哪些控件、放在哪、怎么翻页 |
+
+工作台是声明式的：你用 JSON 描述界面，Iris 负责绘制、播放和响应操作。不需要 Wasm，也不需要任何权限。
+
+## 快速开始
+
+需要 Python 3.11 以上和 Iris v0.0.43 的源码，不需要 Rust。
+
+```bash
+git clone --depth 1 --branch v0.0.43 https://github.com/Alpenl/iris.git
+python3 iris/scripts/iris-plugin.py init my-workbench \
+  --template workbench --id yourname.my-workbench --name "My Workbench"
+python3 iris/scripts/iris-plugin.py pack my-workbench
+```
+
+在「设置 → 插件 → 发现」的「手动安装」里点「本地安装包…」，选打出来的 `.irisplugin`。装好后在插件详情页点「切换到工作台」。
+
+脚手架生成的文件：
+
+| 文件 | 内容 |
+|---|---|
+| `plugin.json` | 清单 |
+| `assets/player.json` | 界面 |
+| `assets/play.svg` | 图标 |
+| `assets/locales/*.json` | 各语言的文字 |
+
+## 清单
+
+```json title="plugin.json"
+{
+  "id": "yourname.my-workbench",
+  "name": "My Workbench",
+  "version": "0.1.0",
+  "protocol": 2,
+  "abi": 2,
+  "api_version": "0.0.3",
+  "entry": null,
+  "permissions": [],
+  "workbench": {
+    "view": "assets/player.json",
+    "window": { "frame": "frameless", "initial_size": [680, 360] },
+    "icons": { "play": "assets/play.svg" },
+    "auxiliary": [
+      { "id": "lyrics", "view": "assets/lyrics.json", "initial_size": [560, 160] }
+    ]
+  },
+  "locales": {
+    "default_locale": "zh-Hans",
+    "files": {
+      "zh-Hans": "assets/locales/zh-Hans.json",
+      "en": "assets/locales/en.json"
+    }
+  }
+}
+```
+
+| `workbench` 字段 | 必填 | 说明 |
+|---|---|---|
+| `view` | 是 | 主界面文件，`assets/` 下的 `.json` |
+| `window.frame` | 否 | `standard`（有标题栏）或 `frameless`（无边框） |
+| `window.initial_size` | 否 | `[宽, 高]`，宽 240–3840，高 120–2160 |
+| `icons` | 否 | 图标名到 `assets/` 下 `.svg` 的对应表，最多 128 个 |
+| `auxiliary` | 否 | 辅助窗，最多 8 个。由 `open_auxiliary` 按钮打开，不能放视频画面 |
+
+## 界面文件
+
+界面是一棵节点树，每个节点用 `kind` 说明类型。最小的播放界面：
+
+```json title="assets/player.json"
+{
+  "kind": "flow",
+  "id": "layout",
+  "direction": "column",
+  "background": "#101318",
+  "children": [
+    { "kind": "viewport", "id": "screen" },
+    {
+      "kind": "flow",
+      "id": "controls",
+      "direction": "row",
+      "compact_below": 480,
+      "gap": 8,
+      "padding": 10,
+      "children": [
+        { "kind": "button", "id": "transport", "action": "toggle_playback",
+          "icon": "play", "label": { "message_key": "player.play" } },
+        { "kind": "range", "id": "seek", "bind": "playback.position",
+          "action": "seek_absolute", "step": 5,
+          "shape": { "kind": "bar", "width": 320, "height": 6, "radius": 3 },
+          "hit_width": 20, "track": "dim", "fill": "accent",
+          "label": { "message_key": "player.seek" } },
+        { "kind": "text", "id": "clock", "bind": "playback.position",
+          "format": "time", "foreground": "muted" }
+      ]
+    }
+  ]
+}
+```
+
+一个界面最多 512 个节点、16 层。颜色写 `white`、`muted`、`dim`、`dark`、`accent`，或十六进制色值。
+
+### 布局
+
+| `kind` | 用途 | 主要字段 |
+|---|---|---|
+| `flow` | 横排或竖排 | `direction`（`row` / `column`）、`gap`、`padding`、`background`。窗口窄于 `compact_below` 时，横排改成竖排 |
+| `canvas` | 固定大小的画布，子节点按坐标摆放 | `size`（每边最大 4096）、`background` |
+| `pages` | 多个页面，一次显示一个 | `start`，值是某个直接子节点的 `id`。每个子节点都要有不同的 `id` |
+| `list` | 列表 | `bind`、`item`（每一行的模板） |
+| `grid` | 海报墙，列数按宽度自动算 | `bind`、`item`、`min_column_width`（48–2048）、`gap`（最大 256）、`prefetch_rows`（最多 4） |
+
+### 控件
+
+| `kind` | 用途 | 主要字段 |
+|---|---|---|
+| `viewport` | 视频画面 | 同时最多显示一个，不能放进辅助窗、列表或 `region` |
+| `button` | 按钮 | `action`、`target`、`label`、`icon`、`image`、`shape`（`circle` / `rect`）、`fill`、`foreground` |
+| `range` | 进度条 | `bind` 只能是 `playback.position`，`action` 只能是 `seek_absolute`。`step` 是键盘步长（秒），`hit_width` 是可拖动的宽度。形状是直条 `bar` 或圆弧 `arc` |
+| `text` | 文字 | `bind`、`value`、`message_key` 三选一；`format`（`time` / `percent` / `speed` / `plain`）、`font_size`（6–160）、`foreground` |
+| `slot` | 给其他插件的组件留位置 | `accept`，见[组件插槽](#组件插槽) |
+| `svg_decor` | 图片装饰 | `asset`、`center`、`size`、`tint`。`rotate_clock` 让它跟着播放转动，由 Iris 驱动 |
+| `line` | 线段 | `x1` `y1` `x2` `y2`、`width`、`color` |
+| `region` | 由 Wasm 插件绘制的装饰区 | `fallback`，没有 Wasm 时显示的内容 |
+
+圆弧进度条的 `shape` 写成 `{ "kind": "arc", "center": [120, 120], "radius": 96, "start_deg": 135, "sweep_deg": 270, "width": 6 }`。
+
+### 按钮动作
+
+| `action` | 作用 |
+|---|---|
+| `toggle_playback`、`toggle_fullscreen` | 播放 / 暂停，全屏 |
+| `choose_subtitle`、`translate_track` | 选字幕，翻译当前字幕。没装翻译插件时，翻译按钮不可用 |
+| `open_auxiliary` | 打开辅助窗，`target` 写辅助窗的 `id` |
+| `navigate_to`、`navigate_back` | 换到 `target` 页，返回上一页 |
+| `browse_source` | 打开选中的媒体来源，换到 `target` 页。用在来源列表里 |
+| `open_entry`、`play_entry` | 打开或播放选中的条目，换到 `target` 页 |
+| `entry_actions` | 显示条目的更多操作 |
+
+### 可以绑定的数据
+
+| `bind` | 内容 |
+|---|---|
+| `playback.position` | 播放进度 |
+| `media.title` | 当前媒体的标题 |
+| `lyrics.current_line` | 当前这句歌词 |
+| `media.sources` | 用户的媒体来源，用于 `list` / `grid` |
+| `source.entries` | 当前来源里的条目，用于 `list` / `grid` |
+| `selection.name` | 打开的条目名 |
+| `item.name`、`item.thumbnail` | 当前这一项的名字和封面，只能用在 `list` / `grid` 的 `item` 里 |
+
+`thumbnail` 写在按钮的 `image` 里，例如 `"image": { "bind": "item.thumbnail", "aspect": [2, 3] }`。
+
+## 多语言
+
+`locales` 让插件自带多种语言的文字。每个文件是一张键值表：
+
+```json title="assets/locales/zh-Hans.json"
+{
+  "messages": {
+    "player.play": "播放 / 暂停",
+    "player.seek": "拖动调整进度"
+  }
+}
+```
+
+界面里用 `message_key` 引用。某种语言缺了一条，就用 `default_locale` 里的。最多 32 种语言；每个文件最多 512 条，每条最多 1024 字节。
+
+## 用 Wasm 画装饰
+
+`region` 可以由 Wasm 插件来画，比如按章节画刻度。插件收到 `WorkbenchRegionRequest` 后，用 `SetWorkbenchRegion` 返回最多 256 个图形（线、圆弧、圆、折线）。这些图形不能点击，也不能带文字。
+
+只需要章节的话，申请 `read_chapters` 权限就够了，不用申请范围更大的 `read_state`。完整例子见 [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial-marks)。
+
+## 组件插槽
+
+工作台可以用 `slot` 留出位置，其他插件用清单里的 `component_slots` 往里放组件。两边的名字要一致：`slot` 的 `accept` 对应组件的 `slot_kind`。
+
+```json title="提供组件的插件"
+"component_slots": [
+  { "id": "tools", "slot_kind": "media.tools", "view": "assets/tools.json", "title": "工具" }
+]
+```
+
+## 用户怎么使用
+
+- 装好工作台插件后，界面**不会自动切换**。用户在插件详情页或窗口的 Iris 菜单里切换，Iris 先显示确认框。
+- 工作台只影响当前窗口，播放进度保留。
+- 指针移到窗口上沿，随时可以退出。插件挡不住这个入口。
+- 更新或重装插件后，需要重新确认。
+
+## 例子
+
+- [amber-dial](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial)：圆形唱盘，圆弧进度条，带歌词辅助窗和三种语言；
+- [deep-cinema](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/deep-cinema)：来源列表、海报墙、详情页和播放页；
+- [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial-marks)：用 Wasm 给唱盘画章节刻度。
+
+做好之后，按[打包与发布](/iris-website/plugins/publish/)发到 GitHub。

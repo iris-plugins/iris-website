@@ -5,6 +5,7 @@ iris: 0.0.43
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import Since from '../../../components/Since.astro';
 
 这一页用 iris 仓库自带的脚手架生成一个最小插件：它在底栏显示一个状态徽标，提供一条命令，每执行一次计数加一并弹出提示。
 
@@ -14,7 +15,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ## 准备
 
-- Iris v0.0.43 或更新版本。本页按 v0.0.43 核对，下面的仓库和 SDK 也都固定在这一版。和更早版本的差别见[兼容性](/iris-website/plugins/overview/#兼容性)。
+- Iris v0.0.43。本页按这一版核对，下面的仓库也固定在这一版；SDK 的版本跟随插件接口，目前是 0.0.3。更早的 Iris 用的是旧接口，装不上这里做出来的插件，见[兼容性](/iris-website/plugins/overview/#兼容性)。
 - [rustup](https://rustup.rs)。脚手架生成的 `rust-toolchain.toml` 固定了 Rust 1.100.0 和 `wasm32-unknown-unknown` 目标，rustup 会自动安装。
 - Python 3.11 及以上。macOS 自带的 `python3` 是 3.9，运行脚本会报 `No module named 'tomllib'`，需要另装新版（比如 `brew install python`）。
 - 一份和本页同版本的 iris 仓库，用来运行脚手架脚本：
@@ -34,24 +35,29 @@ import { Steps, Aside } from '@astrojs/starlight/components';
      --id yourname.hello --name "Hello Iris" --template basic
    ```
 
-   `--template` 可选 `basic`（本页用的状态徽标和命令）、`source`（虚拟数据源）或 `theme`（纯主题）。生成的内容：
+   `--template` 可选 `basic`（本页用的状态徽标和命令）、`source`（虚拟数据源）、`theme`（纯主题）或 `workbench`（[自定义工作台](/iris-website/plugins/workbench/)，不用写代码）。生成的内容：
 
    ```text
    hello-iris/
-   ├── .github/workflows/release.yml   # 推送 v* 标签时自动打包并发布 Release
+   ├── .github/
+   │   ├── iris-plugin.py              # 打包脚本，和生成时的 iris 同一版
+   │   └── workflows/release.yml       # 推送 v* 标签时自动打包并发布 Release
    ├── .gitignore
    ├── Cargo.toml
    ├── plugin.json
    ├── rust-toolchain.toml
-   └── src/lib.rs
+   ├── src/lib.rs
+   └── vendor/                         # iris-plugin-sdk 和 iris-api 的源码
    ```
 
-2. 脚手架会将 SDK 源码放进 `vendor/`。如需改用 crates.io，在 `Cargo.toml` 中替换依赖。清单 `api_version` 保持 `0.0.3`。
+2. 确认 SDK 依赖。脚手架把 SDK 和 `iris-api` 的源码复制进项目的 `vendor/`，`Cargo.toml` 指向这份本地副本：
 
    ```toml title="Cargo.toml"
    [dependencies]
-   iris-plugin-sdk = "=0.0.3"
+   iris-plugin-sdk = { path = "vendor/iris-plugin-sdk" }
    ```
+
+   把 `vendor/` 和 `.github/` 一起提交到插件仓库，开发机和 CI 用的就是同一份源码；它们不会进安装包。[`iris-plugin-sdk`](https://crates.io/crates/iris-plugin-sdk) 0.0.3 已经发布，也可以改成 `iris-plugin-sdk = "0.0.3"` 并删掉 `vendor/`。SDK 的版本跟随插件接口版本（与 `plugin.json` 的 `api_version` 一致），不跟随 Iris 版本。
 
 3. 运行单元测试。SDK 自带 `MockHost`，测试在本机直接跑，不需要 Iris：
 
@@ -63,7 +69,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 4. 构建并打包。`pack` 会先用 `cargo build --release --target wasm32-unknown-unknown` 编译，再打成安装包：
 
    ```bash
-   python3 ../iris/scripts/iris-plugin.py pack .
+   python3 .github/iris-plugin.py pack .
    ```
 
    输出 `dist/yourname.hello-v0.1.0.irisplugin` 和 `dist/SHA256SUMS`。
@@ -108,10 +114,10 @@ HostEvent::Window { window, generation, body } => Ok(self
 
 ## 开发时热重载
 
-下载的正式版 Iris 只能通过安装包安装。从源码构建一个带开发工具的版本（`cargo build --release --features iris/devtools`）后，可以在「设置 → 插件 → 发现」点「开发目录…」，直接加载一个解压的插件目录；之后改了代码，重新打包并在插件详情页点「热重载」即可，不用重装。
+在「设置 → 插件 → 发现」里打开「开发者模式」<Since v="0.0.30" />，再点「开发目录…」，就能直接加载一个解压的插件目录，载入时同样会弹出权限审核；之后改了代码，重新打包并在插件详情页点「热重载」即可，不用重装。
 
 ```bash
-python3 ../iris/scripts/iris-plugin.py pack . --dev-dir ./dist/dev
+python3 .github/iris-plugin.py pack . --dev-dir ./dist/dev
 ```
 
 权限和网络声明没有扩大时，热重载会保留插件的状态和凭据；扩大了则重新弹出审核框。
@@ -120,4 +126,5 @@ python3 ../iris/scripts/iris-plugin.py pack . --dev-dir ./dist/dev
 
 - 清单里每个字段的含义：[清单与权限参考](/iris-website/reference/manifest/)
 - 发给别人用：[打包与发布](/iris-website/plugins/publish/)
+- 给插件做一整套界面：[自定义工作台](/iris-website/plugins/workbench/)
 - 更完整的例子：iris 仓库里的 [`examples/plugins/watch-stats`](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/watch-stats) 和 [`virtual-audio`](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/virtual-audio)，以及官方 WebDAV 插件 [`crates/iris-plugin-webdav`](https://github.com/Alpenl/iris/tree/v0.0.43/crates/iris-plugin-webdav)。

@@ -17,7 +17,7 @@ import Since from '../../../components/Since.astro';
 - **每页标题下方**：这一页最后按哪个版本编写和核对。比页头的版本旧时会标成橙色，说明这一页还没对照新版本更新。
 - **字段和功能旁边**：比如 <Since v="0.0.26" />，表示从这个版本起才能用。点开会跳到下面对应版本的变化说明。
 
-Iris 还在 0.1.0 之前，建议一直用最新版，Iris 会在应用内提示更新。要让插件也能在旧版本上用，先看[兼容性表](/iris-website/plugins/overview/#兼容性)，再按[设置最低版本](/iris-website/plugins/overview/#设置最低版本)设好 `min_iris_version`。
+Iris 还在 0.1.0 之前，建议一直用最新版，Iris 会在应用内提示更新。插件接口在 `0.0.x` 阶段要求版本完全相等，一个插件包只能用在同一接口版本的 Iris 上，见[兼容性](/iris-website/plugins/overview/#兼容性)；发布时按[设置最低版本](/iris-website/plugins/overview/#设置最低版本)设好 `min_iris_version`。
 
 ## 旧版本的文档
 
@@ -25,8 +25,10 @@ Iris 还在 0.1.0 之前，建议一直用最新版，Iris 会在应用内提示
 
 | Iris 版本 | 文档快照 |
 |---|---|
-| v0.0.43 | 当前站点 |
-| v0.0.26 | [iris-v0.0.26](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.26/src/content/docs) |
+| v0.0.41 及更新 | 当前站点。v0.0.41 和 v0.0.42 没有单独的快照，和 v0.0.43 的区别标在各处的版本徽标上 |
+| v0.0.31–v0.0.39 | [`iris-v0.0.35`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.35/src/content/docs) |
+| v0.0.27–v0.0.30 | [`iris-v0.0.30`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.30/src/content/docs) |
+| v0.0.26 | [`iris-v0.0.26`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.26/src/content/docs) |
 | v0.0.23–v0.0.25 | [`iris-v0.0.23`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.23/src/content/docs) |
 | v0.0.16–v0.0.22 | [`iris-v0.0.16`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.16/src/content/docs) |
 | v0.0.14、v0.0.15 | [`iris-v0.0.14`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.14/src/content/docs) |
@@ -39,7 +41,118 @@ Iris 还在 0.1.0 之前，建议一直用最新版，Iris 会在应用内提示
 
 ### v0.0.43
 
-Iris v0.0.43 的插件与主题要求 API `0.0.3`。请在设置 → 插件中检查更新，原地升级以保留账号数据。
+2026-12-17 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.43)
+
+**插件接口升到 `0.0.3`，和 `0.0.2` 不兼容。** 写 `"api_version": "0.0.2"` 或 `"0.0.1"` 的插件在这一版上装不上，已装的也不会运行，要按[升级步骤](/iris-website/plugins/overview/#从-002-升到-003)重新发布。
+
+- **自定义工作台**：插件可以用 JSON 换掉一个窗口的整个界面，不用写代码，见[自定义工作台](/iris-website/plugins/workbench/)。脚手架新增 `--template workbench`。
+- **清单新增字段**：`workbench`、`locales`、`component_slots`、`auto_rules`、`subtitle_transfer`，见[清单](/iris-website/reference/manifest/#字段)。
+- **新增权限**：`read_chapters` 只读章节，`subtitle_translate` 翻译用户选中的字幕，见[权限](/iris-website/reference/manifest/#权限)。
+- **预设的数值严格检查**：超出[范围](/iris-website/reference/presets/#layout)的值会让插件装不上，以前是截到范围以内。
+- **按需启动**：Wasm 插件第一次用到时才加载，空闲 30 秒后释放。首次启动连续失败两次会暂停，用户可以在详情页重试。刚更新的版本第一次启动就失败时，Iris 换回上一个能用的版本。
+- **安全模式**：`--safe-mode` 启动时不加载任何插件，可以停用或卸载出问题的插件。
+- **Rust SDK 0.0.3** 已发布到 [crates.io](https://crates.io/crates/iris-plugin-sdk)，新增 `workbench_view` 模块和 `publish_source_summaries`。
+- `iris --check-plugin-archive <文件>` 按安装规则校验一个包，不打开界面。
+
+### v0.0.42
+
+2026-12-14 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.42)
+
+- 插件接口没有变化，仍是 `0.0.2`。
+- 数据源的列表加载下一页时，保留滚动位置和键盘焦点，不再跳回正在播放的条目或第一行。
+
+### v0.0.41
+
+2026-12-13 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.41)
+
+**插件接口升到 `0.0.2`，和 `0.0.1` 不兼容。** 写 `"api_version": "0.0.1"` 的插件在这一版上装不上，已装的也不会运行，要按[升级步骤](/iris-website/plugins/overview/#从-001-升到-002)改完重新发布。v0.0.40 没有发布，内容都在这一版里。
+
+- **严格校验**：清单的每一层，包括 `theme`、`theme.shell` 和 `preset`，写了不认识的字段或取值都会拒绝安装。以前会被忽略的未知字段，现在要删掉。
+- **主题**：删除 `preferred_chrome_style`、`density`，以及 `shell` 里的 `titlebar`、`dock`、`sidebar_entries`、`viewport_drag_window`、`fit_window_to_video`、`sidebar_width`。`shell` 只留 `hide_dividers`、`floating_dock_max_width`、`dock_margin`，见[主题](/iris-website/reference/theme/#shell-外观)。
+- **预设**：`chrome_style` 换成 `window_frame`（`standard` / `frameless`）和 `dock_style`（`standard` / `floating`）；`fit_window_to_video` 改为布尔值；`sidebar_mode` 改为 `browse` / `playlist`；内置主题 ID 改为 `graphite` `oled` `studio` `glacier` `daylight` `paper`。见[预设](/iris-website/reference/presets/#layout)。
+- **Rust SDK 0.0.2**：只保留 `export_typed_plugin!`；`SetStatus` 删除，统一用 `SetStatuses`；`Init` 去掉 `features` 和 `has_feature`。SDK 0.0.2 发布到 crates.io 之前，脚手架把 SDK 源码放进项目的 `vendor/`，见[快速开始：Rust 插件](/iris-website/plugins/rust-quickstart/#步骤)。
+- **新增**：弹窗里的 `Label`、`Input`、`Toggle`、`Select`、`Row`、`Column`、`Card` 可以写 `visible_when`，按其他字段的值显示或隐藏；弹窗可以加次要按钮 `secondary_actions`（提交时 `ModalSubmit` 带上按钮的 `action`）和状态行 `status`；`SourceError` 可以带 `kind` 和 `focus_field`，见[数据源出错时](/iris-website/plugins/sidebar/#数据源出错时)；`source_provider` 新增 `short_name`，见[清单](/iris-website/reference/manifest/#数据源)。
+- 社区目录的条目必须写 `api_version`。
+- 窗口变窄时，插件的按钮收进「更多」菜单。插件更新会等所有窗口用完它提供的媒体流再替换。
+
+### v0.0.39
+
+2026-12-13 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.39)
+
+- 插件接口没有变化，仍是 `0.0.1`。
+- 无边框窗口在首页和停靠侧栏时显示完整顶栏，单独看媒体时移到上沿才出现。
+
+### v0.0.38
+
+2026-12-13 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.38)
+
+- 插件接口没有变化，仍是 `0.0.1`。v0.0.36、v0.0.37 没有发布。
+- 预设里的内置主题 `nord` 和 `warm` 现在分别显示为 Glacier 和 Studio 配色，不再退回 Graphite。
+- WebDAV 插件把 APNG 文件列为图片。
+
+### v0.0.35
+
+2026-12-12 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.35)
+
+- 插件接口没有变化。
+- 「继续观看」里的项目如果缺少对应的插件，会提示安装插件，也可以移除这条记录。
+- 插件媒体流收到不完整的 HTTP 206 响应后会继续读取。
+
+### v0.0.34
+
+2026-12-12 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.34)
+
+- **界面大小改为四档**：主题的高度按用户选的档位放大或缩小。主题的 `density` 不再影响控件高度，见[尺寸](/iris-website/reference/theme/#尺寸)。
+- 修复几处插件问题：升级或重新加载时的资源请求、WebDAV 插件的配置更新，以及重定向的权限检查。
+
+### v0.0.32、v0.0.33
+
+2026-12-11
+
+没有改插件接口。内置的「极简」预设已取消，用它的人会自动换成对应的无边框布局。
+
+### v0.0.31
+
+2026-12-11 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.31)
+
+- **布局由用户决定**：窗口（标准、无边框）和控制栏（贴底、悬浮胶囊、双行）分开设置。主题的 `preferred_chrome_style` 和 `shell` 的布局字段只作推荐，用户点「应用」才生效；`hide_dividers`、`floating_dock_max_width` 和 `dock_margin` 仍直接生效。v0.0.41 起这些推荐字段已删除。
+- 预设的 `chrome_style` 换算成窗口和控制栏的组合，`auto` 保持用户现在的布局，见 [layout](/iris-website/reference/presets/#layout)。
+- 提供数据源或链接解析的插件，工具栏按钮和状态徽标只在播放它的内容时显示。底栏变窄时显示的按钮也更少，见[清单与权限](/iris-website/reference/manifest/#权限)。
+
+### v0.0.30
+
+2026-12-11 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.30)
+
+- **正式版也能侧载插件**：「设置 → 插件 → 发现」里打开「开发者模式」（默认关）后，可以用「开发目录…」从本地目录载入插件并热重载，不用再自己编译带开发工具的版本。载入时仍会弹出权限审核，权限变多时重新审核。见[快速开始：Rust 插件](/iris-website/plugins/rust-quickstart/#开发时热重载)。
+- **社区目录对所有仓库开放**：不再只显示 iris-plugins 组织下的条目，插件仓库留在作者自己的账号下也能收录，审核方式不变。见[提交到社区目录](/iris-website/plugins/publish/#提交到社区目录)。
+- WebDAV 服务器直接成为浏览页「位置」里的一项，添加和编辑在侧栏里完成，保存前会先测试连接；连不上时就地显示原因和「重试」「更新密码」等按钮。
+- 用户确认过的插件网络地址返回 HTTPS 302 跳转到公网地址时会跟随（比如 WebDAV 下载跳到对象存储），私有网络地址仍然拦截。
+- 隐私模式：打开后不显示、也不记录最近播放。
+- 时间线悬停预览画面，侧栏显示本地视频的缩略图；鼠标双击或中键可以设为「打开文件」。
+
+### v0.0.29
+
+2026-12-11 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.29)
+
+- **侧栏改为「播放列表」「浏览」两页**：插件的数据源合成浏览页「位置」里的一项，设置面板从齿轮进入；独占侧栏的预设把浏览页的根锁定为该插件。插件接口没变，已发布的插件不用重新编译。插件内容出现在哪里见[侧栏](/iris-website/plugins/sidebar/)，用户怎么用见[侧栏：播放列表与浏览](/iris-website/guide/sidebar/)。
+- 窗口太窄时侧栏改成浮在画面上的抽屉。
+- 「下一个」「上一个」只在正在播放的来源里切换，不会跳到侧栏里正在浏览的其他文件夹或数据源。
+
+### v0.0.28
+
+2026-12-10 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.28)
+
+- 安装、检查更新或审核还在用旧接口（比如写着 `presets` 数组）的插件时，会明确提示「插件接口版本过旧」之类的原因，而不是笼统的解析错误。
+- 更新后重启更快。
+
+### v0.0.27
+
+2026-12-10 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.27)
+
+- **插件接口版本 `api_version`**：清单必须写 `"api_version": "0.0.1"`，宿主按 Cargo 的 `^` 规则判断兼容，不写或不兼容时拒绝安装和加载。v0.0.26 及更早的版本不认识这个字段，所以新打包的插件要 v0.0.27 起才能装。已经装好的旧插件仍显示在设置里，但不会运行。见[兼容性](/iris-website/plugins/overview/#兼容性)。
+- **预设改为每个插件一个**：清单的 `presets` 数组换成单个对象 `preset`（没有 `id`）；运行时命令改为 `SetPreset { preset }` 和 `ActivatePreset { active }`，事件 `PresetActivated`、`PresetDeactivated` 不再带参数。见[工作区预设](/iris-website/reference/presets/)。
+- **播放模式合成五种**：播完暂停、单曲循环、顺序连播、列表循环、随机循环。预设的 `playback.on_eof` 新增 `repeat_all` 和 `shuffle`。
+- 「发现」里的社区目录改为读取 [iris-plugins/.github](https://github.com/iris-plugins/.github) 仓库的 `registry.json`。
 
 ### v0.0.26
 
@@ -54,7 +167,7 @@ Iris v0.0.43 的插件与主题要求 API `0.0.3`。请在设置 → 插件中�
 
 2026-12-09 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.25)
 
-- **极简样式不再默认贴合视频**：主题的 `shell.fit_window_to_video` 不写时，所有样式都默认关闭。想要贴合，就在主题里明确写 `true`。侧栏展开时贴合会暂停。见[主题参考](/iris-website/reference/theme/#shell-布局)。
+- **极简样式不再默认贴合视频**：主题的 `shell.fit_window_to_video` 不写时，所有样式都默认关闭。想要贴合，就在主题里明确写 `true`。侧栏展开时贴合会暂停。见[主题参考](/iris-website/reference/theme/#shell-外观)。
 - 侧栏宽度默认随窗口宽度自适应。主题写了 `shell.sidebar_width` 时仍以主题为准，用户拖动调整后以用户为准。
 - 侧栏列表有两种行高：大封面（2×，默认）和紧凑（1×）。插件数据源的条目也按这个显示。
 - 底栏和侧栏底部的状态栏改成鼠标移上去马上出现、移开马上隐藏。
@@ -113,6 +226,6 @@ Iris v0.0.43 的插件与主题要求 API `0.0.3`。请在设置 → 插件中�
 
 ### v0.0.13
 
-2026-12-04 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.13)
+2026-12-05 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.13)
 
 本站文档覆盖的最早版本，支持插件协议 2 和 ABI 2 的基本功能。

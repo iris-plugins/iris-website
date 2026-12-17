@@ -1,17 +1,20 @@
 ---
 title: Theme
-description: Theme colors, typography, dimensions, icons and shell settings for Iris.
+description: Every field of the theme object in plugin.json, with defaults and ranges, plus the shell appearance fields.
 iris: 0.0.43
 ---
 
+import Since from '../../../../components/Since.astro';
 
 A theme goes in the `theme` object of `plugin.json`, and the plugin needs the `ui_theme` permission. A Wasm plugin can also replace or clear its own theme at runtime with the `SetTheme` command.
 
 **Every field is optional.** Colors and sizes you leave out keep the values of the Iris default theme (the dark Graphite theme).
 
-## Forward compatibility
+## Strict validation
 
-Iris v0.0.43 rejects unknown fields and unsupported enum values, including those inside nested objects. Use API `0.0.3` and check the final package with `iris --check-plugin-archive FILE`.
+`theme` and `theme.shell` accept only the fields listed on this page <Since v="0.0.41" />. An unknown field, or an enum field (such as `mode`) with a value Iris doesn't know, makes the whole manifest fail validation, and the plugin can't be installed.
+
+v0.0.14–v0.0.39 ignore unknown fields, so older themes often still carry `preferred_chrome_style` and `density`, or `titlebar`, `dock`, `sidebar_entries`, `viewport_drag_window`, `fit_window_to_video` and `sidebar_width` inside `shell`. Remove them all for v0.0.41. For the upgrade steps, see [Compatibility](/iris-website/en/plugins/overview/#compatibility).
 
 ## Basic fields
 
@@ -81,26 +84,39 @@ Sizes are in logical pixels. Values out of range are clamped into it.
 | `corner_radius_md` | `corner_radius` × 0.65 | 0–32 | Medium corner radius |
 | `corner_radius_sm` | `corner_radius` × 0.40 | 0–32 | Small corner radius |
 
-A number you write must be finite and between 0 and 512, or the theme fails validation. The height on screen is also multiplied by the user's UI scale setting (85%–135%), and is always at least tall enough for the text.
+A number you write must be finite and between 0 and 512, or the theme fails validation.
 
-## Shell layout
+These sizes are for the Standard [interface size](/iris-website/en/guide/appearance/#interface-size). When the user picks another one, Iris scales them in proportion and keeps them tall enough for the text. For a tighter look, set the three heights yourself. On Windows the default title bar height is 32.
 
-Use `preset.layout` for the window frame and dock style. The `theme.shell` object accepts three optional settings.
+## Shell appearance
 
+The window (standard or frameless) and the controls (bottom bar or floating) are the user's choice in Settings → Appearance. A theme can't change them, and no longer recommends a layout <Since v="0.0.41" />. `shell` only adjusts the look, and takes effect as soon as the theme is selected:
+
+```json
+"theme": {
+  "shell": {
+    "hide_dividers": true,
+    "dock_margin": 12,
+    "floating_dock_max_width": 960
+  }
+}
+```
 
 | Field | Value | Meaning |
 |---|---|---|
-| `hide_dividers` | boolean | Hide separator lines while preserving spacing |
-| `floating_dock_max_width` | number | Maximum width of the floating dock. `0` means full width; other values are clamped to 420–1600 |
-| `dock_margin` | number | Space around a floating or hover dock, clamped to 0–48 |
+| `hide_dividers` | boolean | Hide divider lines: titlebar and dock borders, sidebar section lines and edges, and the vertical lines between button groups in the dock. Spacing stays the same |
+| `floating_dock_max_width` | number | Maximum width of the floating controls. `0` means full width; other values are clamped to 420–1600 |
+| `dock_margin` | number | Space around the floating controls, clamped to 0–48 |
 
-## Keys the new sidebar uses
+The ranges checked when validating are `floating_dock_max_width` 0–4096 and `dock_margin` 0–128. A value outside them makes the theme fail validation; a value inside is then clamped to the effective range in the table above.
 
-For Iris releases after the two-page sidebar (Playlist / Browse, see [Sidebar](/iris-website/en/plugins/sidebar/)) ships.
+To let users switch to a layout in one step, ship a [preset](/iris-website/en/reference/presets/) in the same plugin and set the window and controls with `window_frame` and `dock_style`.
 
-The new sidebar **adds no theme keys**, so themes don't need to change `plugin.json` for it. Each surface comes from an existing key:
+## Keys the sidebar uses
 
-| Key | Used in the new sidebar for |
+The [two-page sidebar](/iris-website/en/plugins/sidebar/) <Since v="0.0.29" /> **adds no theme keys**, so themes don't need to change `plugin.json` for it. Each surface comes from an existing key:
+
+| Key | Used for |
 |---|---|
 | `sidebar_bg` | Sidebar background |
 | `window_bg` | Background of the Playlist / Browse switch and of the search box |

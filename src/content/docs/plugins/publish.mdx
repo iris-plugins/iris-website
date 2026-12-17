@@ -12,7 +12,7 @@ iris: 0.0.43
 
 ```text
 plugin.json        必需，清单
-plugin.wasm        Wasm 插件必需；声明式插件（只有主题或预设）不能有
+plugin.wasm        Wasm 插件必需；声明式插件（主题、预设、工作台）不能有
 assets/            可选，插件自带的资源
 ```
 
@@ -24,6 +24,8 @@ assets/            可选，插件自带的资源
 | `plugin.wasm` | 16 MiB |
 | 安装包文件 | 32 MiB |
 | 解压后总大小 | 64 MiB |
+
+想检查一个已经打好的包，运行 `iris --check-plugin-archive <文件>`：它按 Iris 的安装规则校验，不打开界面，也不运行插件代码。
 
 `iris-plugin.py pack` 会检查这些限制，并生成确定性的包：文件按名字排序、时间戳固定，同样的输入总是得到同样的字节。
 
@@ -91,22 +93,22 @@ Iris → 设置 → 插件 → 发现 → 手动安装 → GitHub 仓库…，�
 
 收录要求（开源许可证、最小权限、README 要写什么等）见组织的[贡献指南](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md)。
 
-目前已发布的 Iris 只在目录里显示 iris-plugins 组织下的条目，其他仓库的条目会被跳过，要等支持它的 Iris 版本发布后才显示；在那之前，用户仍可以用 `owner/repo` 手动安装你的插件。
+Iris v0.0.30 起，目录显示所有收录的条目。v0.0.27–v0.0.29 只显示 iris-plugins 组织下的条目，其他仓库的条目会被跳过；用这些版本的用户仍可以用 `owner/repo` 手动安装你的插件。
 
 ```json
 {
   "id": "yourname.midnight",
   "name": "Midnight",
   "name_en": "Midnight",
-  "summary": "深蓝色主题，推荐极简界面样式。",
-  "summary_en": "A deep blue theme that suggests the Minimal chrome style.",
+  "summary": "深蓝色主题，无分隔线。",
+  "summary_en": "A deep blue theme without divider lines.",
   "kind": "theme",
   "github_spec": "yourname/iris-plugin-midnight",
   "author": "Your Name",
   "tags": ["theme", "dark"],
   "homepage": "https://github.com/yourname/iris-plugin-midnight",
-  "api_version": "0.0.3",
   "min_iris_version": "0.0.43",
+  "api_version": "0.0.3",
   "permissions_hint": ["ui_theme"]
 }
 ```
@@ -115,7 +117,8 @@ Iris → 设置 → 插件 → 发现 → 手动安装 → GitHub 仓库…，�
 - `kind` 是 `theme`、`source` 或 `tool`。
 - `github_spec` 的写法和用户手动安装时一样，填你自己的仓库。
 - `author` 写你的名字或 GitHub 用户名。目录卡片会同时显示仓库地址，用户以仓库地址为准。
-- `min_iris_version`（可选）：Iris 版本低于它时不允许安装。按[设置最低版本](/iris-website/plugins/overview/#设置最低版本)来定。
+- `min_iris_version`（可选）：Iris 版本低于它时不允许安装。按[设置最低版本](/iris-website/plugins/overview/#设置最低版本)来定，按接口 `0.0.3` 打包的插件写 `"0.0.43"`。
+- `api_version`：v0.0.41 起必填，和包里 `plugin.json` 的 `api_version` 一致。Iris 发现不兼容时不允许安装，并提示更新插件或 Iris。
 - `permissions_hint` 只是浏览时的提示，实际权限以包里的 `plugin.json` 和审核框为准。
 
-见[线上目录](https://github.com/iris-plugins/.github/blob/main/registry.json).
+完整字段和长度限制见[社区目录规范](https://github.com/Alpenl/iris/blob/v0.0.43/docs/PLUGIN_REGISTRY.md)。v0.0.26 及更早的 Iris 读的是 iris 仓库里的 [`examples/registry.json`](https://github.com/Alpenl/iris/blob/main/examples/registry.json)，只为这些旧版本保留，新插件不用提交到那里。

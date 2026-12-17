@@ -10,18 +10,20 @@ An Iris plugin is an `.irisplugin` package (a ZIP file). It has a `plugin.json` 
 
 ## Two kinds of plugin
 
-| | Declarative (theme, presets) | Wasm plugin |
+| | Declarative (theme, preset, workbench) | Wasm plugin |
 |---|---|---|
-| Contents | Just `plugin.json`, with `entry` set to `null` and a `theme`, `preset`, or both | `plugin.json` + `plugin.wasm` |
+| Contents | `plugin.json` with `entry` set to `null` and one or more of `theme`, `preset`, `workbench` and `component_slots`. A workbench also needs view files in `assets/` | `plugin.json` + `plugin.wasm` |
 | Code needed | None | Rust, or another language that compiles to `wasm32-unknown-unknown` |
-| What it can do | Colors, sizes, fonts, icons, and a suggested chrome style; [workspace presets](/iris-website/en/reference/presets/) (from v0.0.23) | Data sources, sidebar panels and dialogs, status and toolbar buttons, viewport overlays, commands, network access and more. It can also set a theme and presets at runtime |
-| Start here | [Quick start: theme](/iris-website/en/plugins/theme-quickstart/) | [Quick start: Rust plugin](/iris-website/en/plugins/rust-quickstart/) |
+| What it can do | Colors, sizes, fonts, icons, and the look of dividers and floating controls; a [workspace preset](/iris-website/en/reference/presets/); a [custom workbench](/iris-website/en/plugins/workbench/) <Since v="0.0.43" /> | Data sources, sidebar panels and dialogs, status and toolbar buttons, viewport overlays, commands, network access and more. It can also set a theme and a preset at runtime, or draw decorations in a custom workbench |
+| Start here | [Quick start: theme](/iris-website/en/plugins/theme-quickstart/), [Custom workbench](/iris-website/en/plugins/workbench/) | [Quick start: Rust plugin](/iris-website/en/plugins/rust-quickstart/) |
 
 ## How plugins run
 
 - The Wasm module runs in a [Wasmtime](https://wasmtime.dev) sandbox and targets `wasm32-unknown-unknown`, **with no WASI**. A plugin cannot read or write files, open network connections or start processes on its own. It asks the host, and the host does it if the plugin has permission.
 - The host and the plugin exchange bounded JSON messages (plugin protocol 2, ABI 2). One message can be at most 64 KiB.
+- The plugin API has its own version, `api_version` <Since v="0.0.27" />, currently `0.0.3` <Since v="0.0.43" />. It is separate from Iris's version: it usually stays the same when Iris is updated and only goes up when the plugin API changes. The Rust SDK `iris-plugin-sdk` has the same version.
 - The host calls the plugin when something happens: a window opens, playback starts, the user clicks a button or runs a command. The plugin answers with a list of commands, such as updating a status badge or showing a notification. Slow work such as network requests is asynchronous: the result comes back later as another event, and a callback must not block waiting for it.
+- A Wasm plugin starts on demand <Since v="0.0.43" />. Opening Iris only reads the manifest; the module loads the first time the user needs it, such as running a command, browsing a source or opening a matching link. Once it has nothing left to do it goes into standby, and after 30 seconds its instance is released until it is needed again. Keep anything that must survive in state storage, not only in memory.
 - A plugin runs as one instance, and all windows share its memory. From v0.0.26 Iris can open several windows; plugins run in up to four of them at a time, and windows opened after that don't load plugins. Events from the host say which window they come from; use the SDK's `WindowMap` to keep state per window.
 
 The full protocol is defined in [`crates/iris-api`](https://github.com/Alpenl/iris/tree/v0.0.43/crates/iris-api) in the iris repository, and the Rust SDK is in [`crates/iris-plugin-sdk`](https://github.com/Alpenl/iris/tree/v0.0.43/crates/iris-plugin-sdk).
@@ -36,19 +38,66 @@ Network access needs one more thing: besides a transport capability such as `net
 
 Plugins cannot change the following, so the user can always get the UI back:
 
-- A chrome style the user picked in settings wins over the theme's suggestion.
+- The window and control styles are always the user's choice; a theme can't change them <Since v="0.0.31" />. A plugin's [preset](/iris-website/en/reference/presets/) can set a layout, but only when the user switches to that preset.
 - <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>R</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd> restores the default appearance.
+- Exit Workbench is always available at the top of the window, and a custom workbench can't cover it.
+- Safe Mode (`--safe-mode`) loads no plugins at all, and lets the user disable or uninstall them. See [Troubleshooting](/iris-website/en/guide/troubleshooting/#a-plugin-stops-iris-from-opening).
 - Security dialogs such as the permission review always use the host's own style.
 - The theme's window background `window_bg` is always made opaque.
 
 ## Compatibility
 
-Iris v0.0.43 requires `protocol: 2`, `abi: 2` and `api_version: "0.0.3"` for every plugin and theme. Use SDK 0.0.3. Rebuild Wasm and validate the archive with `iris --check-plugin-archive FILE`. Unknown manifest fields are rejected at every level.
+From v0.0.27 the manifest must have `api_version`, and the host checks it on install, on load and on automatic updates. While the API is at `0.0.x`, the versions must **match exactly**: if the plugin's API version differs from Iris's, Iris refuses to install or run it and says whether the plugin or Iris needs updating.
+
+| Iris version | Plugin API | Plugins it accepts |
+|---|---|---|
+| v0.0.43 | `0.0.3` | Plugins with `"api_version": "0.0.3"` |
+| v0.0.41–v0.0.42 | `0.0.2` | Plugins with `"api_version": "0.0.2"` |
+| v0.0.27–v0.0.39 | `0.0.1` | Plugins with `"api_version": "0.0.1"` |
+| v0.0.26 and earlier | none | Plugins without `api_version` |
+
+So `0.0.2` and `0.0.1` plugins won't install on v0.0.43. One that is already installed still shows in Settings but doesn't run; it works again once its author releases a `0.0.3` version and it is updated. The templates, the scaffolder and the SDK now all produce `0.0.3`.
+
+To go straight from `0.0.1` to `0.0.3`, change the fields as described in [Upgrading from 0.0.1 to 0.0.2](#upgrading-from-001-to-002), then the version numbers as described below.
+
+### Upgrading from 0.0.2 to 0.0.3
+
+`0.0.3` removes no fields or messages from `0.0.2`; it mostly adds to it. Most plugins only need new version numbers and a new release:
+
+1. Change `api_version` in `plugin.json` to `"0.0.3"`. For a Rust plugin, move `iris-plugin-sdk` to `0.0.3` and rebuild the Wasm.
+2. Check the numbers in your preset: a value outside its [range](/iris-website/en/reference/presets/#layout) now means the install is refused, where it used to be clamped.
+3. Validate the finished package with `iris --check-plugin-archive <file>`.
+4. Raise the plugin's own `version` and publish a new release. Keep the plugin ID and the repository, so users can update in place and keep their accounts and settings.
+5. In the community directory entry, change `api_version` to `"0.0.3"` and `min_iris_version` to `"0.0.43"`.
+
+Tell users to **update rather than uninstall and reinstall**: removing the plugin's data while uninstalling also removes their sign-in.
+
+The additions are custom workbenches, text in several languages shipped with the plugin, component slots, automation rules, restricted subtitle translation, and `read_chapters`, a permission that only reads chapters. See [Versions and changes](/iris-website/en/reference/versions/#v0043).
+
+### Upgrading from 0.0.1 to 0.0.2
+
+From `0.0.2`, every part of the manifest (including `theme`, `theme.shell` and `preset`) accepts only the documented fields; an unknown field or value means the install is refused. To upgrade:
+
+1. For a Rust plugin, upgrade `iris-plugin-sdk`; see [Quick start: Rust plugin](/iris-website/en/plugins/rust-quickstart/#steps). Go straight to version `0.0.3`.
+2. In a theme, remove `preferred_chrome_style` and `density`, and keep only `hide_dividers`, `floating_dock_max_width` and `dock_margin` in `shell`. See [Theme](/iris-website/en/reference/theme/#shell-appearance).
+3. In a preset, replace `chrome_style` with `window_frame` and `dock_style`, write `fit_window_to_video` as a boolean, set `sidebar_mode` to `browse` or `playlist`, and change the built-in themes `nord` and `warm` to `glacier` and `studio`. See [Presets](/iris-website/en/reference/presets/#layout).
+4. In Rust code, replace `export_plugin!` with `export_typed_plugin!` and `SetStatus` with `SetStatuses`. `Init` no longer has `features` or `has_feature`; check `api_version` instead.
+
+For a field-by-field list, see the [migration guide](https://github.com/Alpenl/iris/blob/v0.0.43/docs/PLUGIN_API_0_0_1_MIGRATION.md) in the iris repository.
+
+`0.0.2` also adds a few things: dialog controls that show or hide depending on other fields (`visible_when`), secondary buttons and a status line in dialogs, typed source errors, and a short name for source providers. See [Versions and changes](/iris-website/en/reference/versions/#v0041).
+
+### Behavior changes
+
+Some behavior changes also affect existing plugins:
+
+- From **v0.0.43**, Wasm plugins start on demand and are released when idle, instead of running from the moment a window opens. Only one window plays video or audio at a time, so when another window starts playing, your plugin sees the paused state.
+- From **v0.0.39**, a frameless window shows the full top bar on the home screen and while the sidebar is docked. When the user watches media on its own, it appears only when the pointer reaches the top edge.
+- From **v0.0.31**, the window and control styles are the user's choice. For plugins that provide sources or resolve links, toolbar buttons and status badges appear only while something from that plugin is playing.
+- From **v0.0.29** the sidebar has two pages, Playlist and Browse. See [Sidebar](/iris-website/en/plugins/sidebar/).
+
+For differences in earlier releases, see [Versions and changes](/iris-website/en/reference/versions/).
 
 ## Setting the minimum version
 
-Set `min_iris_version` to `0.0.43` in the directory for API 0.0.3. Keep the plugin ID and repository unchanged, increment the plugin version and publish a new release.
-
-## Targeting multiple hosts
-
-The [0.1 proposal](https://github.com/Alpenl/iris/pull/271) keeps API 0.0.3 as its baseline. A plugin that declares 0.1.0 will not install in Iris v0.0.43. Keep the minimum API your package actually needs, subscribe to optional events through `subscribe_events`, and check the host API and granted permissions before using an optional operation. Test the same archive with both the oldest supported app and the release candidate.
+When you submit to the community directory (see [Package and publish](/iris-website/en/plugins/publish/#submit-to-the-community-directory)), set `min_iris_version` to `"0.0.43"`. A plugin for API `0.0.3` can't install on earlier releases anyway; with the minimum set, they tell the user to update Iris first.

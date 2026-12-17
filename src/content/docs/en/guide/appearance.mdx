@@ -1,0 +1,87 @@
+---
+title: Appearance and presets
+description: Themes, window and control styles, interface size, fonts, and workspace presets that switch a whole layout at once.
+iris: 0.0.43
+---
+
+import Since from '../../../../components/Since.astro';
+
+Everything here is in Settings → Appearance and applies right away.
+
+## Themes
+
+![Interface size, themes, and window and controls in Settings → Appearance](../../../../assets/shots/set-appearance-en.webp)
+
+Iris comes with six color themes:
+
+| Theme | Look |
+|---|---|
+| Graphite Modular | The default: dark grey with orange |
+| OLED True Black | Pure black, for watching in the dark |
+| Warm Film Studio | Warm charcoal with amber |
+| Glacier Contrast | Cool slate with ice blue |
+| Daylight Studio | Light grey, for bright rooms |
+| Warm Paper | A warm, low-glare light theme |
+
+For more, [install a theme plugin](/iris-website/en/guide/plugins/#use-a-theme-plugin) or [make your own](/iris-website/en/plugins/theme-quickstart/).
+
+## Window and controls
+
+Choose the window and the controls separately, in any combination <Since v="0.0.31" />.
+
+| Window | What it does |
+|---|---|
+| Standard | Has a title bar |
+| Frameless | The picture fills the window; drag the picture to move it. The top bar stays visible on the home screen and while the sidebar is docked. When you watch media on its own, it appears only when the pointer reaches the top edge, without moving the picture <Since v="0.0.39" /> |
+
+| Controls | What it does |
+|---|---|
+| Bottom Bar | Sits on the bottom edge, across the full width |
+| Floating | Floats over the picture, clear of the edges |
+
+The Dual Row controls were retired in v0.0.41; if you used them, you get Bottom Bar instead. Both kinds hide when you don't need them. Move the pointer to the bottom of the picture to bring them back.
+
+![Frameless window with floating controls](../../../../assets/shots/floating-en.webp)
+
+Click the button next to the workspace picker in the top bar, or press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>B</kbd>, to switch between Standard and Frameless. Switching to Frameless or closing a docked sidebar fits the window to the video once, removing the space the sidebar left; once you resize the window yourself, it stops adjusting.
+
+The pin button sits right next to the red, yellow and green buttons on macOS, and with minimize, maximize and close on Windows. Click it to keep the window on top. While the window is pinned, the button keeps showing a pin.
+
+### Dock Precision Controls
+
+Turn on Dock Precision Controls <Since v="0.0.43" /> to add frame-step (-1f / +1f) and [A-B loop](/iris-website/en/guide/playback/#a-b-loop) buttons to the controls. Off by default; the Study preset turns it on.
+
+## Interface size
+
+There are four sizes: Small, Standard, Large and Extra large <Since v="0.0.34" />. Text, icons and buttons change together; video and subtitles stay the same.
+
+| Action | macOS | Windows |
+|---|---|---|
+| Larger | <kbd>⌘</kbd><kbd>=</kbd> | <kbd>Ctrl</kbd><kbd>=</kbd> |
+| Smaller | <kbd>⌘</kbd><kbd>-</kbd> | <kbd>Ctrl</kbd><kbd>-</kbd> |
+| Back to Standard | <kbd>⌘</kbd><kbd>0</kbd> | <kbd>Ctrl</kbd><kbd>0</kbd> |
+
+## Fit the window to the video
+
+Turn on Fit Window to Video under Layout & Overlays and the window takes the video's shape, with no black bars, and keeps it while you resize. It pauses while the sidebar is open. Off by default.
+
+## Workspace presets
+
+A preset keeps a whole layout and some playback settings together, so you can switch in one step. Press <kbd>Alt</kbd><kbd>W</kbd> to cycle, click the preset button at the top of the window, or search in the command palette.
+
+| Built-in preset | What it sets |
+|---|---|
+| Default | Your own settings |
+| Cinema | Pure black theme, frameless window, floating controls, sidebar hidden |
+| Study | 3-second seek, subtitles at 1.15×, pitch correction, sidebar open, [Dock Precision Controls](#dock-precision-controls) on <Since v="0.0.43" /> |
+| Compact | A 640×360 frameless window that stays on top and fits the video |
+
+When you like a layout, choose Save as New Preset in the preset menu. Switch back to Default and your own settings return.
+
+To replace the whole interface rather than its layout, use a plugin's [custom workbench](/iris-website/en/guide/plugins/#use-a-custom-workbench).
+
+For the preset file format, see [Workspace presets](/iris-website/en/reference/presets/).
+
+## If the interface is a mess
+
+Press <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>R</kbd> (<kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd> on Windows) to restore the default look and turn off theme plugins. This shortcut can't be rebound.
