@@ -11,6 +11,8 @@ export const collections = {
 				// The Iris release this page was last written for and checked against.
 				// Shown under the title; `npm run check` requires it on every docs page.
 				iris: z.string().regex(/^\d+\.\d+\.\d+$/).optional(),
+				// A record of one release (UI design pages): never updated for later releases.
+				snapshot: z.boolean().optional(),
 			}),
 		}),
 	}),

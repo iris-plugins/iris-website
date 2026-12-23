@@ -1,0 +1,1208 @@
+[
+	{
+		"id": "win-video",
+		"group": "windows",
+		"title": {
+			"zh": "标准窗口播放视频",
+			"en": "Playing a video in the standard window"
+		},
+		"size": {
+			"zh": [
+				1280,
+				800
+			],
+			"en": [
+				1280,
+				800
+			]
+		}
+	},
+	{
+		"id": "win-sidebar",
+		"group": "windows",
+		"title": {
+			"zh": "展开侧栏",
+			"en": "Sidebar open"
+		},
+		"size": {
+			"zh": [
+				1280,
+				800
+			],
+			"en": [
+				1280,
+				800
+			]
+		}
+	},
+	{
+		"id": "win-full",
+		"group": "windows",
+		"title": {
+			"zh": "控制栏的全部可选按钮",
+			"en": "Every optional control showing"
+		},
+		"size": {
+			"zh": [
+				1280,
+				800
+			],
+			"en": [
+				1280,
+				800
+			]
+		}
+	},
+	{
+		"id": "win-empty",
+		"group": "windows",
+		"title": {
+			"zh": "刚打开时的首页",
+			"en": "Home screen at launch"
+		},
+		"size": {
+			"zh": [
+				1280,
+				800
+			],
+			"en": [
+				1280,
+				800
+			]
+		}
+	},
+	{
+		"id": "win-audio",
+		"group": "windows",
+		"title": {
+			"zh": "播放音频",
+			"en": "Playing audio"
+		},
+		"size": {
+			"zh": [
+				1280,
+				800
+			],
+			"en": [
+				1280,
+				800
+			]
+		}
+	},
+	{
+		"id": "win-photo",
+		"group": "windows",
+		"title": {
+			"zh": "看照片",
+			"en": "Viewing a photo"
+		},
+		"size": {
+			"zh": [
+				1280,
+				800
+			],
+			"en": [
+				1280,
+				800
+			]
+		}
+	},
+	{
+		"id": "win-gallery",
+		"group": "windows",
+		"title": {
+			"zh": "照片图库",
+			"en": "Photo gallery"
+		},
+		"size": {
+			"zh": [
+				1280,
+				800
+			],
+			"en": [
+				1280,
+				800
+			]
+		}
+	},
+	{
+		"id": "win-float",
+		"group": "windows",
+		"title": {
+			"zh": "无边框窗口与悬浮胶囊",
+			"en": "Frameless window with floating controls"
+		},
+		"size": {
+			"zh": [
+				1280,
+				800
+			],
+			"en": [
+				1280,
+				800
+			]
+		}
+	},
+	{
+		"id": "win-windows",
+		"group": "windows",
+		"title": {
+			"zh": "Windows 上的标题栏",
+			"en": "Title bar on Windows"
+		},
+		"size": {
+			"zh": [
+				1280,
+				800
+			],
+			"en": [
+				1280,
+				800
+			]
+		}
+	},
+	{
+		"id": "win-narrow",
+		"group": "windows",
+		"title": {
+			"zh": "窄窗口",
+			"en": "Narrow window"
+		},
+		"size": {
+			"zh": [
+				560,
+				420
+			],
+			"en": [
+				560,
+				420
+			]
+		}
+	},
+	{
+		"id": "win-presenter",
+		"group": "windows",
+		"title": {
+			"zh": "投屏控制台（Windows）",
+			"en": "Presenter Control Window (Windows)"
+		},
+		"size": {
+			"zh": [
+				560,
+				380
+			],
+			"en": [
+				560,
+				380
+			]
+		}
+	},
+	{
+		"id": "win-error",
+		"group": "windows",
+		"title": {
+			"zh": "媒体或照片打不开时",
+			"en": "When media or a photo can't open"
+		},
+		"size": {
+			"zh": [
+				860,
+				420
+			],
+			"en": [
+				860,
+				420
+			]
+		}
+	},
+	{
+		"id": "dock-all",
+		"group": "controls",
+		"title": {
+			"zh": "控制栏的各种状态",
+			"en": "Control bar states"
+		},
+		"size": {
+			"zh": [
+				1320,
+				880
+			],
+			"en": [
+				1320,
+				880
+			]
+		}
+	},
+	{
+		"id": "menu-more",
+		"group": "controls",
+		"title": {
+			"zh": "更多菜单",
+			"en": "More menu"
+		},
+		"size": {
+			"zh": [
+				340,
+				800
+			],
+			"en": [
+				348,
+				800
+			]
+		}
+	},
+	{
+		"id": "menu-morenarrow",
+		"group": "controls",
+		"title": {
+			"zh": "更多菜单：窄窗口多出的部分",
+			"en": "More menu: extra items in a narrow window"
+		},
+		"size": {
+			"zh": [
+				340,
+				340
+			],
+			"en": [
+				340,
+				340
+			]
+		}
+	},
+	{
+		"id": "menu-morephoto",
+		"group": "controls",
+		"title": {
+			"zh": "更多菜单：照片",
+			"en": "More menu: photos"
+		},
+		"size": {
+			"zh": [
+				340,
+				650
+			],
+			"en": [
+				348,
+				650
+			]
+		}
+	},
+	{
+		"id": "menu-subtitle",
+		"group": "controls",
+		"title": {
+			"zh": "字幕菜单",
+			"en": "Subtitles menu"
+		},
+		"size": {
+			"zh": [
+				350,
+				403
+			],
+			"en": [
+				350,
+				403
+			]
+		}
+	},
+	{
+		"id": "menu-audio",
+		"group": "controls",
+		"title": {
+			"zh": "音轨菜单",
+			"en": "Audio menu"
+		},
+		"size": {
+			"zh": [
+				346,
+				499
+			],
+			"en": [
+				354,
+				499
+			]
+		}
+	},
+	{
+		"id": "menu-speed",
+		"group": "controls",
+		"title": {
+			"zh": "播放速度菜单",
+			"en": "Speed menu"
+		},
+		"size": {
+			"zh": [
+				280,
+				490
+			],
+			"en": [
+				280,
+				490
+			]
+		}
+	},
+	{
+		"id": "menu-loop",
+		"group": "controls",
+		"title": {
+			"zh": "播放模式菜单",
+			"en": "After Playback menu"
+		},
+		"size": {
+			"zh": [
+				274,
+				260
+			],
+			"en": [
+				274,
+				260
+			]
+		}
+	},
+	{
+		"id": "menu-quality",
+		"group": "controls",
+		"title": {
+			"zh": "清晰度与线路菜单",
+			"en": "Quality and route menu"
+		},
+		"size": {
+			"zh": [
+				260,
+				330
+			],
+			"en": [
+				260,
+				330
+			]
+		}
+	},
+	{
+		"id": "menu-zoom",
+		"group": "controls",
+		"title": {
+			"zh": "照片缩放菜单",
+			"en": "Photo zoom menu"
+		},
+		"size": {
+			"zh": [
+				260,
+				390
+			],
+			"en": [
+				260,
+				390
+			]
+		}
+	},
+	{
+		"id": "menu-plugin",
+		"group": "controls",
+		"title": {
+			"zh": "插件操作菜单",
+			"en": "Plugin actions menu"
+		},
+		"size": {
+			"zh": [
+				280,
+				280
+			],
+			"en": [
+				280,
+				280
+			]
+		}
+	},
+	{
+		"id": "menu-preset",
+		"group": "controls",
+		"title": {
+			"zh": "工作区预设菜单",
+			"en": "Workspace presets menu"
+		},
+		"size": {
+			"zh": [
+				396,
+				610
+			],
+			"en": [
+				396,
+				610
+			]
+		}
+	},
+	{
+		"id": "side-playlist",
+		"group": "sidebar",
+		"title": {
+			"zh": "播放列表：来自文件夹",
+			"en": "Playlist: from a folder"
+		},
+		"size": {
+			"zh": [
+				301,
+				840
+			],
+			"en": [
+				301,
+				840
+			]
+		}
+	},
+	{
+		"id": "side-queue",
+		"group": "sidebar",
+		"title": {
+			"zh": "播放列表：队列与插件选集",
+			"en": "Playlist: queue and plugin episodes"
+		},
+		"size": {
+			"zh": [
+				301,
+				840
+			],
+			"en": [
+				301,
+				840
+			]
+		}
+	},
+	{
+		"id": "side-home",
+		"group": "sidebar",
+		"title": {
+			"zh": "浏览：首页",
+			"en": "Browse: home"
+		},
+		"size": {
+			"zh": [
+				301,
+				840
+			],
+			"en": [
+				301,
+				840
+			]
+		}
+	},
+	{
+		"id": "side-folder2",
+		"group": "sidebar",
+		"title": {
+			"zh": "浏览：文件夹，大封面",
+			"en": "Browse: folder with large covers"
+		},
+		"size": {
+			"zh": [
+				301,
+				840
+			],
+			"en": [
+				301,
+				840
+			]
+		}
+	},
+	{
+		"id": "side-folder1",
+		"group": "sidebar",
+		"title": {
+			"zh": "浏览：文件夹，紧凑",
+			"en": "Browse: folder, compact"
+		},
+		"size": {
+			"zh": [
+				301,
+				840
+			],
+			"en": [
+				301,
+				840
+			]
+		}
+	},
+	{
+		"id": "side-source",
+		"group": "sidebar",
+		"title": {
+			"zh": "浏览：插件数据源",
+			"en": "Browse: plugin source"
+		},
+		"size": {
+			"zh": [
+				301,
+				840
+			],
+			"en": [
+				301,
+				840
+			]
+		}
+	},
+	{
+		"id": "side-empty",
+		"group": "sidebar",
+		"title": {
+			"zh": "浏览：还没打开文件夹",
+			"en": "Browse: no folder open"
+		},
+		"size": {
+			"zh": [
+				301,
+				840
+			],
+			"en": [
+				301,
+				840
+			]
+		}
+	},
+	{
+		"id": "ctx-video",
+		"group": "overlays",
+		"title": {
+			"zh": "画面右键菜单：视频",
+			"en": "Picture context menu: video"
+		},
+		"size": {
+			"zh": [
+				330,
+				760
+			],
+			"en": [
+				330,
+				760
+			]
+		}
+	},
+	{
+		"id": "ctx-photo",
+		"group": "overlays",
+		"title": {
+			"zh": "画面右键菜单：照片",
+			"en": "Picture context menu: photo"
+		},
+		"size": {
+			"zh": [
+				330,
+				638
+			],
+			"en": [
+				330,
+				638
+			]
+		}
+	},
+	{
+		"id": "ctx-extra",
+		"group": "overlays",
+		"title": {
+			"zh": "画面右键菜单：按情况出现的项",
+			"en": "Picture context menu: conditional items"
+		},
+		"size": {
+			"zh": [
+				330,
+				467
+			],
+			"en": [
+				330,
+				467
+			]
+		}
+	},
+	{
+		"id": "ctx-row",
+		"group": "overlays",
+		"title": {
+			"zh": "侧栏条目的右键菜单",
+			"en": "Sidebar item context menu"
+		},
+		"size": {
+			"zh": [
+				330,
+				312
+			],
+			"en": [
+				330,
+				312
+			]
+		}
+	},
+	{
+		"id": "ctx-folder",
+		"group": "overlays",
+		"title": {
+			"zh": "侧栏的目录操作菜单",
+			"en": "Sidebar folder actions menu"
+		},
+		"size": {
+			"zh": [
+				330,
+				379
+			],
+			"en": [
+				330,
+				379
+			]
+		}
+	},
+	{
+		"id": "ctx-sort",
+		"group": "overlays",
+		"title": {
+			"zh": "侧栏的排序方式",
+			"en": "Sidebar sort orders"
+		},
+		"size": {
+			"zh": [
+				330,
+				324
+			],
+			"en": [
+				330,
+				324
+			]
+		}
+	},
+	{
+		"id": "ctx-source",
+		"group": "overlays",
+		"title": {
+			"zh": "侧栏的数据源操作菜单",
+			"en": "Sidebar source actions menu"
+		},
+		"size": {
+			"zh": [
+				330,
+				180
+			],
+			"en": [
+				330,
+				180
+			]
+		}
+	},
+	{
+		"id": "ctx-app",
+		"group": "overlays",
+		"title": {
+			"zh": "Windows 应用菜单",
+			"en": "App menu on Windows"
+		},
+		"size": {
+			"zh": [
+				330,
+				442
+			],
+			"en": [
+				330,
+				442
+			]
+		}
+	},
+	{
+		"id": "dlg-palette",
+		"group": "overlays",
+		"title": {
+			"zh": "命令面板",
+			"en": "Command palette"
+		},
+		"size": {
+			"zh": [
+				646,
+				760
+			],
+			"en": [
+				646,
+				760
+			]
+		}
+	},
+	{
+		"id": "dlg-url",
+		"group": "overlays",
+		"title": {
+			"zh": "打开网络流",
+			"en": "Open network stream"
+		},
+		"size": {
+			"zh": [
+				538,
+				280
+			],
+			"en": [
+				538,
+				280
+			]
+		}
+	},
+	{
+		"id": "dlg-goto",
+		"group": "overlays",
+		"title": {
+			"zh": "跳转到指定时间",
+			"en": "Go to time"
+		},
+		"size": {
+			"zh": [
+				538,
+				300
+			],
+			"en": [
+				538,
+				300
+			]
+		}
+	},
+	{
+		"id": "dlg-marker",
+		"group": "overlays",
+		"title": {
+			"zh": "编辑时间标记",
+			"en": "Edit time marker"
+		},
+		"size": {
+			"zh": [
+				538,
+				280
+			],
+			"en": [
+				538,
+				280
+			]
+		}
+	},
+	{
+		"id": "dlg-preset",
+		"group": "overlays",
+		"title": {
+			"zh": "保存为新预设",
+			"en": "Save as new preset"
+		},
+		"size": {
+			"zh": [
+				538,
+				370
+			],
+			"en": [
+				538,
+				380
+			]
+		}
+	},
+	{
+		"id": "dlg-github",
+		"group": "overlays",
+		"title": {
+			"zh": "从 GitHub 安装插件",
+			"en": "Install a plugin from GitHub"
+		},
+		"size": {
+			"zh": [
+				538,
+				390
+			],
+			"en": [
+				538,
+				390
+			]
+		}
+	},
+	{
+		"id": "dlg-consent",
+		"group": "overlays",
+		"title": {
+			"zh": "插件权限审核",
+			"en": "Plugin permission review"
+		},
+		"size": {
+			"zh": [
+				538,
+				480
+			],
+			"en": [
+				538,
+				480
+			]
+		}
+	},
+	{
+		"id": "dlg-remove",
+		"group": "overlays",
+		"title": {
+			"zh": "删除插件",
+			"en": "Remove a plugin"
+		},
+		"size": {
+			"zh": [
+				538,
+				260
+			],
+			"en": [
+				538,
+				260
+			]
+		}
+	},
+	{
+		"id": "hud-info",
+		"group": "overlays",
+		"title": {
+			"zh": "媒体详情：视频",
+			"en": "Media info: video"
+		},
+		"size": {
+			"zh": [
+				370,
+				590
+			],
+			"en": [
+				370,
+				600
+			]
+		}
+	},
+	{
+		"id": "hud-infophoto",
+		"group": "overlays",
+		"title": {
+			"zh": "媒体详情：照片",
+			"en": "Media info: photo"
+		},
+		"size": {
+			"zh": [
+				370,
+				450
+			],
+			"en": [
+				370,
+				450
+			]
+		}
+	},
+	{
+		"id": "hud-stats",
+		"group": "overlays",
+		"title": {
+			"zh": "播放统计",
+			"en": "Playback stats"
+		},
+		"size": {
+			"zh": [
+				300,
+				330
+			],
+			"en": [
+				300,
+				330
+			]
+		}
+	},
+	{
+		"id": "hud-osd",
+		"group": "overlays",
+		"title": {
+			"zh": "顶部提示",
+			"en": "Notifications"
+		},
+		"size": {
+			"zh": [
+				420,
+				250
+			],
+			"en": [
+				420,
+				250
+			]
+		}
+	},
+	{
+		"id": "set-general",
+		"group": "settings",
+		"title": {
+			"zh": "常规：基础设置",
+			"en": "General: basics"
+		},
+		"size": {
+			"zh": [
+				802,
+				545
+			],
+			"en": [
+				802,
+				596
+			]
+		}
+	},
+	{
+		"id": "set-data",
+		"group": "settings",
+		"title": {
+			"zh": "常规：数据与备份",
+			"en": "General: data and backup"
+		},
+		"size": {
+			"zh": [
+				802,
+				680
+			],
+			"en": [
+				802,
+				732
+			]
+		}
+	},
+	{
+		"id": "set-theme",
+		"group": "settings",
+		"title": {
+			"zh": "外观：主题与字体",
+			"en": "Appearance: themes and fonts"
+		},
+		"size": {
+			"zh": [
+				802,
+				980
+			],
+			"en": [
+				802,
+				983
+			]
+		}
+	},
+	{
+		"id": "set-layout",
+		"group": "settings",
+		"title": {
+			"zh": "外观：布局与悬浮层",
+			"en": "Appearance: layout and overlays"
+		},
+		"size": {
+			"zh": [
+				802,
+				640
+			],
+			"en": [
+				802,
+				670
+			]
+		}
+	},
+	{
+		"id": "set-preset",
+		"group": "settings",
+		"title": {
+			"zh": "外观：工作区预设",
+			"en": "Appearance: workspace presets"
+		},
+		"size": {
+			"zh": [
+				802,
+				780
+			],
+			"en": [
+				802,
+				780
+			]
+		}
+	},
+	{
+		"id": "set-video",
+		"group": "settings",
+		"title": {
+			"zh": "播放：视频播放",
+			"en": "Playback: video"
+		},
+		"size": {
+			"zh": [
+				802,
+				1620
+			],
+			"en": [
+				802,
+				1698
+			]
+		}
+	},
+	{
+		"id": "set-mouse",
+		"group": "settings",
+		"title": {
+			"zh": "播放：鼠标与手势",
+			"en": "Playback: mouse and gestures"
+		},
+		"size": {
+			"zh": [
+				802,
+				620
+			],
+			"en": [
+				802,
+				693
+			]
+		}
+	},
+	{
+		"id": "set-photo",
+		"group": "settings",
+		"title": {
+			"zh": "播放：照片浏览",
+			"en": "Playback: photos"
+		},
+		"size": {
+			"zh": [
+				802,
+				340
+			],
+			"en": [
+				802,
+				340
+			]
+		}
+	},
+	{
+		"id": "set-sub",
+		"group": "settings",
+		"title": {
+			"zh": "字幕与音频：字幕",
+			"en": "Subtitles & Audio: subtitles"
+		},
+		"size": {
+			"zh": [
+				802,
+				830
+			],
+			"en": [
+				802,
+				876
+			]
+		}
+	},
+	{
+		"id": "set-audio",
+		"group": "settings",
+		"title": {
+			"zh": "字幕与音频：音频",
+			"en": "Subtitles & Audio: audio"
+		},
+		"size": {
+			"zh": [
+				802,
+				645
+			],
+			"en": [
+				802,
+				692
+			]
+		}
+	},
+	{
+		"id": "set-keys",
+		"group": "settings",
+		"title": {
+			"zh": "快捷键（排成两列，应用里是一列）",
+			"en": "Shortcuts (two columns here, one in the app)"
+		},
+		"size": {
+			"zh": [
+				802,
+				1900
+			],
+			"en": [
+				802,
+				1900
+			]
+		}
+	},
+	{
+		"id": "set-plug",
+		"group": "settings",
+		"title": {
+			"zh": "插件：已安装",
+			"en": "Plugins: installed"
+		},
+		"size": {
+			"zh": [
+				802,
+				500
+			],
+			"en": [
+				802,
+				500
+			]
+		}
+	},
+	{
+		"id": "set-plugone",
+		"group": "settings",
+		"title": {
+			"zh": "插件：单个插件",
+			"en": "Plugins: one plugin"
+		},
+		"size": {
+			"zh": [
+				802,
+				560
+			],
+			"en": [
+				802,
+				560
+			]
+		}
+	},
+	{
+		"id": "set-plugfind",
+		"group": "settings",
+		"title": {
+			"zh": "插件：发现",
+			"en": "Plugins: discover"
+		},
+		"size": {
+			"zh": [
+				802,
+				560
+			],
+			"en": [
+				802,
+				560
+			]
+		}
+	},
+	{
+		"id": "set-plugperm",
+		"group": "settings",
+		"title": {
+			"zh": "插件：权限",
+			"en": "Plugins: permissions"
+		},
+		"size": {
+			"zh": [
+				802,
+				480
+			],
+			"en": [
+				802,
+				480
+			]
+		}
+	},
+	{
+		"id": "set-about",
+		"group": "settings",
+		"title": {
+			"zh": "关于",
+			"en": "About"
+		},
+		"size": {
+			"zh": [
+				802,
+				760
+			],
+			"en": [
+				802,
+				760
+			]
+		}
+	}
+]

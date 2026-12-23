@@ -1,0 +1,55 @@
+---
+// Every recorded release, newest first, with what changed since the one before it.
+import { changes, design, designUrl, versions, type Board, type Lang } from '../design';
+
+const lang: Lang = Astro.currentLocale === 'en' ? 'en' : 'zh';
+const en = lang === 'en';
+const rows = versions.map((version) => {
+	const diff = changes(version);
+	return {
+		version,
+		count: design(version).length,
+		previous: diff?.previous,
+		parts: diff && [
+			{ label: en ? 'Added' : '新增', boards: diff.added, version },
+			{ label: en ? 'Changed' : '改动', boards: diff.changed, version },
+			{ label: en ? 'Removed' : '去掉', boards: diff.removed, version: diff.previous },
+		].filter((p) => p.boards.length),
+	};
+});
+const link = (version: string, b: Board) => designUrl(lang, version, b.id);
+---
+
+{
+	rows.map((r, i) => (
+		<section>
+			<p>
+				<a href={designUrl(lang, r.version)}>
+					<strong>Iris v{r.version}</strong>
+				</a>
+				{i === 0 && (en ? ' (latest)' : '（最新）')} · {r.count} {en ? 'drawings' : '张'}
+			</p>
+			{!r.parts && <p>{en ? 'The first recorded release.' : '第一个有记录的版本。'}</p>}
+			{r.parts?.length === 0 && <p>{en ? `Same as v${r.previous}.` : `和 v${r.previous} 相同。`}</p>}
+			{r.parts && r.parts.length > 0 && (
+				<Fragment>
+					<p>{en ? `Compared with v${r.previous}:` : `和 v${r.previous} 相比：`}</p>
+					<ul>
+						{r.parts.map((p) => (
+							<li>
+								{p.label}
+								{en ? ': ' : '：'}
+								{p.boards.map((b, n) => (
+									<Fragment>
+										{n > 0 && (en ? ', ' : '、')}
+										<a href={link(p.version, b)}>{b.title[lang]}</a>
+									</Fragment>
+								))}
+							</li>
+						))}
+					</ul>
+				</Fragment>
+			)}
+		</section>
+	))
+}
