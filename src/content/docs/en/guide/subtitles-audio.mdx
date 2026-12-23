@@ -1,7 +1,7 @@
 ---
 title: Subtitles and audio
 description: Switch subtitle and audio tracks, load external subtitles, show two languages, adjust timing and style, and set channels, EQ and output device.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 ## Choose subtitles
@@ -40,7 +40,11 @@ The subtitle menu also has controls for delay, vertical position and scale.
 
 Settings → Subtitles & Audio → Subtitles has the font, size, outline, shadow, background and vertical position. Changes apply right away.
 
-ASS subtitles carry their own layout and effects, which Iris keeps by default. To apply your settings to them too, change ASS Style Override:
+The vertical position goes from 0 to 150%. 100% is the original place, lower numbers move subtitles up, and anything above 100% moves them down into the black bar below the picture (from v0.0.46; the limit was 100% before).
+
+Picture-based subtitles such as PGS and SUP can't be resized or moved.
+
+ASS subtitles carry their own layout and effects, which Iris keeps by default. To apply your settings to them too, change ASS Style Override. Scale Only is enough for the size; to move them, choose Force Style:
 
 | Option | Effect |
 |---|---|
@@ -60,5 +64,7 @@ These are in Settings → Subtitles & Audio → Audio. Some are in the audio men
 - **Output device**: switch to headphones or speakers; it takes effect at once.
 - **Audio Channels**: for surround sound on headphones or two speakers, leave it on Auto Safe, or fix it to stereo or mono.
 - **Audio EQ Preset**: presets for voices, bass, cinema and late night. Late Night narrows the gap between loud and quiet.
-- **Boost Volume Up to 150%**: for quiet files; it may distort slightly.
+- **Boost Volume Up to 200%**: for quiet files; it may distort slightly. The limit is 150% in v0.0.55 and earlier. You can turn it on in the audio menu too.
 - **Speed Pitch Correction**: keeps voices at their normal pitch when you change the speed.
+
+Right-click the volume on the controls to go back to 100% (from v0.0.56). From v0.0.57, volume between 0 and 100% changes the way it does in browsers and most players, so the same number may not sound as loud as it did before.

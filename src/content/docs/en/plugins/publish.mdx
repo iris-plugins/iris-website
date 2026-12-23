@@ -1,7 +1,7 @@
 ---
 title: Package and publish
 description: Publish a plugin on GitHub Releases so users can install and update it with owner/repo, and submit it to the community directory.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 The easiest way for users to install a plugin is to type your GitHub repository into Iris. For that, the repository's GitHub Release needs two files: the `.irisplugin` package and `SHA256SUMS`.
@@ -117,8 +117,8 @@ From Iris v0.0.30 the directory shows every listed entry. v0.0.27–v0.0.29 only
 - `kind` is `theme`, `source` or `tool`.
 - `github_spec` uses the same forms as a manual install and points at your own repository.
 - `author` is your name or GitHub username. The directory card also shows the repository address, which is what users go by.
-- `min_iris_version` (optional): Iris releases below it can't install the plugin. See [Setting the minimum version](/iris-website/en/plugins/overview/#setting-the-minimum-version); a plugin packaged for API `0.0.3` uses `"0.0.43"`.
+- `min_iris_version` (optional): Iris releases below it can't install the plugin. See [Setting the minimum version](/iris-website/en/plugins/overview/#setting-the-minimum-version); a plugin packaged for API `0.0.3` uses `"0.0.43"`, one for `0.1.0` uses `"0.0.44"` and one for `0.1.1` uses `"0.0.54"`.
 - `api_version`: required from v0.0.41, and the same as `api_version` in the package's `plugin.json`. When Iris finds it incompatible, it refuses the install and asks the user to update the plugin or Iris.
 - `permissions_hint` is only a hint while browsing. The real permissions are the ones in the package's `plugin.json`, shown in the review dialog.
 
-For every field and its length limits, see the [community directory spec](https://github.com/Alpenl/iris/blob/v0.0.43/docs/PLUGIN_REGISTRY.md). Iris v0.0.26 and earlier read [`examples/registry.json`](https://github.com/Alpenl/iris/blob/main/examples/registry.json) in the iris repository instead. It is kept only for those releases, and new plugins don't need to be added there.
+For every field and its length limits, see the [community directory spec](https://github.com/Alpenl/iris/blob/v0.0.59/docs/PLUGIN_REGISTRY.md). Iris v0.0.26 and earlier read [`examples/registry.json`](https://github.com/Alpenl/iris/blob/main/examples/registry.json) in the iris repository instead. It is kept only for those releases, and new plugins don't need to be added there.

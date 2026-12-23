@@ -1,12 +1,12 @@
 ---
 title: View photos
 description: Browse, zoom, the gallery, side-by-side comparison, ratings and color labels, copying originals, slideshows, EXIF, wide-gamut color and remote photos.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
-Open a photo or a whole folder, then move through it with the arrow keys. Photos and videos can share a folder; the sidebar can filter by type.
+Open a photo or a whole folder, then move through it with the arrow keys. If you're already viewing a photo, double-clicking another one in your file manager opens a new window (from v0.0.59). Photos and videos can share a folder; the sidebar can filter by type.
 
-From v0.0.41, local photos in common formats open in Iris's own viewer: a preview appears first, then the detail loads. For a format, size or color profile it doesn't support, Iris hands the photo to mpv instead, keeping rotation, flips and privacy choices. On Windows, large WebP, BMP and single-page TIFF images open faster from v0.0.43.
+From v0.0.41, local photos in common formats open in Iris's own viewer: a preview appears first, then the detail loads. For a format, size or color profile it doesn't support, Iris hands the photo to mpv instead, keeping rotation, flips and privacy choices. On Windows, large WebP, BMP and single-page TIFF images open faster from v0.0.43. From v0.0.57 panoramas use Iris's own viewer too, and photos at 1:1 look sharper.
 
 ## Browse
 
@@ -62,7 +62,7 @@ Right-click a photo to copy the image itself, copy the file, or copy all the ori
 
 ## Slideshow
 
-Press <kbd>P</kbd> to start or pause, or <kbd>Shift</kbd><kbd>P</kbd> to shuffle. Each photo stays for 3, 5 or 10 seconds. Choose under More on the controls; the default is 5. The timer starts once the photo is ready, and zooming in pauses the slideshow.
+Press <kbd>P</kbd> to start or pause, or <kbd>Shift</kbd><kbd>P</kbd> to shuffle. Each photo stays for 3, 5 or 10 seconds. Choose under More on the controls; the default is 5. The timer starts once the photo is ready, and zooming in pauses the slideshow. When shuffling, photos that can't be opened are skipped (from v0.0.53).
 
 ## Photo info
 

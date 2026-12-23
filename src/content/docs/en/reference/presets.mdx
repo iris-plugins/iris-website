@@ -1,7 +1,7 @@
 ---
 title: Workspace presets
 description: How a plugin provides workspace presets — the preset field in plugin.json, every setting it can change, the permissions it needs, and the runtime commands and events.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -94,7 +94,7 @@ Every setting in `layout` and `playback` is optional. Anything you leave out kee
 | `on_eof` | `pause` / `next` / `repeat_all` / `loop` / `shuffle` | At the end: Pause at End / Play Next / Repeat All / Repeat One / Shuffle. `repeat_all` and `shuffle` <Since v="0.0.27" /> |
 | `seek_step` | 1–60 | Seek step in seconds |
 | `sub_scale` | 0.5–2.5 | Subtitle scale |
-| `sub_pos` | 0–100 | Subtitle vertical position. Needs `control_playback` |
+| `sub_pos` | 0–150 | Subtitle vertical position. 100 is the original place, and more than 100 moves subtitles down into the black bar below the picture <Since v="0.0.46" />. v0.0.43–v0.0.45 stop at 100, so don't go above it if you support them. Needs `control_playback` |
 | `sub_border_size` | 0–6 | Subtitle outline width |
 | `sub_shadow_offset` | 0–4 | Subtitle shadow offset |
 | `sub_back_opacity` | 0–100 | Subtitle background opacity |
@@ -144,7 +144,7 @@ In the Rust SDK, use `PresetLayoutBuilder::new().exclusive_sidebar(true)`.
 ## What the host keeps
 
 - A preset can't enable or disable other plugins, and can't use another plugin's theme.
-- Switching back to Default always restores the user's own settings.
+- Switching back to Default Workspace always restores the user's own settings.
 - Reset appearance (<kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>R</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd>) leaves any plugin preset.
 
 ## Strict validation
@@ -194,7 +194,7 @@ let cmds = vec![
 | Command | What it does |
 |---|---|
 | `SetPreset { preset }` | Replaces the manifest's `preset`; `null` clears it. The rules are the same as in the manifest. An update less than 500 ms after the previous one is dropped |
-| `ActivatePreset { active }` | `true` switches to this plugin's preset; `false` leaves it and goes back to Default. In the SDK these are `activate_preset()` and `deactivate_preset()` |
+| `ActivatePreset { active }` | `true` switches to this plugin's preset; `false` leaves it and goes back to Default Workspace. In the SDK these are `activate_preset()` and `deactivate_preset()` |
 
 `ActivatePreset` only works in an event the user caused: running a command (`Command`), clicking one of the plugin's buttons (`Action`), submitting a dialog (`ModalSubmit`) or clicking an action on a source entry (`SourceEntryAction`). Sent at any other time, such as from a timer or a playback event, it is refused.
 

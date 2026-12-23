@@ -1,7 +1,7 @@
 ---
 title: Manifest and permissions
 description: Every plugin.json field, its limits, and the 19 permissions.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -46,7 +46,7 @@ Every plugin package has a `plugin.json` at its root. It is strictly checked JSO
 | `version` | string | yes | Version: one line, at most 64 bytes. SemVer such as `0.1.0` is recommended |
 | `protocol` | number | yes | Always `2` |
 | `abi` | number | yes | Always `2` |
-| `api_version` <Since v="0.0.27" /> | string | yes | Plugin API version, currently `"0.0.3"`. Must be `major.minor.patch`, at most 32 bytes. While the API is at `0.0.x` it must equal Iris's API version exactly; when the field is missing or incompatible, install and loading are refused with a message saying whether the plugin or Iris needs updating. For Rust plugins it matches the `iris-plugin-sdk` version |
+| `api_version` <Since v="0.0.27" /> | string | yes | The lowest plugin API version the plugin needs. Must be `major.minor.patch`, at most 32 bytes. `"0.0.3"` works on v0.0.43 and later, `"0.1.0"` needs v0.0.44 and `"0.1.1"` needs v0.0.54; see [Which API version to use](/iris-website/en/plugins/overview/#which-api-version-to-use). When the field is missing or incompatible, install and loading are refused with a message saying whether the plugin or Iris needs updating. For Rust plugins it matches the `iris-plugin-sdk` version |
 | `author` | string | no | Author, at most 256 bytes |
 | `description` | string | no | Summary, at most 2048 bytes |
 | `entry` | string or `null` | yes | `"plugin.wasm"` for a Wasm plugin (no other value is allowed), `null` for a declarative plugin. When `entry` is `null`, at least one of `theme`, `preset`, `workbench` and `component_slots` must be present |
@@ -67,7 +67,7 @@ Every plugin package has a `plugin.json` at its root. It is strictly checked JSO
 | `subscribe_events` | array of strings | no | Extra host events to receive: `media_closed`, `media_ended`, `seeked`, `workspace_changed`, `queue_changed`. Without subscribing, the plugin doesn't get them. No duplicates, at most 64 |
 | `settings_command_id` | string | no | Shows a Settings button on the plugin's detail page that runs this command. Must be an ID declared in `commands` |
 
-Every level of the manifest accepts only the documented fields <Since v="0.0.41" />: an unknown field or value at the top level, in `theme`, in `theme.shell` or in `preset` means the install is refused. A plugin with `"api_version": "0.0.3"` needs Iris v0.0.43; see [Compatibility](/iris-website/en/plugins/overview/#compatibility).
+Every level of the manifest accepts only the documented fields <Since v="0.0.41" />: an unknown field or value at the top level, in `theme`, in `theme.shell` or in `preset` means the install is refused. A plugin with `"api_version": "0.0.3"` needs Iris v0.0.43 or later; see [Compatibility](/iris-website/en/plugins/overview/#compatibility).
 
 ### ID rules
 
@@ -219,7 +219,7 @@ A setting the user changes by hand stays theirs until the next media opens. When
 | `max_payload_bytes` | The most that can be sent at once, from 1 byte to 1 MiB |
 | `disclosure` | What the confirmation tells the user, at most 512 bytes |
 
-For a complete example, see [subtitle-translator](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/subtitle-translator).
+For a complete example, see [subtitle-translator](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/subtitle-translator).
 
 ## Permissions
 

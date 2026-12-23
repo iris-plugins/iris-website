@@ -1,7 +1,7 @@
 ---
 title: Custom workbench
 description: Give Iris a whole new player interface in JSON, from a round dial to a wall of posters. No code and no permissions needed.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -18,16 +18,18 @@ A workbench is declarative: you describe the interface in JSON, and Iris draws i
 
 ## Quick start
 
-You need Python 3.11 or later and the source of Iris v0.0.43. You don't need Rust.
+You need Python 3.11 or later and the source of Iris v0.0.59. You don't need Rust.
 
 ```bash
-git clone --depth 1 --branch v0.0.43 https://github.com/Alpenl/iris.git
+git clone --depth 1 --branch v0.0.59 https://github.com/Alpenl/iris.git
 python3 iris/scripts/iris-plugin.py init my-workbench \
   --template workbench --id yourname.my-workbench --name "My Workbench"
 python3 iris/scripts/iris-plugin.py pack my-workbench
 ```
 
 In Settings → Plugins → Discover, under Manual Install, click Local Package… and choose the `.irisplugin` you built. Then click Switch to Workbench on the plugin's detail page.
+
+The scaffold sets `api_version` in `plugin.json` to `"0.1.1"`, which needs Iris v0.0.54 or later. Change it to `"0.0.3"` before packaging, and the workbench installs on every release from v0.0.43 on.
 
 The scaffold creates:
 
@@ -183,7 +185,7 @@ The interface refers to them with `message_key`. If a language lacks a key, the 
 
 A Wasm plugin can draw a `region`, for example to mark chapters. It receives `WorkbenchRegionRequest` and answers with `SetWorkbenchRegion`, holding at most 256 shapes: lines, arcs, circles and polylines. They can't be clicked and can't contain text.
 
-If chapters are all you need, request `read_chapters` rather than the broader `read_state`. For a complete example, see [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial-marks).
+If chapters are all you need, request `read_chapters` rather than the broader `read_state`. For a complete example, see [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial-marks).
 
 ## Component slots
 
@@ -204,8 +206,8 @@ A workbench can leave room with a `slot`, and other plugins put components there
 
 ## Examples
 
-- [amber-dial](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial): a round dial with an arc-shaped seek bar, a lyrics window and three languages;
-- [deep-cinema](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/deep-cinema): a list of sources, a wall of posters, a detail page and a player page;
-- [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial-marks): chapter marks for the dial, drawn with Wasm.
+- [amber-dial](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial): a round dial with an arc-shaped seek bar, a lyrics window and three languages;
+- [deep-cinema](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/deep-cinema): a list of sources, a wall of posters, a detail page and a player page;
+- [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial-marks): chapter marks for the dial, drawn with Wasm.
 
 When it's ready, follow [Package and publish](/iris-website/en/plugins/publish/) to release it on GitHub.

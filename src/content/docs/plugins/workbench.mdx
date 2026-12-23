@@ -1,7 +1,7 @@
 ---
 title: 自定义工作台
 description: 用 JSON 给 Iris 换一整套播放界面：圆形唱盘、影院式海报墙或极简播放条。不写代码，也不需要权限。
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 import Since from '../../../components/Since.astro';
@@ -18,16 +18,18 @@ import Since from '../../../components/Since.astro';
 
 ## 快速开始
 
-需要 Python 3.11 以上和 Iris v0.0.43 的源码，不需要 Rust。
+需要 Python 3.11 以上和 Iris v0.0.59 的源码，不需要 Rust。
 
 ```bash
-git clone --depth 1 --branch v0.0.43 https://github.com/Alpenl/iris.git
+git clone --depth 1 --branch v0.0.59 https://github.com/Alpenl/iris.git
 python3 iris/scripts/iris-plugin.py init my-workbench \
   --template workbench --id yourname.my-workbench --name "My Workbench"
 python3 iris/scripts/iris-plugin.py pack my-workbench
 ```
 
 在「设置 → 插件 → 发现」的「手动安装」里点「本地安装包…」，选打出来的 `.irisplugin`。装好后在插件详情页点「切换到工作台」。
+
+脚手架在 `plugin.json` 里写的 `api_version` 是 `"0.1.1"`，需要 Iris v0.0.54 及以上。把它改成 `"0.0.3"` 再打包，v0.0.43 起的版本就都能装。
 
 脚手架生成的文件：
 
@@ -183,7 +185,7 @@ python3 iris/scripts/iris-plugin.py pack my-workbench
 
 `region` 可以由 Wasm 插件来画，比如按章节画刻度。插件收到 `WorkbenchRegionRequest` 后，用 `SetWorkbenchRegion` 返回最多 256 个图形（线、圆弧、圆、折线）。这些图形不能点击，也不能带文字。
 
-只需要章节的话，申请 `read_chapters` 权限就够了，不用申请范围更大的 `read_state`。完整例子见 [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial-marks)。
+只需要章节的话，申请 `read_chapters` 权限就够了，不用申请范围更大的 `read_state`。完整例子见 [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial-marks)。
 
 ## 组件插槽
 
@@ -204,8 +206,8 @@ python3 iris/scripts/iris-plugin.py pack my-workbench
 
 ## 例子
 
-- [amber-dial](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial)：圆形唱盘，圆弧进度条，带歌词辅助窗和三种语言；
-- [deep-cinema](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/deep-cinema)：来源列表、海报墙、详情页和播放页；
-- [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/amber-dial-marks)：用 Wasm 给唱盘画章节刻度。
+- [amber-dial](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial)：圆形唱盘，圆弧进度条，带歌词辅助窗和三种语言；
+- [deep-cinema](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/deep-cinema)：来源列表、海报墙、详情页和播放页；
+- [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial-marks)：用 Wasm 给唱盘画章节刻度。
 
 做好之后，按[打包与发布](/iris-website/plugins/publish/)发到 GitHub。

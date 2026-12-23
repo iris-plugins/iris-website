@@ -1,7 +1,7 @@
 ---
 title: Versions and changes
 description: Which Iris release these docs describe, where the docs for older releases are, and what changed for plugins in each Iris release.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 import docs from '../../../../versions.json';
@@ -17,7 +17,7 @@ Version numbers appear in three places on the site:
 - **Under each page title**: the release the page was last written for and checked against. When it is older than the header's release it turns orange, which means the page hasn't been checked against the newer release yet.
 - **Next to fields and features**: a badge such as <Since v="0.0.26" /> means it works from that release on. It links to that release's changes below.
 
-Iris is still before 0.1.0, so use the latest release; Iris tells you about updates in the app. While the plugin API is at `0.0.x` the versions must match exactly, so one plugin package works only on Iris releases with the same API version; see [Compatibility](/iris-website/en/plugins/overview/#compatibility). When you publish, [set the minimum version](/iris-website/en/plugins/overview/#setting-the-minimum-version) in the community directory.
+Iris is still before 0.1.0, so use the latest release; Iris tells you about updates in the app. A plugin made for v0.0.43 (API `0.0.3`) also runs on every later release so far; older plugins don't. See [Compatibility](/iris-website/en/plugins/overview/#compatibility). When you publish, [set the minimum version](/iris-website/en/plugins/overview/#setting-the-minimum-version) in the community directory.
 
 ## Docs for older releases
 
@@ -25,7 +25,8 @@ Each time the docs move to a newer Iris release, the docs repository gets an `ir
 
 | Iris release | Docs snapshot |
 |---|---|
-| v0.0.41 and later | This site. v0.0.41 and v0.0.42 have no snapshot of their own; version badges mark what differs from v0.0.43 |
+| v0.0.44 and later | This site. Version badges mark what differs between releases |
+| v0.0.41–v0.0.43 | [`iris-v0.0.43`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.43/src/content/docs) |
 | v0.0.31–v0.0.39 | [`iris-v0.0.35`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.35/src/content/docs) |
 | v0.0.27–v0.0.30 | [`iris-v0.0.30`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.30/src/content/docs) |
 | v0.0.26 | [`iris-v0.0.26`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.26/src/content/docs) |
@@ -38,6 +39,84 @@ The snapshots are source files on GitHub, not a built site.
 ## Changes by release
 
 Only changes that matter for writing or using plugins are listed. For the full changelog, see [Iris Releases](https://github.com/Alpenl/iris/releases).
+
+### v0.0.59
+
+2026-12-23 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.59)
+
+- No change to the plugin API, which stays at `0.1.1`.
+- A window showing a photo is no longer replaced when another file is opened from the system; a new window opens instead. Plugins still run in up to four windows.
+
+### v0.0.58
+
+2026-12-23 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.58)
+
+- No change to the plugin API, which stays at `0.1.1`.
+- With Allow Simultaneous Multi-Window Playback on, several windows can be playing at the same time.
+- The WebDAV plugin that comes with Iris moves to 0.1.3 and lists bigger folders and longer file names.
+
+### v0.0.57
+
+2026-12-23 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.57)
+
+- No change to the plugin API, which stays at `0.1.1`.
+- Fixes the scope of component slots in custom workbenches, and the width of horizontal toolbars.
+
+### v0.0.56
+
+2026-12-22 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.56)
+
+- No change to the plugin API, which stays at `0.1.1`.
+- The volume limit goes from 150 to 200, and `SetVolume` accepts 0–200.
+
+### v0.0.55
+
+2026-12-22 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.55)
+
+- No change to the plugin API, which stays at `0.1.1`.
+- When Iris opens, source summaries from plugins that haven't started yet, such as saved WebDAV servers, show right away. Commands the user runs before a plugin has loaded wait in a queue.
+
+### v0.0.54
+
+2026-12-21 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.54)
+
+- **The plugin API moves to `0.1.1`** and still runs `0.0.3` and `0.1.0` plugins. The manifest and message format are unchanged, so existing plugins need no changes.
+- **Rust SDK 0.1.1** is on [crates.io](https://crates.io/crates/iris-plugin-sdk). Projects made by the scaffolder use `0.1.1` and need Iris v0.0.54 or later.
+- Playback-stop notifications and subtitle updates stay in step, so the state a plugin sees matches what is playing.
+
+### v0.0.53
+
+2026-12-21 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.53)
+
+- No change to the plugin API, which stays at `0.1.0`.
+- A plugin's confirmed state is kept through recovery, uninstalling and the first run after reinstalling. If cleanup fails, Iris says so and keeps the install record for another try.
+
+### v0.0.47–v0.0.52
+
+2026-12-20 to 2026-12-21 · [All release notes](https://github.com/Alpenl/iris/releases)
+
+- Nothing changed for plugins; the API stays at `0.1.0`.
+
+### v0.0.46
+
+2026-12-20 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.46)
+
+- No change to the plugin API, which stays at `0.1.0`.
+- `sub_pos` in a preset goes up to 150 instead of 100; see [Presets](/iris-website/en/reference/presets/#playback).
+
+### v0.0.45
+
+2026-12-20 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.45)
+
+- Nothing changed for plugins; the API stays at `0.1.0`.
+
+### v0.0.44
+
+2026-12-20 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.44)
+
+- **The plugin API moves to `0.1.0` and still runs `0.0.3` plugins.** From this release the versions no longer have to match exactly; see [Compatibility](/iris-website/en/plugins/overview/#compatibility). A plugin that says `0.1.0` won't install on v0.0.43.
+- **Rust SDK 0.1.0** adds `Init::supports`, which checks a feature against the host's API version and the granted permissions; see [Which API version to use](/iris-website/en/plugins/overview/#which-api-version-to-use).
+- Plugin IDs that differ only in upper and lower case count as a conflict and can't be installed together.
 
 ### v0.0.43
 

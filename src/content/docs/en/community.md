@@ -1,7 +1,7 @@
 ---
 title: Community and contributing
 description: Where to ask, report, suggest and share, and how to help with Iris and its docs.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 Iris is open source and moves forward on feedback and contributions. You can help without writing code.

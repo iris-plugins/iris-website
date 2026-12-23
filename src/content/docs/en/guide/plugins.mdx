@@ -1,7 +1,7 @@
 ---
 title: Install and manage plugins
 description: Install plugins from the community directory, GitHub or a local package, review permissions, and manage updates.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -48,11 +48,15 @@ For what each permission means, see the [manifest and permissions reference](/ir
 
 ## Plugin versions and Iris versions
 
-Each plugin states which version of the plugin API it was written for. Iris v0.0.43 moved the plugin API to 0.0.3 <Since v="0.0.43" />, and plugins built for the older APIs, 0.0.1 and 0.0.2, don't run on v0.0.43. One that is already installed still appears on the Installed tab but doesn't start, and its detail page says its plugin API version is too old. In the community directory such an entry shows a "Plugin needs update" badge instead of an install button, and installing it from GitHub or a local package is refused too.
+Each plugin states which version of the plugin API it was written for. A plugin that runs on v0.0.43 keeps working on later releases without an update <Since v="0.0.44" />.
 
-When that happens, check for updates on the detail page; if there is no new version yet, wait for the plugin's author to release one. A plugin with automatic updates on switches to the new version once it is released.
+Iris v0.0.43 moved the plugin API to 0.0.3 <Since v="0.0.43" />, and plugins built for the older APIs, 0.0.1 and 0.0.2, don't run on that release or later ones. One that is already installed still appears on the Installed tab but doesn't start, and its detail page says its plugin API version is too old. In the community directory such an entry shows a "Plugin needs update" badge instead of an install button, and installing it from GitHub or a local package is refused too.
 
-**Update it; don't uninstall and reinstall.** Updating keeps the plugin's accounts and settings. The plugins in the iris-plugins organization already support v0.0.43; see [Featured plugins](/iris-website/en/guide/featured-plugins/).
+The other way round, a plugin made for a newer API won't install on an older Iris. Iris asks you to update it first.
+
+When a plugin is too old, check for updates on the detail page; if there is no new version yet, wait for the plugin's author to release one. A plugin with automatic updates on switches to the new version once it is released.
+
+**Update it; don't uninstall and reinstall.** Updating keeps the plugin's accounts and settings. The plugins in the iris-plugins organization work on v0.0.43 and later; see [Featured plugins](/iris-website/en/guide/featured-plugins/).
 
 ## Manage installed plugins
 
@@ -95,9 +99,9 @@ If a theme makes the UI unusable, press <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kb
 
 ## Use a plugin's workspace presets
 
-A plugin can bring workspace presets, such as "Focus" or "Browse". They sit next to Iris's built-in presets, grouped under Plugin Presets, and you switch to them in Settings → Appearance → Presets, the preset menu or the command palette. Switching back to Default restores your own settings.
+A plugin can bring workspace presets, such as "Focus" or "Browse". They sit next to Iris's built-in presets, grouped under Plugin Presets, and you switch to them in Settings → Appearance → Presets, the preset menu or the command palette. Switching back to Default Workspace restores your own settings.
 
-Some presets let the plugin take over the sidebar <Since v="0.0.26" />: the sidebar keeps Playlist and Browse, but Browse opens straight into the plugin, and other plugins' buttons and badges are hidden for the time being. See [Presets that give a plugin the whole sidebar](/iris-website/en/guide/sidebar/#presets-that-give-a-plugin-the-whole-sidebar). Switch back to Default or another preset and the sidebar returns to normal; your saved sidebar settings aren't changed. v0.0.26–v0.0.28 still have the four-tab sidebar, where taking over leaves only that plugin's panel.
+Some presets let the plugin take over the sidebar <Since v="0.0.26" />: the sidebar keeps Playlist and Browse, but Browse opens straight into the plugin, and other plugins' buttons and badges are hidden for the time being. See [Presets that give a plugin the whole sidebar](/iris-website/en/guide/sidebar/#presets-that-give-a-plugin-the-whole-sidebar). Switch back to Default Workspace or another preset and the sidebar returns to normal; your saved sidebar settings aren't changed. v0.0.26–v0.0.28 still have the four-tab sidebar, where taking over leaves only that plugin's panel.
 
 ## Use a custom workbench
 
@@ -113,6 +117,6 @@ To make your own, see [Custom workbench](/iris-website/en/plugins/workbench/).
 
 ## Multiple windows
 
-<Since v="0.0.26" /> You can open several windows: press <kbd>⌘</kbd><kbd>N</kbd> (<kbd>Ctrl</kbd><kbd>N</kbd> on Windows) for a new window, or choose Open in New Window from the context menu. If the current window is playing something, opening another video, photo or folder also opens a new window.
+<Since v="0.0.26" /> You can open several windows: press <kbd>⌘</kbd><kbd>N</kbd> (<kbd>Ctrl</kbd><kbd>N</kbd> on Windows) for a new window, or choose Open in New Window from the context menu. If the current window is playing something or showing a photo, opening another file from your system also opens a new window.
 
 Plugins run in up to four windows at a time. Windows opened after that have only Iris's built-in features, without plugin panels, buttons or sources.

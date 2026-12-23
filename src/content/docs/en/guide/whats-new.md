@@ -1,7 +1,7 @@
 ---
 title: What each release added
-description: New features, improvements and notable fixes in every Iris release from v0.0.7 to v0.0.43.
-iris: 0.0.43
+description: New features, improvements and notable fixes in every Iris release from v0.0.7 to v0.0.59.
+iris: 0.0.59
 tableOfContents:
   minHeadingLevel: 2
   maxHeadingLevel: 2
@@ -10,6 +10,107 @@ tableOfContents:
 A few lines per release on what changes for you. For the full technical list, see [GitHub Releases](https://github.com/Alpenl/iris/releases). For plugin API changes, see [Versions and changes](/iris-website/en/reference/versions/).
 
 Iris checks for updates by itself. You can also check in Settings → About, or [download the installer](/iris-website/en/guide/install/) and install over the old version. Your settings and history stay.
+
+## v0.0.59
+
+2026-12-23 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.59)
+
+- **Presenter console** (Windows): when you play fullscreen on another screen, a small console opens on the original one. Play and pause, seek, change volume and speed or switch files there, and your audience sees no messages. See [Play on another screen](/iris-website/en/guide/playback/#play-on-another-screen-windows).
+- Double-clicking another photo while you view one opens a new window instead of replacing it. Opening Iris again from the desktop or Start menu uses an idle window, or a new one if there is none.
+- The border of a pinned Media Info panel no longer turns orange; the pin shows whether it's pinned.
+
+## v0.0.58
+
+2026-12-23 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.58)
+
+- Turn on Allow Simultaneous Multi-Window Playback in Settings → Playback → Video to play in several windows at once. By default, starting one still pauses the others.
+- Drag the Media Info panel to move it, or double-click its top to put it back. Pin it and <kbd>Esc</kbd> no longer closes it. In fullscreen, <kbd>Esc</kbd> leaves fullscreen and keeps the panel open.
+- WebDAV opens bigger folders and files with longer names.
+- Fixes an occasional red flash while resizing a window on macOS.
+
+## v0.0.57
+
+2026-12-23 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.57)
+
+- In fullscreen the controls always hide by themselves, so the picture fills the whole screen.
+- Drag a picture that isn't zoomed in to move the window, in Standard windows too. On Windows, windows snap to screen edges and to other Iris windows; hold <kbd>Shift</kbd> to prevent that.
+- Volume between 0 and 100% changes the way it does in browsers and most players, which makes low volumes easier to set.
+- The title bar shows the video codec, such as H.264, HEVC or AV1.
+- On Windows, photos at 1:1 look sharper, panoramas open in Iris's own viewer, and copied screenshots paste into more apps.
+
+## v0.0.56
+
+2026-12-22 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.56)
+
+- Saving a screenshot also copies it to the clipboard. Turn that off in Settings → Playback.
+- Volume boost goes up to 200%, from 150%, and can be turned on in the audio menu. Right-click the volume on the controls to go back to 100%.
+- An action can have several shortcuts, up to four.
+- Press <kbd>Shift</kbd><kbd>I</kbd> for the [Stats HUD](/iris-website/en/guide/playback/#media-info). Media Info lists average and live bitrate separately, and frames dropped by the output and by the decoder.
+- Choose what happens After Playback right in the context menu. The speed menu on the controls can turn on hold to speed up and set its rate.
+
+## v0.0.55
+
+2026-12-22 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.55)
+
+- With Hold Right Arrow for Temporary Speed on, hold <kbd>→</kbd> while playing to speed up, and let go to return; see [Speed](/iris-website/en/guide/playback/#speed).
+- With Windowed Edge-Hover Sidebar on, resting the pointer on the window edge opens the sidebar.
+- A Bottom Bar that is always visible sits below the picture and no longer covers it.
+- Saved WebDAV servers show as soon as Iris starts, without waiting for the plugin to load.
+- Updates on Windows are faster and no longer rely on PowerShell. Playback reads and writes the disk less.
+- Fixes <kbd>Shift</kbd> + scroll not seeking when the system turns it into horizontal scrolling.
+
+## v0.0.54
+
+2026-12-21 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.54)
+
+- When several dialogs are open, <kbd>Enter</kbd> and <kbd>Esc</kbd> act only on the top one.
+- The names and descriptions of built-in presets follow the interface language.
+- The plugin API moves to 0.1.1. Plugins that run on v0.0.43 need no update.
+
+## v0.0.53
+
+2026-12-21 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.53)
+
+- In fullscreen on Windows, moving the pointer to the top edge of the screen shows a title bar to minimize, exit fullscreen or close.
+- On Windows the picture stays visible while you resize the window, and Iris reopens where you left it. Fixes a possible crash when closing a photo.
+- Older macOS versions can load the playback library that comes with Iris.
+- A shuffled slideshow skips photos it can't open and goes on to the next one.
+- When an update check fails, Iris says which step went wrong, and retries by itself after temporary network problems.
+
+## v0.0.47–v0.0.52
+
+2026-12-20 to 2026-12-21 · [All release notes](https://github.com/Alpenl/iris/releases)
+
+These releases are mostly fixes:
+
+- On Windows, the picture stays aligned with the window while you resize, move or restore it or switch virtual desktops, without repeated black flashes.
+- Interrupted update downloads are retried, and a complete file is no longer reported as failed when the connection closes early.
+
+## v0.0.46
+
+2026-12-20 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.46)
+
+- Video and audio equalizer changes stay when you change files or restart Iris.
+- Once an [A-B loop](/iris-website/en/guide/playback/#a-b-loop) is set, the same shortcut moves whichever end is nearer. Clear the loop with <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd>.
+- Under Window & Controls, choose when the seek bar shows and when windows stay on top.
+- With several displays on Windows, <kbd>F11</kbd> and <kbd>F12</kbd> or the buttons in the title bar go fullscreen on the display you choose.
+- Subtitles can move down into the black bar below the picture. Settings explain which picture-based and ASS subtitles can be resized.
+
+## v0.0.45
+
+2026-12-20 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.45)
+
+- On Windows, the picture stays aligned with the window when you minimize, restore or maximize it or switch virtual desktops.
+- After a successful update, Iris removes old packages and partial downloads.
+
+## v0.0.44
+
+2026-12-20 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.44)
+
+- Playback positions and queue places from privacy mode no longer remain after you turn it off.
+- When history, queue or similar files are damaged or changed by something else at the same time, Iris doesn't overwrite them.
+- A click no longer lands on a different item when a list refreshes.
+- The plugin API moves to 0.1.0. Plugins for v0.0.43 keep working.
 
 ## v0.0.43
 

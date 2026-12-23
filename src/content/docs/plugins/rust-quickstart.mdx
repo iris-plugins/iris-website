@@ -1,7 +1,7 @@
 ---
 title: 快速开始：Rust 插件
 description: 用脚手架生成一个 Rust Wasm 插件，构建、测试、打包并装进 Iris。
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -15,13 +15,13 @@ import Since from '../../../components/Since.astro';
 
 ## 准备
 
-- Iris v0.0.43。本页按这一版核对，下面的仓库也固定在这一版；SDK 的版本跟随插件接口，目前是 0.0.3。更早的 Iris 用的是旧接口，装不上这里做出来的插件，见[兼容性](/iris-website/plugins/overview/#兼容性)。
+- Iris v0.0.59。本页按这一版核对，下面的仓库也固定在这一版。脚手架用插件接口和 SDK `0.1.1`，做出来的插件需要 Iris v0.0.54 及以上；想支持 v0.0.43 起的版本，看下面第 2 步。
 - [rustup](https://rustup.rs)。脚手架生成的 `rust-toolchain.toml` 固定了 Rust 1.100.0 和 `wasm32-unknown-unknown` 目标，rustup 会自动安装。
 - Python 3.11 及以上。macOS 自带的 `python3` 是 3.9，运行脚本会报 `No module named 'tomllib'`，需要另装新版（比如 `brew install python`）。
 - 一份和本页同版本的 iris 仓库，用来运行脚手架脚本：
 
   ```bash
-  git clone --branch v0.0.43 --depth 1 https://github.com/Alpenl/iris.git
+  git clone --branch v0.0.59 --depth 1 https://github.com/Alpenl/iris.git
   ```
 
 ## 步骤
@@ -57,7 +57,16 @@ import Since from '../../../components/Since.astro';
    iris-plugin-sdk = { path = "vendor/iris-plugin-sdk" }
    ```
 
-   把 `vendor/` 和 `.github/` 一起提交到插件仓库，开发机和 CI 用的就是同一份源码；它们不会进安装包。[`iris-plugin-sdk`](https://crates.io/crates/iris-plugin-sdk) 0.0.3 已经发布，也可以改成 `iris-plugin-sdk = "0.0.3"` 并删掉 `vendor/`。SDK 的版本跟随插件接口版本（与 `plugin.json` 的 `api_version` 一致），不跟随 Iris 版本。
+   把 `vendor/` 和 `.github/` 一起提交到插件仓库，开发机和 CI 用的就是同一份源码；它们不会进安装包。SDK 也发布在 [crates.io](https://crates.io/crates/iris-plugin-sdk) 上，可以改成 `iris-plugin-sdk = "=0.1.1"` 并删掉 `vendor/`。SDK 的版本跟随插件接口版本，不跟随 Iris 版本。
+
+   **想让 v0.0.43 及以后的 Iris 都能装**，把依赖改成下面这样，删掉 `vendor/`，再把 `plugin.json` 的 `api_version` 改成 `"0.0.3"`：
+
+   ```toml title="Cargo.toml"
+   [dependencies]
+   iris-plugin-sdk = "=0.0.3"
+   ```
+
+   三个接口版本怎么选，见[选哪个接口版本](/iris-website/plugins/overview/#选哪个接口版本)。
 
 3. 运行单元测试。SDK 自带 `MockHost`，测试在本机直接跑，不需要 Iris：
 
@@ -127,4 +136,4 @@ python3 .github/iris-plugin.py pack . --dev-dir ./dist/dev
 - 清单里每个字段的含义：[清单与权限参考](/iris-website/reference/manifest/)
 - 发给别人用：[打包与发布](/iris-website/plugins/publish/)
 - 给插件做一整套界面：[自定义工作台](/iris-website/plugins/workbench/)
-- 更完整的例子：iris 仓库里的 [`examples/plugins/watch-stats`](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/watch-stats) 和 [`virtual-audio`](https://github.com/Alpenl/iris/tree/v0.0.43/examples/plugins/virtual-audio)，以及官方 WebDAV 插件 [`crates/iris-plugin-webdav`](https://github.com/Alpenl/iris/tree/v0.0.43/crates/iris-plugin-webdav)。
+- 更完整的例子：iris 仓库里的 [`examples/plugins/watch-stats`](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/watch-stats) 和 [`virtual-audio`](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/virtual-audio)，以及官方 WebDAV 插件 [`crates/iris-plugin-webdav`](https://github.com/Alpenl/iris/tree/v0.0.59/crates/iris-plugin-webdav)。

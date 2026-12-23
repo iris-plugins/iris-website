@@ -1,7 +1,7 @@
 ---
 title: Appearance and presets
 description: Themes, window and control styles, interface size, fonts, and workspace presets that switch a whole layout at once.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -31,7 +31,7 @@ Choose the window and the controls separately, in any combination <Since v="0.0.
 
 | Window | What it does |
 |---|---|
-| Standard | Has a title bar |
+| Standard | Has a title bar. You can also move the window by dragging the picture while it isn't zoomed in <Since v="0.0.57" /> |
 | Frameless | The picture fills the window; drag the picture to move it. The top bar stays visible on the home screen and while the sidebar is docked. When you watch media on its own, it appears only when the pointer reaches the top edge, without moving the picture <Since v="0.0.39" /> |
 
 | Controls | What it does |
@@ -39,17 +39,33 @@ Choose the window and the controls separately, in any combination <Since v="0.0.
 | Bottom Bar | Sits on the bottom edge, across the full width |
 | Floating | Floats over the picture, clear of the edges |
 
-The Dual Row controls were retired in v0.0.41; if you used them, you get Bottom Bar instead. Both kinds hide when you don't need them. Move the pointer to the bottom of the picture to bring them back.
+The Dual Row controls were retired in v0.0.41; if you used them, you get Bottom Bar instead. By default, both kinds hide when you don't need them. Move the pointer to the bottom of the picture to bring them back.
+
+To keep the controls in view, set Timeline Visibility to Always <Since v="0.0.46" />:
+
+| Timeline Visibility | What it does |
+|---|---|
+| On Hover | The default: appears when you move the pointer there |
+| Always | Stays visible while Iris is in a window. Bottom Bar sits below the picture without covering it <Since v="0.0.55" />; Floating stays over the picture |
+| Never | Hides the seek bar |
+
+In fullscreen the controls always hide by themselves. Move the pointer to the bottom edge of the screen to bring them back <Since v="0.0.57" />.
 
 ![Frameless window with floating controls](../../../../assets/shots/floating-en.webp)
 
 Click the button next to the workspace picker in the top bar, or press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>B</kbd>, to switch between Standard and Frameless. Switching to Frameless or closing a docked sidebar fits the window to the video once, removing the space the sidebar left; once you resize the window yourself, it stops adjusting.
 
-The pin button sits right next to the red, yellow and green buttons on macOS, and with minimize, maximize and close on Windows. Click it to keep the window on top. While the window is pinned, the button keeps showing a pin.
+The pin button sits right next to the red, yellow and green buttons on macOS, and with minimize, maximize and close on Windows. Click it to keep the window on top. While the window is pinned, the button keeps showing a pin. To pin windows automatically, set Always on Top under Window & Controls to Always or While Playing <Since v="0.0.46" />. The default is Never.
+
+On Windows, a window you drag close to a screen edge or another Iris window snaps to it <Since v="0.0.57" />. Hold <kbd>Shift</kbd> while dragging to prevent that. In fullscreen on Windows, move the pointer to the top edge of the screen for a title bar with minimize, exit fullscreen and close <Since v="0.0.53" />.
 
 ### Dock Precision Controls
 
 Turn on Dock Precision Controls <Since v="0.0.43" /> to add frame-step (-1f / +1f) and [A-B loop](/iris-website/en/guide/playback/#a-b-loop) buttons to the controls. Off by default; the Study preset turns it on.
+
+## Open the sidebar from the window edge
+
+In fullscreen, moving the pointer to the side of the screen slides the sidebar out. To get the same in a window, turn on Windowed Edge-Hover Sidebar under Layout & Overlays <Since v="0.0.55" />: rest the pointer on the edge for a moment and the sidebar appears. Off by default.
 
 ## Interface size
 
@@ -71,12 +87,12 @@ A preset keeps a whole layout and some playback settings together, so you can sw
 
 | Built-in preset | What it sets |
 |---|---|
-| Default | Your own settings |
+| Default Workspace | Your own settings |
 | Cinema | Pure black theme, frameless window, floating controls, sidebar hidden |
 | Study | 3-second seek, subtitles at 1.15×, pitch correction, sidebar open, [Dock Precision Controls](#dock-precision-controls) on <Since v="0.0.43" /> |
-| Compact | A 640×360 frameless window that stays on top and fits the video |
+| Compact Pin | A 640×360 frameless window that stays on top and fits the video |
 
-When you like a layout, choose Save as New Preset in the preset menu. Switch back to Default and your own settings return.
+When you like a layout, choose Save as New Preset in the preset menu. Switch back to Default Workspace and your own settings return.
 
 To replace the whole interface rather than its layout, use a plugin's [custom workbench](/iris-website/en/guide/plugins/#use-a-custom-workbench).
 

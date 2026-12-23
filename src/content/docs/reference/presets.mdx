@@ -1,7 +1,7 @@
 ---
 title: 工作区预设
 description: 插件怎样提供工作区预设：plugin.json 里的 preset 字段、全部可调项、权限要求，以及运行时的命令和事件。
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 import Since from '../../../components/Since.astro';
@@ -94,7 +94,7 @@ import Since from '../../../components/Since.astro';
 | `on_eof` | `pause` / `next` / `repeat_all` / `loop` / `shuffle` | 播完后：播完暂停 / 顺序连播 / 列表循环 / 单曲循环 / 随机循环。`repeat_all` 和 `shuffle` <Since v="0.0.27" /> |
 | `seek_step` | 1–60 | 快进快退的步长（秒） |
 | `sub_scale` | 0.5–2.5 | 字幕缩放 |
-| `sub_pos` | 0–100 | 字幕垂直位置。需要 `control_playback` |
+| `sub_pos` | 0–150 | 字幕垂直位置，100 是原位，超过 100 往下移进画面下方的黑边 <Since v="0.0.46" />。v0.0.43–v0.0.45 最大 100，要支持这几个版本就不要超过 100。需要 `control_playback` |
 | `sub_border_size` | 0–6 | 字幕描边粗细 |
 | `sub_shadow_offset` | 0–4 | 字幕阴影偏移 |
 | `sub_back_opacity` | 0–100 | 字幕背景不透明度 |

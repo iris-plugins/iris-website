@@ -1,7 +1,7 @@
 ---
 title: 快捷键与鼠标
 description: 四套快捷键方案的完整对照表，怎么改键，以及鼠标、滚轮和触控板的用法。
-iris: 0.0.43
+iris: 0.0.59
 tableOfContents:
   maxHeadingLevel: 3
 ---
@@ -12,7 +12,7 @@ tableOfContents:
 
 在「设置 → 快捷键」里选一套方案：**Iris 默认**、**mpv 经典**、**PotPlayer 风格**或 **IINA 风格**。
 
-改单个键：找到那一项，点它的按键，按下新的组合。和别的操作冲突时，Iris 会告诉你撞了哪个，可以覆盖，也可以定位到那一项。「解绑」去掉按键，「重置」恢复方案默认。
+改单个键：找到那一项，点它的按键，按下新的组合。和别的操作冲突时，Iris 会告诉你撞了哪个，可以覆盖，也可以定位到那一项。「解绑」去掉按键，「重置」恢复方案默认。一个操作最多可以绑四组按键，点「添加按键绑定」再加一组（v0.0.56 起）。
 
 可以搜动作名、拼音首字母或者按键本身（比如 `⌘P`）。插件的命令也在这里绑键。整套快捷键能导出成 JSON，在别的电脑上导入。
 
@@ -45,9 +45,10 @@ tableOfContents:
 | 减速播放 | <kbd>&#91;</kbd> | <kbd>&#91;</kbd> | <kbd>X</kbd> | <kbd>&#91;</kbd> |
 | 加速播放 | <kbd>&#93;</kbd> | <kbd>&#93;</kbd> | <kbd>C</kbd> | <kbd>&#93;</kbd> |
 | 恢复原速 (1.0×) | <kbd>Backspace</kbd> | <kbd>Backspace</kbd> | <kbd>Z</kbd> | <kbd>Backspace</kbd> |
+| 按住临时倍速 | — | — | — | — |
 | 切换单曲循环 | <kbd>L</kbd> | <kbd>Shift</kbd><kbd>L</kbd> | <kbd>Alt</kbd><kbd>L</kbd> | <kbd>Mod</kbd><kbd>L</kbd> |
 | 切换播放循环模式 | <kbd>Shift</kbd><kbd>L</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Shift</kbd><kbd>L</kbd> | <kbd>Shift</kbd><kbd>L</kbd> |
-| 设置 A / B 点或清除区间 | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> |
+| 设置或调整 A / B 点 | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> |
 | 清除 A-B 循环 | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> |
 | 上一章节 | <kbd>Shift</kbd><kbd>&#91;</kbd> | <kbd>Page Up</kbd> | <kbd>Shift</kbd><kbd>Page Up</kbd> | <kbd>Shift</kbd><kbd>&#91;</kbd> |
 | 下一章节 | <kbd>Shift</kbd><kbd>&#93;</kbd> | <kbd>Page Down</kbd> | <kbd>Shift</kbd><kbd>Page Down</kbd> | <kbd>Shift</kbd><kbd>&#93;</kbd> |
@@ -136,6 +137,8 @@ v0.0.38 起才有幻灯片之后的这些键。mpv 方案里 <kbd>1</kbd> 已经
 | 新建窗口 | <kbd>Mod</kbd><kbd>N</kbd> | <kbd>Mod</kbd><kbd>N</kbd> | <kbd>Mod</kbd><kbd>N</kbd> | <kbd>Mod</kbd><kbd>N</kbd> |
 | 展开 / 收起侧栏 | <kbd>Tab</kbd> | <kbd>Tab</kbd> | <kbd>F7</kbd> | <kbd>Tab</kbd> |
 | 切换全屏 | <kbd>F</kbd> | <kbd>F</kbd> | <kbd>Enter</kbd> | <kbd>F</kbd> |
+| 在显示器 1 全屏（Windows） | <kbd>F11</kbd> | <kbd>F11</kbd> | <kbd>F11</kbd> | <kbd>F11</kbd> |
+| 在显示器 2 全屏（Windows） | <kbd>F12</kbd> | <kbd>F12</kbd> | <kbd>F12</kbd> | <kbd>F12</kbd> |
 | 放大界面 | <kbd>Mod</kbd><kbd>=</kbd> | — | <kbd>Mod</kbd><kbd>=</kbd> | <kbd>Mod</kbd><kbd>=</kbd> |
 | 缩小界面 | <kbd>Mod</kbd><kbd>-</kbd> | — | <kbd>Mod</kbd><kbd>-</kbd> | <kbd>Mod</kbd><kbd>-</kbd> |
 | 恢复标准大小 | <kbd>Mod</kbd><kbd>0</kbd> | — | <kbd>Mod</kbd><kbd>0</kbd> | <kbd>Mod</kbd><kbd>0</kbd> |
@@ -143,6 +146,7 @@ v0.0.38 起才有幻灯片之后的这些键。mpv 方案里 <kbd>1</kbd> 已经
 | 切换窗口置顶 | <kbd>T</kbd> | <kbd>Shift</kbd><kbd>T</kbd> | <kbd>T</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>T</kbd> |
 | 切换无边框窗口 | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> |
 | 媒体详情 | <kbd>I</kbd> | <kbd>I</kbd> | <kbd>Tab</kbd> | <kbd>I</kbd> |
+| 统计信息浮层 | <kbd>Shift</kbd><kbd>I</kbd> | <kbd>Shift</kbd><kbd>I</kbd> | <kbd>Shift</kbd><kbd>I</kbd> | <kbd>Shift</kbd><kbd>I</kbd> |
 | 命令面板 | <kbd>Mod</kbd><kbd>P</kbd> | <kbd>Mod</kbd><kbd>P</kbd> | <kbd>Mod</kbd><kbd>P</kbd> | <kbd>Mod</kbd><kbd>P</kbd> |
 | 打开设置… | <kbd>Mod</kbd><kbd>,</kbd> | <kbd>Mod</kbd><kbd>,</kbd> | <kbd>F5</kbd> | <kbd>Mod</kbd><kbd>,</kbd> |
 | 循环切换工作区预设 | <kbd>Alt</kbd><kbd>W</kbd> | <kbd>Alt</kbd><kbd>W</kbd> | <kbd>Alt</kbd><kbd>W</kbd> | <kbd>Alt</kbd><kbd>W</kbd> |
@@ -160,6 +164,8 @@ v0.0.38 起才有幻灯片之后的这些键。mpv 方案里 <kbd>1</kbd> 已经
 | 滚轮 | 音量 | 缩放 |
 | <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + 滚轮 | 缩放画面 | 缩放 |
 | <kbd>Shift</kbd> + 滚轮 | 快退 / 快进 | — |
+| 按住拖动（画面没有放大时） | 移动窗口 | 移动窗口 |
+| 在控制栏的音量上点右键 | 恢复到 100% | — |
 | 中键 | 全屏 | 全屏 |
 | 侧键 | 上一个 / 下一个 | 上一张 / 下一张 |
 | 右键 | 菜单 | 菜单 |

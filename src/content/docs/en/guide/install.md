@@ -1,7 +1,7 @@
 ---
 title: Install Iris
 description: Download Iris, and get past the first-launch warning.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 Iris runs on macOS (Apple Silicon and Intel) and Windows (x86_64). Linux is not supported yet.
@@ -52,7 +52,7 @@ Once Iris is installed, continue with [Getting started](/iris-website/en/guide/g
 You need Rust 1.100.0 (the repository's `rust-toolchain.toml` makes rustup install it) and libmpv. On macOS, run `brew install mpv`. For Windows, see the [iris README](https://github.com/Alpenl/iris#build-from-source).
 
 ```bash
-git clone --branch v0.0.43 https://github.com/Alpenl/iris.git
+git clone --branch v0.0.59 https://github.com/Alpenl/iris.git
 cd iris
 cargo build --release
 ./target/release/iris

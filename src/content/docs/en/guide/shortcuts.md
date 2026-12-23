@@ -1,7 +1,7 @@
 ---
 title: Shortcuts and mouse
 description: The full table for all four shortcut schemes, how to rebind keys, and what the mouse, wheel and trackpad do.
-iris: 0.0.43
+iris: 0.0.59
 tableOfContents:
   maxHeadingLevel: 3
 ---
@@ -12,7 +12,7 @@ tableOfContents:
 
 Choose a scheme in Settings → Shortcuts: **Iris Default**, **mpv Classic**, **PotPlayer** or **IINA**.
 
-To change one key, find the action, click its key and press the new combination. If it clashes with another action, Iris says which one and lets you override it or go to it. Unbind removes the key; Reset brings back the scheme's default.
+To change one key, find the action, click its key and press the new combination. If it clashes with another action, Iris says which one and lets you override it or go to it. Unbind removes the key; Reset brings back the scheme's default. An action can have up to four shortcuts: click Add key binding for another one (from v0.0.56).
 
 You can search by action name or by the key itself, such as `⌘P`. Plugin commands can be bound here too. The whole keymap can be exported as JSON and imported on another computer.
 
@@ -45,9 +45,10 @@ These are the same in every scheme and can't be changed:
 | Decrease Speed | <kbd>&#91;</kbd> | <kbd>&#91;</kbd> | <kbd>X</kbd> | <kbd>&#91;</kbd> |
 | Increase Speed | <kbd>&#93;</kbd> | <kbd>&#93;</kbd> | <kbd>C</kbd> | <kbd>&#93;</kbd> |
 | Reset Speed (1.0×) | <kbd>Backspace</kbd> | <kbd>Backspace</kbd> | <kbd>Z</kbd> | <kbd>Backspace</kbd> |
+| Hold for Temporary Speed | — | — | — | — |
 | Toggle Loop | <kbd>L</kbd> | <kbd>Shift</kbd><kbd>L</kbd> | <kbd>Alt</kbd><kbd>L</kbd> | <kbd>Mod</kbd><kbd>L</kbd> |
 | Cycle Playback Loop Mode | <kbd>Shift</kbd><kbd>L</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Shift</kbd><kbd>L</kbd> | <kbd>Shift</kbd><kbd>L</kbd> |
-| Set / Clear A-B Loop | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> |
+| Set or Adjust A-B Loop | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> |
 | Clear A-B Loop | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> |
 | Previous Chapter | <kbd>Shift</kbd><kbd>&#91;</kbd> | <kbd>Page Up</kbd> | <kbd>Shift</kbd><kbd>Page Up</kbd> | <kbd>Shift</kbd><kbd>&#91;</kbd> |
 | Next Chapter | <kbd>Shift</kbd><kbd>&#93;</kbd> | <kbd>Page Down</kbd> | <kbd>Shift</kbd><kbd>Page Down</kbd> | <kbd>Shift</kbd><kbd>&#93;</kbd> |
@@ -136,6 +137,8 @@ The keys after the slideshow are new in v0.0.38. mpv Classic already uses <kbd>1
 | New Window | <kbd>Mod</kbd><kbd>N</kbd> | <kbd>Mod</kbd><kbd>N</kbd> | <kbd>Mod</kbd><kbd>N</kbd> | <kbd>Mod</kbd><kbd>N</kbd> |
 | Toggle Sidebar | <kbd>Tab</kbd> | <kbd>Tab</kbd> | <kbd>F7</kbd> | <kbd>Tab</kbd> |
 | Toggle Fullscreen | <kbd>F</kbd> | <kbd>F</kbd> | <kbd>Enter</kbd> | <kbd>F</kbd> |
+| Fullscreen on Display 1 (Windows) | <kbd>F11</kbd> | <kbd>F11</kbd> | <kbd>F11</kbd> | <kbd>F11</kbd> |
+| Fullscreen on Display 2 (Windows) | <kbd>F12</kbd> | <kbd>F12</kbd> | <kbd>F12</kbd> | <kbd>F12</kbd> |
 | Increase Interface Size | <kbd>Mod</kbd><kbd>=</kbd> | — | <kbd>Mod</kbd><kbd>=</kbd> | <kbd>Mod</kbd><kbd>=</kbd> |
 | Decrease Interface Size | <kbd>Mod</kbd><kbd>-</kbd> | — | <kbd>Mod</kbd><kbd>-</kbd> | <kbd>Mod</kbd><kbd>-</kbd> |
 | Reset Interface Size | <kbd>Mod</kbd><kbd>0</kbd> | — | <kbd>Mod</kbd><kbd>0</kbd> | <kbd>Mod</kbd><kbd>0</kbd> |
@@ -143,6 +146,7 @@ The keys after the slideshow are new in v0.0.38. mpv Classic already uses <kbd>1
 | Toggle Always on Top | <kbd>T</kbd> | <kbd>Shift</kbd><kbd>T</kbd> | <kbd>T</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>T</kbd> |
 | Toggle Frameless Window | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> |
 | Media Info | <kbd>I</kbd> | <kbd>I</kbd> | <kbd>Tab</kbd> | <kbd>I</kbd> |
+| Toggle Stats HUD | <kbd>Shift</kbd><kbd>I</kbd> | <kbd>Shift</kbd><kbd>I</kbd> | <kbd>Shift</kbd><kbd>I</kbd> | <kbd>Shift</kbd><kbd>I</kbd> |
 | Command Palette | <kbd>Mod</kbd><kbd>P</kbd> | <kbd>Mod</kbd><kbd>P</kbd> | <kbd>Mod</kbd><kbd>P</kbd> | <kbd>Mod</kbd><kbd>P</kbd> |
 | Settings… | <kbd>Mod</kbd><kbd>,</kbd> | <kbd>Mod</kbd><kbd>,</kbd> | <kbd>F5</kbd> | <kbd>Mod</kbd><kbd>,</kbd> |
 | Cycle Workspace Preset | <kbd>Alt</kbd><kbd>W</kbd> | <kbd>Alt</kbd><kbd>W</kbd> | <kbd>Alt</kbd><kbd>W</kbd> | <kbd>Alt</kbd><kbd>W</kbd> |
@@ -160,6 +164,8 @@ These are the defaults. Change them in Settings → Playback → Mouse & Gesture
 | Scroll | Volume | Zoom |
 | <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + scroll | Zoom the picture | Zoom |
 | <kbd>Shift</kbd> + scroll | Seek | — |
+| Drag, when not zoomed in | Move the window | Move the window |
+| Right-click the volume on the controls | Back to 100% | — |
 | Middle click | Fullscreen | Fullscreen |
 | Side buttons | Previous / next | Previous / next |
 | Right-click | Menu | Menu |

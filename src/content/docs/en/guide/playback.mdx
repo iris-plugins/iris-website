@@ -1,7 +1,7 @@
 ---
 title: Play video and audio
-description: Seeking, speed, chapters, loops, playback modes, skipping intros and outros, time markers, screenshots, picture adjustments and media info.
-iris: 0.0.43
+description: Seeking, speed, chapters, loops, playback modes, skipping intros and outros, time markers, screenshots, picture adjustments, media info, several windows and a second screen.
+iris: 0.0.59
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -25,11 +25,13 @@ Change the small step in Settings → Playback → Video.
 
 <kbd>[</kbd> slows down, <kbd>]</kbd> speeds up, <kbd>Backspace</kbd> returns to normal. The range is 0.25×–4×. A tap changes the speed by 0.01×; hold the key and it changes faster and faster. You can also click the speed on the controls to pick one, or right-click it to go back to 1×.
 
+**Hold to speed up** <Since v="0.0.55" />: turn on Hold Right Arrow for Temporary Speed in Settings → Playback → Video. While a file plays, hold <kbd>→</kbd> for more than 0.3 seconds to speed up, and let go to return to your speed; a short press still seeks. The rate can be 2×, 2.5× or 3×, and is 3× by default. Both settings are also in the speed menu on the controls <Since v="0.0.56" />. To use another key, bind Hold for Temporary Speed in Settings → Shortcuts; that key speeds up as soon as you press it.
+
 Voices keep their pitch at any speed. Turn that off in Settings → Subtitles & Audio → Audio.
 
 ## When a file ends
 
-Press <kbd>Shift</kbd><kbd>L</kbd> to cycle through the modes, or choose one under Playback Mode in the context menu <Since v="0.0.27" />:
+Press <kbd>Shift</kbd><kbd>L</kbd> to cycle through the modes, choose one in the playback mode menu on the controls <Since v="0.0.27" />, or use After Playback in the context menu of the picture:
 
 | Mode | After the current file |
 |---|---|
@@ -45,7 +47,9 @@ The Playlist page of the sidebar decides which file is next. See [Queue: play so
 
 ## A-B loop
 
-Press <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> three times: the first sets the start, the second sets the end and starts looping, the third clears it. On macOS this is also <kbd>⌃</kbd> (Control), not <kbd>⌘</kbd>.
+Press <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> once to set the start, and again to set the end and start looping. After that, each press moves whichever end is nearer to the current position, so you can fine-tune the loop <Since v="0.0.46" />.
+
+Press <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> to clear the loop. On macOS both shortcuts also use <kbd>⌃</kbd> (Control), not <kbd>⌘</kbd>. In v0.0.45 and earlier, the third press of <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd> clears it.
 
 With [Dock Precision Controls](/iris-website/en/guide/appearance/#dock-precision-controls) on, you can also use the A-B loop button in the controls <Since v="0.0.43" />.
 
@@ -76,6 +80,8 @@ Set 0 to turn it off. You can still rewind into the intro or seek into the credi
 
 <kbd>⌘</kbd><kbd>S</kbd> / <kbd>Ctrl</kbd><kbd>S</kbd> saves the current picture. By default it's a PNG with subtitles, on the Desktop (macOS) or in Pictures (Windows). Change the format (PNG, JPEG, WebP), the folder and whether subtitles are included in Settings → Playback.
 
+The screenshot is copied to the clipboard as well, ready to paste <Since v="0.0.56" />. To stop that, turn off Copy screenshot to clipboard. In [privacy mode](/iris-website/en/guide/privacy/#privacy-mode) the file is saved but nothing goes to the clipboard.
+
 ## Adjust the picture
 
 | Action | Key |
@@ -85,7 +91,7 @@ Set 0 to turn it off. You can still rewind into the intro or seek into the credi
 | Flip horizontally / vertically | <kbd>H</kbd> / <kbd>Shift</kbd><kbd>H</kbd> |
 | Zoom in, out, back to fit | <kbd>=</kbd> <kbd>-</kbd> <kbd>0</kbd>, or hold <kbd>⌘</kbd> / <kbd>Ctrl</kbd> and scroll |
 
-Brightness, contrast, saturation and gamma are under More → Video Equalizer on the controls, along with a few ready-made looks.
+Brightness, contrast, saturation and gamma are under More → Video Equalizer on the controls, along with a few ready-made looks. Your adjustments apply to every video, and stay when you change files or restart Iris <Since v="0.0.46" />.
 
 All of this changes only what you see, never the file.
 
@@ -93,12 +99,26 @@ All of this changes only what you see, never the file.
 
 ![The Media Info panel](../../../../assets/shots/info-en.webp)
 
-Press <kbd>I</kbd> for the resolution, codec, frame rate, bitrate, color space, HDR format, whether decoding is in hardware or software, and dropped frames. A screenshot of this panel helps a lot when you report a playback problem.
+Press <kbd>I</kbd> for the resolution, codec, frame rate, bitrate, color space, HDR format, whether decoding is in hardware or software, and dropped frames. Average and live bitrate are listed separately, and so are frames dropped by the output and by the decoder <Since v="0.0.56" />. A screenshot of this panel helps a lot when you report a playback problem.
+
+Drag the top of the panel to move it, and double-click there to put it back. Click the pin and <kbd>Esc</kbd> no longer closes it <Since v="0.0.58" />.
+
+To keep an eye on a few numbers while you watch, press <kbd>Shift</kbd><kbd>I</kbd> for the Stats HUD <Since v="0.0.56" />: a small block of transparent text at the top left that never gets in the way of the mouse.
+
+The title bar shows the resolution, how the video is decoded and its codec, such as H.264, HEVC or AV1 <Since v="0.0.57" />.
 
 ## Several windows
 
 <kbd>⌘</kbd><kbd>N</kbd> / <kbd>Ctrl</kbd><kbd>N</kbd> opens another window <Since v="0.0.26" />. You can also right-click a file in the sidebar and choose Open in New Window.
 
-When one window starts playing video or audio, the others pause <Since v="0.0.43" />. Photos and animations are not affected, so you can browse photos while music plays.
+If the current window holds a video (playing or paused), is playing audio or shows a photo, opening another file from your system opens a new window, so what you're looking at stays. Photo windows work this way from v0.0.59 <Since v="0.0.59" />.
+
+When one window starts playing video or audio, the others pause <Since v="0.0.43" />. Photos and animations are not affected, so you can browse photos while music plays. To play in several windows at once, turn on Allow Simultaneous Multi-Window Playback in Settings → Playback → Video <Since v="0.0.58" />.
 
 <kbd>T</kbd> keeps the window on top. <kbd>Enter</kbd> cycles through window sizes.
+
+## Play on another screen (Windows)
+
+<Since v="0.0.46" /> With several displays on Windows, press <kbd>F11</kbd> for fullscreen on display 1 or <kbd>F12</kbd> for display 2. Display 1 is the main display; the others count from left to right. The title bar has Fullscreen 1 and Fullscreen 2 buttons too, which show only the number when the window is narrow.
+
+When the picture goes to another screen, a **presenter console** opens on the original one <Since v="0.0.59" />. There you can play and pause, seek, change volume and speed, open a file or switch within the list, and no messages appear over the picture your audience sees. Click Exit Fullscreen or press <kbd>Esc</kbd> to finish: the player returns to the original screen and the console closes.

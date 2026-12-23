@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting
 description: What to do when Iris won't open, there's no sound, the picture or interface looks wrong, or an update fails, and what to include in a report.
-iris: 0.0.43
+iris: 0.0.59
 ---
 
 ## Try these first
@@ -29,7 +29,7 @@ If Iris won't open after you install or update a plugin, start it in **Safe Mode
 
 On Windows, add `--safe-mode` after `iris.exe`.
 
-Safe Mode loads no plugins or plugin themes; you can still view and rate local photos. In Settings → Plugins, Disable or Uninstall the plugin that causes trouble, then click Relaunch Normally. Uninstalling keeps the plugin's data, and the plugins that come with Iris can only be disabled.
+Safe Mode loads no plugins or plugin themes; you can still view and rate local photos. In Settings → Plugins, Disable or Uninstall the plugin that causes trouble, then click Relaunch Normally. Uninstalling keeps the plugin's data, and the plugins that come with Iris can only be disabled. If a plugin's install record is damaged, Uninstall isn't shown; Disable it instead.
 
 ## Garbled, green or stuttering picture
 
@@ -72,6 +72,7 @@ The card above the folder list gives the reason. The usual ones:
 - Wrong user name or password: click Update Credentials.
 - Wrong address: many NAS boxes need a port and a path, such as `https://nas.local:5006/dav`.
 - The service is off: turn on WebDAV in the NAS settings first.
+- The folder is too big, or a file name too long: update Iris first; v0.0.58 raised the limits. A folder can list up to 10,000 items.
 
 ## You need a proxy
 
@@ -87,7 +88,9 @@ Open the plugin in Settings → Plugins → Installed:
 
 ## An update fails
 
-Click Retry Download in Settings → About. If it still fails, download the installer from [GitHub Releases](https://github.com/Alpenl/iris/releases/latest) and install over the old version. Your settings and history stay. v0.0.6 and earlier can't update themselves, so install once by hand.
+From v0.0.53, Settings → About says which step failed, and Iris retries by itself after a temporary network, DNS or proxy problem.
+
+If that doesn't help, click Retry Download. If it still fails, download the installer from [GitHub Releases](https://github.com/Alpenl/iris/releases/latest) and install over the old version. Your settings and history stay. v0.0.6 and earlier can't update themselves, so install once by hand.
 
 ## Report a problem
 
@@ -95,7 +98,7 @@ If none of this helps, [open an issue on GitHub](https://github.com/Alpenl/iris/
 
 - your Iris version (Settings → About) and system version;
 - the steps that cause it, what you expected and what happened;
-- a screenshot of the media info panel (<kbd>I</kbd>), above all for playback problems;
+- a screenshot of the media info panel (<kbd>I</kbd>), above all for playback problems. If the picture stutters, add one with the Stats HUD open (<kbd>Shift</kbd><kbd>I</kbd>, from v0.0.56);
 - the log. Settings → General → Data & Backup shows its location under Config & Log Paths.
 
 Sensitive values are removed before anything is logged, but file names may remain. Look through it before you post it.
