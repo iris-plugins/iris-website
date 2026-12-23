@@ -52,6 +52,11 @@ const sidebar = [
 		],
 	},
 	{
+		label: '界面设计',
+		translations: { en: 'UI design' },
+		items: [{ autogenerate: { directory: 'design' } }],
+	},
+	{
 		label: '社区',
 		translations: { en: 'Community' },
 		items: [
@@ -83,6 +88,10 @@ export default defineConfig({
 				'@fontsource/ibm-plex-serif/500.css',
 				'@fontsource/ibm-plex-mono/400.css',
 				'@fontsource/ibm-plex-mono/500.css',
+				'@fontsource/ibm-plex-mono/600.css',
+				'@fontsource/space-grotesk/400.css',
+				'@fontsource/space-grotesk/500.css',
+				'@fontsource/space-grotesk/600.css',
 				'@fontsource/noto-serif-sc/400.css',
 				'@fontsource/noto-serif-sc/500.css',
 				'./src/styles/theme.css',

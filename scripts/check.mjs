@@ -8,6 +8,8 @@
 // 3. Every internal link in the built site points to an existing page and anchor. The
 //    version badges link to their release on the versions page, so this also catches a
 //    release with no entry there.
+// 4. Every UI design record in src/design/<version>/ has a page in both languages for the
+//    same release, and its boards.json matches the drawings in zh/ and en/.
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -37,6 +39,7 @@ const older = (a, b) => {
   return false;
 };
 const checkedAgainst = new Map();
+const snapshots = new Set();
 for (const file of walk(DOCS).filter((p) => /\.mdx?$/.test(p))) {
   const text = readFileSync(file, 'utf8');
   const front = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
@@ -46,6 +49,7 @@ for (const file of walk(DOCS).filter((p) => /\.mdx?$/.test(p))) {
   if (!v) errors.push(`${key}: no \`iris:\` version in frontmatter`);
   else if (older(target, v)) errors.push(`${key}: iris ${v} is newer than src/versions.json (${target})`);
   checkedAgainst.set(key, v);
+  if (/^snapshot:\s*true\s*$/m.test(front)) snapshots.add(key);
   for (const [, pinned] of text.matchAll(/(?:--branch |tag = "|Alpenl\/iris\/(?:tree|blob)\/)v(\d+\.\d+\.\d+)/g)) {
     if (v && pinned !== v) errors.push(`${key}: pins Iris v${pinned} but is checked against v${v}`);
   }
@@ -54,7 +58,27 @@ for (const p of zh) {
   const [a, b] = [checkedAgainst.get(p), checkedAgainst.get(`en/${p}`)];
   if (a && b && a !== b) errors.push(`${p}: checked against ${a} in Chinese but ${b} in English`);
 }
-const stale = [...checkedAgainst].filter(([k, v]) => !k.startsWith('en/') && v && older(v, target));
+const stale = [...checkedAgainst].filter(([k, v]) => !k.startsWith('en/') && !snapshots.has(k) && v && older(v, target));
+
+const DESIGN = 'src/design';
+const designs = readdirSync(DESIGN).filter((d) => statSync(join(DESIGN, d)).isDirectory());
+for (const v of designs) {
+  for (const key of [`design/v${v}`, `en/design/v${v}`]) {
+    if (checkedAgainst.get(key) !== v || !snapshots.has(key)) {
+      errors.push(`${key}: needs a page with \`iris: ${v}\` and \`snapshot: true\` for ${DESIGN}/${v}`);
+    }
+  }
+  const boards = JSON.parse(readFileSync(join(DESIGN, v, 'boards.json'), 'utf8'));
+  const listed = boards.map((b) => `${b.id}.html`).sort().join();
+  for (const lang of ['zh', 'en']) {
+    const drawn = readdirSync(join(DESIGN, v, lang)).sort().join();
+    if (drawn !== listed) errors.push(`${DESIGN}/${v}/${lang}: drawings don't match boards.json`);
+  }
+}
+for (const key of snapshots) {
+  const v = key.match(/^(?:en\/)?design\/v(\d+\.\d+\.\d+)$/)?.[1];
+  if (!v || !designs.includes(v)) errors.push(`${key}: snapshot page without ${DESIGN}/${v ?? '<version>'}`);
+}
 
 if (!existsSync(DIST)) {
   errors.push('dist/ not found: run `npm run build` first');
