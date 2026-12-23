@@ -1,0 +1,52 @@
+---
+// Theme and language as segmented controls, for the mobile menus.
+import { prefOptions, type Pref } from '../prefs';
+
+const en = Astro.currentLocale === 'en';
+const prefs: Pref[] = ['theme', 'lang'];
+---
+
+<div class="prefs">
+	{
+		prefs.map((pref) => {
+			const { label, options } = prefOptions(pref, en);
+			return (
+				<>
+					<p>{label}</p>
+					<div class="iris-seg" role="group" aria-label={label}>
+						{options.map((o) => (
+							<button type="button" aria-pressed={String(o.value === 'auto')} data-pref={pref} data-value={o.value}>
+								{o.label}
+							</button>
+						))}
+					</div>
+				</>
+			);
+		})
+	}
+</div>
+
+<script>
+	import '../prefs-client';
+</script>
+
+<style>
+	p {
+		margin: 1.5rem 0 0.6rem;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		line-height: 1;
+		color: var(--sl-color-gray-3);
+	}
+
+	.iris-seg {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.iris-seg button {
+		height: 2.75rem;
+		padding: 0;
+		font-size: 0.9375rem;
+	}
+</style>

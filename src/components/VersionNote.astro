@@ -8,57 +8,50 @@ const { iris: page, snapshot } = Astro.locals.starlightRoute.entry.data as { iri
 const en = Astro.currentLocale === 'en';
 const stale = !snapshot && page !== undefined && compareVersions(page, DOCS.iris) < 0;
 const newer = snapshot && designs[0] !== page ? designs[0] : undefined;
-const text = snapshot
+// The sentence around the version link.
+const [before, after] = snapshot
 	? en
-		? 'A record of this release. It is not updated for later ones.'
-		: '这是这一版的记录，不随后续版本改动。'
+		? ['A record of ', ', not updated for later releases']
+		: ['这是 ', ' 的记录，不随后续版本改动']
 	: stale
-	? en
-		? `Last checked against v${page}, not yet against v${DOCS.iris}: some details may have changed.`
-		: `本页最后按 v${page} 核对，还没有对照 v${DOCS.iris} 更新，个别内容可能已经变化。`
-	: en
-		? 'This page is written for and checked against this release.'
-		: '本页按这一版编写和核对。';
+		? en
+			? ['Last checked against ', `, not yet against v${DOCS.iris}: some details may have changed`]
+			: ['最后按 ', ` 核对，还没有对照 v${DOCS.iris} 更新，个别内容可能已经变化`]
+		: en
+			? ['Written for and checked against ', '']
+			: ['按 ', ' 编写和核对'];
 ---
 
 {
 	page && (
 		<p class:list={['iris-version', { stale }]}>
-			<a href={versionsUrl(Astro.currentLocale, page)}>Iris v{page}</a>
-			<span>{text}</span>
-			{newer && <a href={designUrl(en ? 'en' : 'zh', newer)}>{en ? `See v${newer}` : `看最新的 v${newer}`}</a>}
+			{before}<a href={versionsUrl(Astro.currentLocale, page)}>Iris v{page}</a>{after}
+			{newer && <Fragment>{en ? ' · ' : '，'}<a href={designUrl(en ? 'en' : 'zh', newer)}>{en ? `See v${newer}` : `看最新的 v${newer}`}</a></Fragment>}
 		</p>
 	)
 }
 
 <style>
 	.iris-version {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.25rem 0.6rem;
-		margin: 0.5rem 0 0;
-		font-size: var(--sl-text-sm);
+		margin: 0.625rem 0 0;
+		font-size: 0.8125rem;
 		color: var(--sl-color-gray-3);
 	}
 
 	a {
-		padding: 0.05rem 0.45rem;
-		border: 1px solid var(--iris-rule);
-		border-radius: 4px;
 		font-family: var(--__sl-font-mono);
-		font-size: 0.8em;
-		color: var(--sl-color-text-accent);
-		text-decoration: none;
-		white-space: nowrap;
+		font-size: 0.75rem;
+		color: var(--sl-color-text);
+		text-decoration-color: var(--iris-rule-strong);
+		text-underline-offset: 3px;
 	}
 
 	a:hover {
-		background: var(--iris-panel);
+		color: var(--iris-heading);
 	}
 
+	.stale,
 	.stale a {
-		border-color: var(--sl-color-orange);
 		color: var(--sl-color-orange-high);
 	}
 </style>

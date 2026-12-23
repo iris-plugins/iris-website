@@ -1,0 +1,159 @@
+---
+// Icon button in the header that opens a small menu: theme or language.
+import { prefOptions, type Pref } from '../prefs';
+import iconSun from '../icons/sun.svg?raw';
+import iconMoon from '../icons/moon.svg?raw';
+import iconLanguage from '../icons/language.svg?raw';
+import iconCheck from '../icons/check.svg?raw';
+
+interface Props {
+	pref: Pref;
+}
+
+const { pref } = Astro.props;
+const { label, options } = prefOptions(pref, Astro.currentLocale === 'en');
+---
+
+<iris-pref-menu>
+	<button type="button" class="iris-icon-btn" aria-label={label} title={label} aria-haspopup="menu" aria-expanded="false">
+		{
+			pref === 'theme' ? (
+				<>
+					<span class="on-light"><Fragment set:html={iconSun} /></span>
+					<span class="on-dark"><Fragment set:html={iconMoon} /></span>
+				</>
+			) : (
+				<Fragment set:html={iconLanguage} />
+			)
+		}
+	</button>
+	<div class="menu" role="menu" aria-label={label} hidden>
+		{
+			options.map((o) => (
+				<button type="button" role="menuitemradio" aria-checked={String(o.value === 'auto')} tabindex="-1" data-pref={pref} data-value={o.value}>
+					{o.icon && <Fragment set:html={o.icon} />}
+					<span>{o.label}</span>
+					<span class="check"><Fragment set:html={iconCheck} /></span>
+				</button>
+			))
+		}
+	</div>
+</iris-pref-menu>
+
+<script>
+	import '../prefs-client';
+
+	class IrisPrefMenu extends HTMLElement {
+		connectedCallback() {
+			const button = this.querySelector<HTMLButtonElement>('.iris-icon-btn')!;
+			const menu = this.querySelector<HTMLElement>('.menu')!;
+			const items = [...menu.querySelectorAll<HTMLElement>('[role="menuitemradio"]')];
+
+			const toggle = (open: boolean) => {
+				menu.hidden = !open;
+				button.setAttribute('aria-expanded', String(open));
+			};
+
+			button.addEventListener('click', () => {
+				toggle(menu.hidden);
+				if (!menu.hidden) items.find((i) => i.getAttribute('aria-checked') === 'true')?.focus();
+			});
+			menu.addEventListener('click', () => {
+				toggle(false);
+				button.focus();
+			});
+			this.addEventListener('focusout', (e) => {
+				if (e.relatedTarget && !this.contains(e.relatedTarget as Node)) toggle(false);
+			});
+			document.addEventListener('pointerdown', (e) => {
+				if (!this.contains(e.target as Node)) toggle(false);
+			});
+			this.addEventListener('keydown', (e) => {
+				if (menu.hidden) return;
+				if (e.key === 'Escape') {
+					toggle(false);
+					button.focus();
+					return;
+				}
+				const at = items.indexOf(document.activeElement as HTMLElement);
+				const next = { ArrowDown: at + 1, ArrowUp: at < 0 ? items.length - 1 : at - 1, Home: 0, End: items.length - 1 }[e.key];
+				if (next === undefined) return;
+				e.preventDefault();
+				items[(next + items.length) % items.length].focus();
+			});
+		}
+	}
+	customElements.define('iris-pref-menu', IrisPrefMenu);
+</script>
+
+<style>
+	iris-pref-menu {
+		position: relative;
+		display: flex;
+	}
+
+	.on-light,
+	.on-dark {
+		display: none;
+	}
+	:global(:root[data-theme='light']) .on-light,
+	:global(:root[data-theme='dark']) .on-dark {
+		display: block;
+	}
+
+	.menu {
+		position: absolute;
+		top: calc(100% + 6px);
+		right: 0;
+		width: 11rem;
+		padding: 4px;
+		border: 1px solid var(--iris-rule-strong);
+		border-radius: 8px;
+		background: var(--iris-panel);
+		box-shadow: var(--iris-pop-shadow);
+	}
+
+	.menu button {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		height: 2rem;
+		padding: 0 8px;
+		border: 0;
+		border-radius: 5px;
+		background: none;
+		font: inherit;
+		font-size: 0.8125rem;
+		text-align: start;
+		color: var(--sl-color-text);
+		cursor: pointer;
+	}
+
+	.menu button:hover {
+		background: var(--iris-hover);
+		color: var(--iris-heading);
+	}
+
+	.menu button:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.menu span:not(.check) {
+		flex: 1;
+	}
+
+	.check {
+		visibility: hidden;
+		color: var(--sl-color-text-accent);
+	}
+
+	.menu [aria-checked='true'] {
+		font-weight: 500;
+		color: var(--iris-heading);
+	}
+
+	.menu [aria-checked='true'] .check {
+		visibility: visible;
+	}
+</style>

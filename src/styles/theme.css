@@ -9,18 +9,21 @@
 	--sl-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 	--sl-line-height: 1.7;
 	--sl-line-height-headings: 1.25;
-	--sl-text-h1: 2.125rem;
-	--sl-text-h2: 1.5rem;
+	--sl-text-h1: 2.25rem;
+	--sl-text-h2: 1.5625rem;
 	--sl-text-h3: 1.1875rem;
 	--sl-text-h4: 1.0625rem;
 	--sl-content-width: 46rem;
 	--sl-nav-height: 3.5rem;
+	--sl-nav-pad-y: 0px;
+	--sl-sidebar-width: 17rem;
+	--sl-menu-button-size: 2.75rem;
 
 	/* Dark mode (Starlight's default scheme) */
 	--sl-color-white: #f3f0e8;
 	--sl-color-gray-1: #e4e0d6;
 	--sl-color-gray-2: #bdb8ad;
-	--sl-color-gray-3: #8f8a80;
+	--sl-color-gray-3: #969186;
 	--sl-color-gray-4: #615d56;
 	--sl-color-gray-5: #34322e;
 	--sl-color-gray-6: #1d1c1a;
@@ -41,42 +44,31 @@
 	--sl-color-hairline: #262421;
 	--sl-color-hairline-shade: #0d0c0b;
 
-	--iris-panel: #1a1917;
+	--iris-panel: #1c1b19;
+	--iris-raised: #35322d;
+	--iris-stage: #191816;
 	--iris-rule: #2e2c28;
-	--iris-rule-strong: #45423c;
+	--iris-rule-strong: #48453f;
 	--iris-heading: #f3f0e8;
-	--iris-accent-soft: rgb(255 122 69 / 0.12);
-	--iris-btn-bg: #f3f0e8;
-	--iris-btn-text: #131211;
-	--iris-shadow: 0 1px 0 rgb(255 255 255 / 0.03), 0 24px 48px -24px rgb(0 0 0 / 0.7);
-	--iris-btn-surface: rgb(255 255 255 / 0.03);
-	--iris-btn-border: #3a3833;
-	--iris-kbd-bg: rgb(255 255 255 / 0.04);
-	--iris-kbd-border: #3a3833;
-	--iris-tint-border: rgb(255 122 69 / 0.3);
-	--iris-tint-bg: rgb(255 122 69 / 0.09);
-	--iris-tint-bg-hover: rgb(255 122 69 / 0.15);
-	--iris-tint-text: #ffa27c;
-	--iris-tint2-border: rgb(125 190 200 / 0.3);
-	--iris-tint2-bg: rgb(125 190 200 / 0.08);
-	--iris-tint2-bg-hover: rgb(125 190 200 / 0.14);
-	--iris-tint2-text: #9fd0d8;
-	--iris-card-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
-	--iris-stage: #171614;
-	--iris-glow: rgb(255 122 69 / 0.07);
+	--iris-accent-soft: rgb(255 122 69 / 0.13);
+	--iris-hover: rgb(255 255 255 / 0.06);
+	--iris-solid: #ff7a45;
+	--iris-solid-hover: #ff936a;
+	--iris-on-solid: #1b0d06;
 	--iris-num: #9fd0d8;
-	--iris-kw: #d7a6e8;
 	--iris-hatch: rgb(255 255 255 / 0.035);
+	--iris-card-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 36px -18px rgb(0 0 0 / 0.7);
+	--iris-pop-shadow: 0 0 0 1px rgb(0 0 0 / 0.4), 0 14px 36px -8px rgb(0 0 0 / 0.7);
 }
 
 :root[data-theme='light'] {
 	--sl-color-white: #17150f;
 	--sl-color-gray-1: #2a2822;
-	--sl-color-gray-2: #4b5362;
-	--sl-color-gray-3: #6b6a63;
+	--sl-color-gray-2: #4f4c45;
+	--sl-color-gray-3: #69665e;
 	--sl-color-gray-4: #9a978d;
 	--sl-color-gray-5: #d9d5ca;
-	--sl-color-gray-6: #ecE9e0;
+	--sl-color-gray-6: #ece9e0;
 	--sl-color-gray-7: #f4f2ec;
 	--sl-color-black: #f7f7f2;
 
@@ -84,43 +76,32 @@
 	--sl-color-accent: #d94a12;
 	--sl-color-accent-high: #9a3412;
 
-	--sl-color-text: #4b5362;
-	--sl-color-text-accent: #c2410c;
+	--sl-color-text: #4f4c45;
+	--sl-color-text-accent: #b93c0b;
 	--sl-color-text-invert: #f7f7f2;
 	--sl-color-bg: #f7f7f2;
 	--sl-color-bg-nav: #f4f2ec;
 	--sl-color-bg-sidebar: #f7f7f2;
-	--sl-color-bg-inline-code: #ecE9e0;
+	--sl-color-bg-inline-code: #ece9e0;
 	--sl-color-hairline-light: #e3dfd4;
 	--sl-color-hairline: #e3dfd4;
 	--sl-color-hairline-shade: #e3dfd4;
 
 	--iris-panel: #ffffff;
+	--iris-raised: #ffffff;
+	--iris-stage: #efede5;
 	--iris-rule: #dedad0;
 	--iris-rule-strong: #c9c4b7;
 	--iris-heading: #17150f;
 	--iris-accent-soft: rgb(217 74 18 / 0.09);
-	--iris-btn-bg: #17150f;
-	--iris-btn-text: #f7f7f2;
-	--iris-shadow: 0 1px 0 rgb(255 255 255 / 0.6), 0 24px 48px -28px rgb(60 40 20 / 0.35);
-	--iris-btn-surface: rgb(255 255 255 / 0.55);
-	--iris-btn-border: #d4d0c5;
-	--iris-kbd-bg: rgb(23 21 15 / 0.04);
-	--iris-kbd-border: #dad6cb;
-	--iris-tint-border: rgb(217 74 18 / 0.25);
-	--iris-tint-bg: rgb(217 74 18 / 0.07);
-	--iris-tint-bg-hover: rgb(217 74 18 / 0.12);
-	--iris-tint-text: #b23c0c;
-	--iris-tint2-border: rgb(20 110 125 / 0.25);
-	--iris-tint2-bg: rgb(20 110 125 / 0.06);
-	--iris-tint2-bg-hover: rgb(20 110 125 / 0.11);
-	--iris-tint2-text: #145f6b;
-	--iris-card-shadow: 0 1px 2px rgb(60 40 20 / 0.06), 0 12px 32px -18px rgb(60 40 20 / 0.25);
-	--iris-stage: #f1efe8;
-	--iris-glow: rgb(217 74 18 / 0.06);
+	--iris-hover: rgb(23 21 15 / 0.055);
+	--iris-solid: #c2410c;
+	--iris-solid-hover: #a5360a;
+	--iris-on-solid: #ffffff;
 	--iris-num: #146f7d;
-	--iris-kw: #8a3fa8;
 	--iris-hatch: rgb(23 21 15 / 0.05);
+	--iris-card-shadow: 0 1px 2px rgb(60 40 20 / 0.05), 0 16px 36px -20px rgb(60 40 20 / 0.28);
+	--iris-pop-shadow: 0 1px 2px rgb(60 40 20 / 0.08), 0 12px 32px -8px rgb(60 40 20 / 0.24);
 }
 
 ::selection {
@@ -140,25 +121,124 @@ body {
 	text-rendering: optimizeLegibility;
 }
 
+:focus-visible {
+	outline: 2px solid var(--sl-color-text-accent);
+	outline-offset: 2px;
+}
+
+/* Pagefind already draws a ring around the search field. */
+site-search input:focus-visible {
+	outline: none;
+}
+
+/* ---------- Shared controls ---------- */
+
+.iris-icon-btn {
+	display: grid;
+}
+
+/* Starlight shows .sl-menu-button only on small screens, so it must not get a `display` here. */
+.iris-icon-btn,
+.sl-menu-button {
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	box-shadow: none;
+	color: var(--sl-color-text);
+	cursor: pointer;
+}
+
+.iris-icon-btn:hover,
+.iris-icon-btn[aria-expanded='true'] {
+	background: var(--iris-hover);
+	color: var(--iris-heading);
+}
+
+.iris-icon-btn[aria-expanded='true'] {
+	box-shadow: inset 0 0 0 1px var(--iris-rule-strong);
+}
+
+.iris-icon-btn svg,
+.iris-seg svg {
+	display: block;
+}
+
+.iris-seg {
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+	border-radius: 8px;
+	background: var(--iris-hover);
+}
+
+.iris-seg button {
+	height: 1.75rem;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 5px;
+	background: none;
+	font: inherit;
+	font-size: 0.8125rem;
+	white-space: nowrap;
+	color: var(--sl-color-text);
+	cursor: pointer;
+}
+
+.iris-seg button:hover {
+	color: var(--iris-heading);
+}
+
+.iris-seg button[aria-pressed='true'] {
+	background: var(--iris-raised);
+	box-shadow: 0 0 0 1px var(--iris-rule), 0 1px 2px rgb(0 0 0 / 0.06);
+	font-weight: 500;
+	color: var(--iris-heading);
+}
+
+/* Touch-sized header buttons on small screens */
+@media (max-width: 49.99rem) {
+	.page > .header {
+		padding-inline-end: 6px;
+	}
+
+	:root[data-has-sidebar] .page > .header {
+		padding-inline-end: calc(6px + var(--sl-menu-button-size));
+	}
+
+	.sl-menu-button {
+		inset-inline-end: 6px;
+	}
+
+	.page > .header .iris-icon-btn,
+	.sl-menu-button,
+	site-search button[data-open-modal] {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	.page > .header .iris-icon-btn svg,
+	.sl-menu-button svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	site-search button[data-open-modal] {
+		justify-content: center;
+		border-radius: 6px;
+		color: var(--sl-color-text);
+	}
+}
+
 /* ---------- Header ---------- */
 
-.header {
-	height: 3.5625rem;
-	border-bottom-color: var(--iris-rule) !important;
-}
-
-:root {
-	--sl-nav-height: 3.5625rem;
-}
-
-starlight-theme-select select,
-iris-lang-select select {
-	font-size: 0.8125rem;
-}
-
-starlight-theme-select label,
-iris-lang-select label {
-	border-radius: 4px;
+.page > .header {
+	border-bottom-color: var(--iris-rule);
 }
 
 .site-title {
@@ -175,27 +255,21 @@ iris-lang-select label {
 }
 
 @media (min-width: 50rem) {
-	/* Search sits at the right, next to the GitHub link, like the other header controls */
-	.header > div:has(> site-search) {
-		justify-content: flex-end;
-	}
-
 	site-search button[data-open-modal] {
 		height: 2rem;
-		width: 13.5rem;
-		padding-inline: 0.6rem 0.3rem;
-		border: 1px solid var(--iris-btn-border);
-		border-radius: 4px;
-		background: var(--iris-btn-surface);
+		width: clamp(9rem, 17vw, 15rem);
+		padding-inline: 10px 6px;
+		border: 1px solid var(--iris-rule);
+		border-radius: 6px;
+		background: var(--iris-panel);
 		font-size: 0.8125rem;
+		white-space: nowrap;
 		color: var(--sl-color-gray-3);
-		transition: border-color 0.12s ease, background-color 0.12s ease;
 	}
 
 	site-search button[data-open-modal]:hover {
 		border-color: var(--iris-rule-strong);
-		background: var(--iris-panel);
-		color: var(--iris-heading);
+		color: var(--sl-color-gray-3);
 	}
 }
 
@@ -205,9 +279,9 @@ site-search button[data-open-modal] > kbd {
 	gap: 0.1rem;
 	height: 1.25rem;
 	padding: 0 0.3rem;
-	border: 1px solid var(--iris-kbd-border);
-	border-radius: 2px;
-	background: var(--iris-kbd-bg);
+	border: 1px solid var(--iris-rule);
+	border-radius: 4px;
+	background: var(--sl-color-bg);
 	font-family: var(--sl-font-mono);
 	font-size: 0.6875rem;
 	line-height: 1;
@@ -222,18 +296,44 @@ site-search button[data-open-modal] > kbd kbd {
 	color: inherit;
 }
 
+/* Starlight's script shows the hint with an inline style; there is no room for it here. */
+@media (max-width: 62rem) {
+	site-search button[data-open-modal] > kbd {
+		display: none !important;
+	}
+}
+
 /* ---------- Sidebar ---------- */
 
 .sidebar-pane {
 	border-inline-end-color: var(--iris-rule) !important;
 }
 
-.sidebar-content .group-label .large {
-	font-family: var(--sl-font-mono);
-	font-size: 0.72rem;
+.sidebar-content {
+	padding: 1.5rem 12px 0;
+}
+
+.sidebar-content .top-level > li + li {
+	margin-top: 1rem;
+}
+
+.sidebar-content summary {
+	height: 1.75rem;
+	padding: 0 12px;
+	border-radius: 6px;
+}
+
+.sidebar-content summary .caret {
+	width: 1rem;
+	height: 1rem;
+	color: var(--sl-color-gray-3);
+}
+
+.sidebar-content .group-label .large,
+.right-sidebar-panel h2 {
+	font-family: var(--__sl-font);
+	font-size: 0.75rem;
 	font-weight: 500;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
 	color: var(--sl-color-gray-3);
 }
 
@@ -243,24 +343,36 @@ site-search button[data-open-modal] > kbd kbd {
 	padding-inline-start: 0;
 }
 
-.sidebar-content a {
-	border-radius: 0.3rem;
-	color: var(--sl-color-gray-2);
-	font-size: var(--sl-text-sm);
-	padding: 0.32em 0.6rem;
+.sidebar-content a[href]:not(.foot *) {
+	min-height: 2rem;
+	padding: 5px 12px;
+	border-radius: 6px;
+	font-size: 0.875rem;
+	line-height: 1.375rem;
+	color: var(--sl-color-text);
 }
 
-.sidebar-content a:hover {
-	color: var(--sl-color-white);
-	background: color-mix(in srgb, var(--sl-color-gray-5) 35%, transparent);
+.sidebar-content a[href]:not(.foot *):hover {
+	color: var(--iris-heading);
+	background: var(--iris-hover);
 }
 
-.sidebar-content a[aria-current='page'],
-.sidebar-content a[aria-current='page']:hover,
-.sidebar-content a[aria-current='page']:focus {
+.sidebar-content a[aria-current='page']:not(.foot *),
+.sidebar-content a[aria-current='page']:not(.foot *):hover {
 	font-weight: 500;
 	color: var(--sl-color-text-accent);
 	background: var(--iris-accent-soft);
+}
+
+@media (max-width: 49.99rem) {
+	.sidebar-content a[href]:not(.foot *) {
+		min-height: 2.75rem;
+		padding-block: 11px;
+	}
+
+	.sidebar-content summary {
+		height: 2.75rem;
+	}
 }
 
 /* ---------- Right sidebar (on this page) ---------- */
@@ -269,24 +381,39 @@ site-search button[data-open-modal] > kbd kbd {
 	border-inline-start-color: var(--iris-rule) !important;
 }
 
+.right-sidebar-panel {
+	padding-top: 1.5rem;
+}
+
 .right-sidebar-panel h2 {
-	font-family: var(--sl-font-mono);
-	font-size: 0.72rem;
-	font-weight: 500;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--sl-color-gray-3);
+	margin-bottom: 8px;
+	line-height: 1.75rem;
+}
+
+.right-sidebar-panel nav > ul {
+	border-inline-start: 1px solid var(--iris-rule);
 }
 
 .right-sidebar-panel a {
+	margin-inline-start: -1px;
+	padding: 4px 0 4px calc(15px + 13px * var(--depth));
+	border-inline-start: 2px solid transparent;
+	font-size: 0.8125rem;
+	line-height: 1.25rem;
+	color: var(--sl-color-text);
+}
+
+.right-sidebar-panel ul ul a {
 	color: var(--sl-color-gray-3);
 }
 
 .right-sidebar-panel a:hover {
-	color: var(--sl-color-white);
+	color: var(--iris-heading);
 }
 
 .right-sidebar-panel a[aria-current='true'] {
+	border-inline-start-color: currentColor;
+	font-weight: 500;
 	color: var(--sl-color-text-accent);
 }
 
@@ -301,7 +428,7 @@ site-search button[data-open-modal] > kbd kbd {
 	font-size: var(--sl-text-h1);
 	font-weight: 400;
 	letter-spacing: -0.015em;
-	color: var(--sl-color-text-accent);
+	color: var(--iris-heading);
 }
 
 .sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
@@ -316,9 +443,11 @@ site-search button[data-open-modal] > kbd kbd {
 }
 
 .sl-markdown-content .sl-heading-wrapper.level-h2 {
-	padding-bottom: 0.5rem;
-	border-bottom: 1px dashed var(--iris-rule-strong);
 	margin-top: 2.75rem;
+}
+
+.sl-markdown-content > .sl-heading-wrapper:first-child {
+	margin-top: 0;
 }
 
 .sl-markdown-content h3:not(:where(.not-content *)) {
@@ -356,25 +485,26 @@ site-search button[data-open-modal] > kbd kbd {
 	color: var(--iris-heading);
 }
 
-.sl-markdown-content kbd,
-.iris-kbd {
+.sl-markdown-content kbd {
 	display: inline-block;
-	min-width: 1.5em;
-	padding: 0.05em 0.4em;
+	margin-block: 0;
+	min-width: 1.5rem;
+	height: 1.5rem;
+	padding: 0 0.4375rem;
 	border: 1px solid var(--iris-rule-strong);
-	border-bottom-width: 2px;
-	border-radius: 0.3rem;
+	border-radius: 4px;
 	background: var(--iris-panel);
-	font-family: var(--sl-font-mono);
-	font-size: 0.8em;
-	line-height: 1.5;
+	font-family: var(--__sl-font-mono);
+	font-size: 0.75rem;
+	line-height: 1.375rem;
 	text-align: center;
+	vertical-align: 1px;
+	white-space: nowrap;
 	color: var(--iris-heading);
 }
 
-/* Starlight adds a block margin to a list item's last element child, even when it is inline. */
-.sl-markdown-content li > kbd:last-child {
-	margin-bottom: 0;
+.sl-markdown-content kbd:has(+ kbd) {
+	margin-inline-end: 4px;
 }
 
 .sl-markdown-content hr {
@@ -396,7 +526,7 @@ site-search button[data-open-modal] > kbd kbd {
 	background: var(--iris-panel);
 }
 
-@media (max-width: 50rem) {
+@media (max-width: 62rem) {
 	.sl-markdown-content table:not(:where(.not-content *)) {
 		display: block;
 		overflow-x: auto;
@@ -406,11 +536,9 @@ site-search button[data-open-modal] > kbd kbd {
 .sl-markdown-content :is(th, td):not(:where(.not-content *)) {
 	border: none;
 	border-bottom: 1px solid var(--iris-rule);
-	padding: 0.55rem 0.8rem;
-}
-
-.sl-markdown-content :is(th, td):not(:last-child):not(:where(.not-content *)) {
-	border-right: 1px solid var(--iris-rule);
+	height: 2.75rem;
+	padding: 0.5rem 1rem;
+	vertical-align: middle;
 }
 
 .sl-markdown-content tr:last-child td:not(:where(.not-content *)) {
@@ -419,16 +547,10 @@ site-search button[data-open-modal] > kbd kbd {
 
 .sl-markdown-content th:not(:where(.not-content *)) {
 	background: var(--sl-color-gray-7);
-	font-family: var(--sl-font-mono);
-	font-size: 0.75rem;
+	height: 2.375rem;
+	font-size: 0.8125rem;
 	font-weight: 500;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
 	color: var(--sl-color-gray-3);
-}
-
-:root:not([data-theme='light']) .sl-markdown-content th:not(:where(.not-content *)) {
-	background: #1d1c19;
 }
 
 /* ---------- Asides ---------- */
@@ -489,7 +611,7 @@ site-search button[data-open-modal] > kbd kbd {
 }
 
 .pagination-links a:hover {
-	border-color: var(--sl-color-text-accent);
+	border-color: var(--iris-rule-strong);
 }
 
 .pagination-links .link-title {
@@ -513,7 +635,7 @@ footer .meta {
 	padding: 0;
 }
 
-/* Hatching outside the page column, as on zed.dev */
+/* Hatching outside the page column */
 .main-frame:has(.iris-landing) {
 	background: repeating-linear-gradient(-45deg, var(--iris-hatch) 0 1px, transparent 1px 7px);
 }
@@ -522,3 +644,7 @@ footer .meta {
 	display: none;
 }
 
+/* The home page has no "On this page" bar to leave room for. */
+html:has(.iris-landing) {
+	scroll-padding-top: calc(var(--sl-nav-height) - 1px);
+}

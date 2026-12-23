@@ -98,8 +98,8 @@ export default defineConfig({
 			],
 			components: {
 				Hero: './src/components/Landing.astro',
-				SiteTitle: './src/components/SiteTitle.astro',
-				LanguageSelect: './src/components/LanguageSelect.astro',
+				Header: './src/components/Header.astro',
+				MobileMenuFooter: './src/components/MobileMenuFooter.astro',
 				PageTitle: './src/components/PageTitle.astro',
 			},
 			expressiveCode: {
@@ -131,7 +131,6 @@ export default defineConfig({
 				root: { label: '简体中文', lang: 'zh-CN' },
 				en: { label: 'English', lang: 'en' },
 			},
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Alpenl/iris' }],
 			editLink: { baseUrl: 'https://github.com/iris-plugins/iris-website/edit/main/' },
 			lastUpdated: true,
 			sidebar,

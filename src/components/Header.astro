@@ -1,0 +1,55 @@
+---
+// Replaces Starlight's header content: every control is 32px high and centered.
+// Theme and language are menus drawn by the page (PrefMenu), not native selects.
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from './SiteTitle.astro';
+import PrefMenu from './PrefMenu.astro';
+import HomeMenu from './HomeMenu.astro';
+import { REPO } from '../nav';
+import iconGithub from '../icons/github.svg?raw';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="iris-header">
+	<SiteTitle />
+	<div class="tools print:hidden">
+		<Search />
+		<div class="wide">
+			<a class="iris-icon-btn" href={REPO} aria-label="GitHub" title="GitHub"><Fragment set:html={iconGithub} /></a>
+			<PrefMenu pref="theme" />
+			<PrefMenu pref="lang" />
+		</div>
+		{!hasSidebar && <HomeMenu />}
+	</div>
+</div>
+
+<style>
+	.iris-header,
+	.tools,
+	.wide {
+		display: flex;
+		align-items: center;
+	}
+
+	.iris-header {
+		justify-content: space-between;
+		gap: 1rem;
+		height: 100%;
+	}
+
+	.wide {
+		display: none;
+		gap: 4px;
+	}
+
+	@media (min-width: 50rem) {
+		.tools {
+			gap: 12px;
+		}
+
+		.wide {
+			display: flex;
+		}
+	}
+</style>
