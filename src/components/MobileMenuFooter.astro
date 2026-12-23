@@ -1,0 +1,25 @@
+---
+// Bottom of the docs menu on small screens.
+import PrefSegments from './PrefSegments.astro';
+import { REPO } from '../nav';
+---
+
+<div class="foot">
+	<a href={REPO}>GitHub</a>
+	<PrefSegments />
+</div>
+
+<style>
+	.foot {
+		padding: 0.5rem 0.75rem 2rem;
+		border-top: 1px solid var(--iris-rule);
+	}
+
+	a {
+		display: flex;
+		align-items: center;
+		height: 2.75rem;
+		text-decoration: none;
+		color: var(--sl-color-text);
+	}
+</style>

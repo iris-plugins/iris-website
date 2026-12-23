@@ -1,0 +1,93 @@
+---
+// Menu button and full-height menu on small screens for pages without a docs sidebar
+// (the home pages). Docs pages use Starlight's own sidebar menu instead.
+import PrefSegments from './PrefSegments.astro';
+import { navLinks, REPO } from '../nav';
+import { DOCS } from '../versions';
+import iconMenu from '../icons/menu.svg?raw';
+import iconClose from '../icons/close.svg?raw';
+import iconChevron from '../icons/chevron.svg?raw';
+import iconExternal from '../icons/external.svg?raw';
+
+const en = Astro.currentLocale === 'en';
+---
+
+<div class="home-menu">
+	<button type="button" class="iris-icon-btn" popovertarget="iris-home-menu" aria-label={en ? 'Menu' : '菜单'}>
+		<span class="open"><Fragment set:html={iconMenu} /></span>
+		<span class="close"><Fragment set:html={iconClose} /></span>
+	</button>
+	<div id="iris-home-menu" class="sheet" popover>
+		<nav aria-label={en ? 'Main' : '主导航'}>
+			<a href={import.meta.env.BASE_URL + (en ? 'en/' : '')}>{en ? 'Home' : '首页'}<Fragment set:html={iconChevron} /></a>
+			{
+				navLinks(en).map((l) => (
+					<a href={l.href}>
+						{l.label}
+						<Fragment set:html={iconChevron} />
+					</a>
+				))
+			}
+			<a href={REPO}>GitHub<Fragment set:html={iconExternal} /></a>
+		</nav>
+		<PrefSegments />
+		<p>{en ? `These docs describe Iris v${DOCS.iris}` : `文档对应 Iris v${DOCS.iris}`}</p>
+	</div>
+</div>
+
+<script>
+	// Close the menu when a link inside it points at this same page (Download).
+	const menu = document.getElementById('iris-home-menu');
+	menu?.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => menu.hidePopover()));
+	// It only makes sense on small screens; don't leave the page locked after a resize.
+	matchMedia('(min-width: 50em)').addEventListener('change', (e) => {
+		if (e.matches) menu?.hidePopover();
+	});
+</script>
+
+<style>
+	@media (min-width: 50rem) {
+		.home-menu {
+			display: none;
+		}
+	}
+
+	.home-menu:has(:popover-open) .open,
+	.home-menu:not(:has(:popover-open)) .close {
+		display: none;
+	}
+
+	.sheet {
+		position: fixed;
+		inset: var(--sl-nav-height) 0 0;
+		width: 100%;
+		height: auto;
+		margin: 0;
+		padding: 0.5rem 1rem 2rem;
+		border: 0;
+		overflow-y: auto;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+	}
+
+	nav a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 3.25rem;
+		border-bottom: 1px solid var(--iris-rule);
+		font-size: 1.0625rem;
+		text-decoration: none;
+		color: var(--iris-heading);
+	}
+
+	p {
+		margin: 2rem 0 0;
+		font-size: 0.8125rem;
+		color: var(--sl-color-gray-3);
+	}
+
+	:global(body:has(#iris-home-menu:popover-open)) {
+		overflow: hidden;
+	}
+</style>

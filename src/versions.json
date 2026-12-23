@@ -3,5 +3,6 @@
   "commit": "566ea780453bd2bd11428c39594406509aff7213",
   "checked": "2026-12-23",
   "protocol": 2,
-  "abi": 2
+  "abi": 2,
+  "sizes": { "macos-arm64": 41, "macos-x86_64": 48, "windows-x86_64": 31 }
 }

@@ -1,5 +1,5 @@
 // Language preference: 'auto' (follow the browser, default), 'zh' or 'en'.
-// Shared by the language select and the inline <head> script built in astro.config.mjs.
+// Shared by the language controls (src/prefs-client.ts) and the inline <head> script built in astro.config.mjs.
 
 const BASE = '/iris-website/';
 

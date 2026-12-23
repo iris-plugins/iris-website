@@ -51,7 +51,7 @@ The docs describe one Iris release, never iris `main`. `src/versions.json` is th
 2. Read the release's changelog and `git diff v<old>..v<new>` of `crates/iris-api`, `crates/iris-plugin-sdk`, `crates/iris-plugin-host/src/validation`, `crates/iris/src/theme` and `docs/PLUGINS.md`.
 3. Add the release to the versions page in both languages (`## v<version>`, with what changed for plugins), and update the compatibility table in `plugins/overview`.
 4. For each page, check it against the new release, update it, and set its `iris:` to the new version, including pinned tags and source links. A page you haven't checked keeps its old `iris:` and shows as not yet checked.
-5. Set `iris`, `commit` and `checked` in `src/versions.json`, then build, check, and open a PR.
+5. Set `iris`, `commit`, `checked` and `sizes` in `src/versions.json`, then build, check, and open a PR. The home page's download buttons link to this release's packages; `sizes` is each installer (`.dmg`, `-setup.exe`) in MB.
 
 ## Deploy
 
