@@ -6,6 +6,7 @@ export function navLinks(en: boolean) {
 	return [
 		{ label: en ? 'Docs' : '文档', href: `${base}guide/getting-started/`, match: /\/(guide|community)\// },
 		{ label: en ? 'Plugins' : '插件开发', href: `${base}plugins/overview/`, match: /\/(plugins|reference)\// },
+		{ label: en ? 'UI design' : '界面设计', href: `${base}design/`, match: /\/design\// },
 		{ label: en ? 'Download' : '下载', href: `${base}#download`, match: undefined },
 	];
 }

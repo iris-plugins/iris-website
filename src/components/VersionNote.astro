@@ -2,19 +2,31 @@
 // Shown under each page title (see PageTitle.astro): which Iris release the page
 // was written for and checked against, from the page's `iris` frontmatter.
 import { DOCS, compareVersions, versionsUrl } from '../versions';
+import { versions as designs, designUrl } from '../design';
 
-const page = Astro.locals.starlightRoute.entry.data.iris as string | undefined;
+const { iris: page, snapshot } = Astro.locals.starlightRoute.entry.data as { iris?: string; snapshot?: boolean };
 const en = Astro.currentLocale === 'en';
-const stale = page !== undefined && compareVersions(page, DOCS.iris) < 0;
-const url = versionsUrl(Astro.currentLocale, page);
+const stale = !snapshot && page !== undefined && compareVersions(page, DOCS.iris) < 0;
+const newer = snapshot && designs[0] !== page ? designs[0] : undefined;
+// The sentence around the version link.
+const [before, after] = snapshot
+	? en
+		? ['A record of ', ', not updated for later releases']
+		: ['这是 ', ' 的记录，不随后续版本改动']
+	: stale
+		? en
+			? ['Last checked against ', `, not yet against v${DOCS.iris}: some details may have changed`]
+			: ['最后按 ', ` 核对，还没有对照 v${DOCS.iris} 更新，个别内容可能已经变化`]
+		: en
+			? ['Written for and checked against ', '']
+			: ['按 ', ' 编写和核对'];
 ---
 
 {
 	page && (
 		<p class:list={['iris-version', { stale }]}>
-			{en ? (stale ? 'Last checked against ' : 'Written for and checked against ') : stale ? '最后按 ' : '按 '}
-			<a href={url}>Iris v{page}</a>
-			{en ? (stale ? `, not yet against v${DOCS.iris}: some details may have changed` : '') : stale ? ` 核对，还没有对照 v${DOCS.iris} 更新，个别内容可能已经变化` : ' 编写和核对'}
+			{before}<a href={versionsUrl(Astro.currentLocale, page)}>Iris v{page}</a>{after}
+			{newer && <Fragment>{en ? ' · ' : '，'}<a href={designUrl(en ? 'en' : 'zh', newer)}>{en ? `See v${newer}` : `看最新的 v${newer}`}</a></Fragment>}
 		</p>
 	)
 }
