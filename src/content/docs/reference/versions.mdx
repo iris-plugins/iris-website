@@ -70,7 +70,7 @@ Iris 还在 0.1.0 之前，建议一直用最新版，Iris 会在应用内提示
 - **严格校验**：清单的每一层，包括 `theme`、`theme.shell` 和 `preset`，写了不认识的字段或取值都会拒绝安装。以前会被忽略的未知字段，现在要删掉。
 - **主题**：删除 `preferred_chrome_style`、`density`，以及 `shell` 里的 `titlebar`、`dock`、`sidebar_entries`、`viewport_drag_window`、`fit_window_to_video`、`sidebar_width`。`shell` 只留 `hide_dividers`、`floating_dock_max_width`、`dock_margin`，见[主题](/iris-website/reference/theme/#shell-外观)。
 - **预设**：`chrome_style` 换成 `window_frame`（`standard` / `frameless`）和 `dock_style`（`standard` / `floating`）；`fit_window_to_video` 改为布尔值；`sidebar_mode` 改为 `browse` / `playlist`；内置主题 ID 改为 `graphite` `oled` `studio` `glacier` `daylight` `paper`。见[预设](/iris-website/reference/presets/#layout)。
-- **Rust SDK 0.0.2**：只保留 `export_typed_plugin!`；`SetStatus` 删除，统一用 `SetStatuses`；`Init` 去掉 `features` 和 `has_feature`。SDK 0.0.2 发布到 crates.io 之前，脚手架把 SDK 源码放进项目的 `vendor/`，见[快速开始：Rust 插件](/iris-website/plugins/rust-quickstart/#步骤)。
+- **Rust SDK 0.0.2**：只保留 `export_typed_plugin!`；`SetStatus` 删除，统一用 `SetStatuses`；`Init` 去掉 `features` 和 `has_feature`。脚手架改为把 SDK 源码放进项目的 `vendor/`，见[快速开始：Rust 插件](/iris-website/plugins/rust-quickstart/#步骤)。
 - **新增**：弹窗里的 `Label`、`Input`、`Toggle`、`Select`、`Row`、`Column`、`Card` 可以写 `visible_when`，按其他字段的值显示或隐藏；弹窗可以加次要按钮 `secondary_actions`（提交时 `ModalSubmit` 带上按钮的 `action`）和状态行 `status`；`SourceError` 可以带 `kind` 和 `focus_field`，见[数据源出错时](/iris-website/plugins/sidebar/#数据源出错时)；`source_provider` 新增 `short_name`，见[清单](/iris-website/reference/manifest/#数据源)。
 - 社区目录的条目必须写 `api_version`。
 - 窗口变窄时，插件的按钮收进「更多」菜单。插件更新会等所有窗口用完它提供的媒体流再替换。

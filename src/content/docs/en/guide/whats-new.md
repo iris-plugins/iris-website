@@ -45,7 +45,7 @@ v0.0.40 was never published, so you can update straight from v0.0.39.
 
 **Plugins need updates**
 
-Iris's plugin API moves to 0.0.2. Plugins and themes built for the old API work again only once their authors release new versions; installed ones still appear on the Installed tab but don't run. See [Plugin versions and Iris versions](/iris-website/en/guide/plugins/#plugin-versions-and-iris-versions). The WebDAV and composition-guide plugins that come with Iris are already updated. Plugin authors, see [Upgrading from 0.0.1 to 0.0.2](/iris-website/en/plugins/overview/#upgrading-from-001-to-002).
+This version moved the plugin API to 0.0.2, so plugins and themes built for 0.0.1 stopped working until their authors released new versions. v0.0.43 moved it again, to 0.0.3; see [Plugin versions and Iris versions](/iris-website/en/guide/plugins/#plugin-versions-and-iris-versions). The WebDAV and composition-guide plugins that come with Iris are already updated. Plugin authors, see [Upgrading from 0.0.1 to 0.0.2](/iris-website/en/plugins/overview/#upgrading-from-001-to-002).
 
 **Photos and playback**
 

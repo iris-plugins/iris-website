@@ -69,7 +69,7 @@ If it says writes are paused, Iris couldn't read that file and stopped writing s
 
 The card above the folder list gives the reason. The usual ones:
 
-- Wrong user name or password: click Update Password.
+- Wrong user name or password: click Update Credentials.
 - Wrong address: many NAS boxes need a port and a path, such as `https://nas.local:5006/dav`.
 - The service is off: turn on WebDAV in the NAS settings first.
 
