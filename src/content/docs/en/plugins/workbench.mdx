@@ -1,7 +1,7 @@
 ---
 title: Custom workbench
 description: Give Iris a whole new player interface in JSON, from a round dial to a wall of posters. No code and no permissions needed.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -18,10 +18,10 @@ A workbench is declarative: you describe the interface in JSON, and Iris draws i
 
 ## Quick start
 
-You need Python 3.11 or later and the source of Iris v0.0.59. You don't need Rust.
+You need Python 3.11 or later and the source of Iris v0.0.62. You don't need Rust.
 
 ```bash
-git clone --depth 1 --branch v0.0.59 https://github.com/Alpenl/iris.git
+git clone --depth 1 --branch v0.0.62 https://github.com/Alpenl/iris.git
 python3 iris/scripts/iris-plugin.py init my-workbench \
   --template workbench --id yourname.my-workbench --name "My Workbench"
 python3 iris/scripts/iris-plugin.py pack my-workbench
@@ -29,7 +29,7 @@ python3 iris/scripts/iris-plugin.py pack my-workbench
 
 In Settings → Plugins → Discover, under Manual Install, click Local Package… and choose the `.irisplugin` you built. Then click Switch to Workbench on the plugin's detail page.
 
-The scaffold sets `api_version` in `plugin.json` to `"0.1.1"`, which needs Iris v0.0.54 or later. Change it to `"0.0.3"` before packaging, and the workbench installs on every release from v0.0.43 on.
+The scaffold sets `api_version` in `plugin.json` to `"0.1.8"`, which needs Iris v0.0.62 or later. If you don't use anything marked v0.0.60 or later below, change it to `"0.0.3"` before packaging, and the workbench installs on every release from v0.0.43 on.
 
 The scaffold creates:
 
@@ -77,6 +77,7 @@ The scaffold creates:
 | `window.initial_size` | no | `[width, height]`, width 240–3840, height 120–2160 |
 | `icons` | no | Icon names mapped to `.svg` files under `assets/`, at most 128 |
 | `auxiliary` | no | Auxiliary windows, at most 8. An `open_auxiliary` button opens them, and they can't hold the video |
+| `fonts`, `direction` <Since v="0.0.62" /> | no | Bundled fonts and text direction, written as in a [theme](/iris-website/en/reference/theme/#bundled-fonts-and-text-direction). A `flow` can also set its own `layout_direction` |
 
 ## The interface file
 
@@ -131,7 +132,7 @@ One interface holds at most 512 nodes, 16 levels deep. Colors are `white`, `mute
 |---|---|---|
 | `viewport` | The video | At most one at a time; not allowed in an auxiliary window, a list or a `region` |
 | `button` | A button | `action`, `target`, `label`, `icon`, `image`, `shape` (`circle` / `rect`), `fill`, `foreground` |
-| `range` | The seek bar | `bind` must be `playback.position` and `action` must be `seek_absolute`. `step` is the keyboard step in seconds, `hit_width` the width that can be dragged. The shape is a straight `bar` or an `arc` |
+| `range` | The seek bar | Set `bind` to `playback.position` and `action` to `seek_absolute`. For a volume bar, use `playback.volume` and `set_volume` <Since v="0.0.61" />. `step` is the keyboard step in seconds, `hit_width` the width that can be dragged. The shape is a straight `bar` or an `arc` |
 | `text` | Text | One of `bind`, `value` and `message_key`; `format` (`time` / `percent` / `speed` / `plain`), `font_size` (6–160), `foreground` |
 | `slot` | Room for components from other plugins | `accept`; see [Component slots](#component-slots) |
 | `svg_decor` | A decorative image | `asset`, `center`, `size`, `tint`. `rotate_clock` makes it turn with playback, driven by Iris |
@@ -166,6 +167,88 @@ For an arc-shaped seek bar, write `shape` as `{ "kind": "arc", "center": [120, 1
 
 A thumbnail goes in a button's `image`, for example `"image": { "bind": "item.thumbnail", "aspect": [2, 3] }`.
 
+## Playback controls
+
+<Since v="0.0.61" /> Needs `api_version` `0.1.3`.
+
+| `kind` | Use | Notes |
+|---|---|---|
+| `playback_list` | The playlist | Main interface only |
+| `media_cover` | The current media's cover | `size` 16–160 |
+| `timed_text` | Lyrics or a transcript that scrolls with playback | Click a passage to jump to it. In the main window, users can switch tracks and adjust the delay |
+| `audio_levels` | The level of each channel | See below |
+| `audio_spectrum` | A six-band spectrum | Mono and stereo only, at 12 kHz or higher |
+| `content_panel` | Content from another plugin | The user picks which plugin provides it |
+
+Use `timed_text`, `audio_levels` and `audio_spectrum` once each per interface, directly in a `flow`. They can't go in a canvas, an item template or a component. Levels and spectrum appear only after the user agrees for the current media and audio track, and the plugin never gets the audio data.
+
+New button actions:
+
+| `action` | What it does |
+|---|---|
+| `open_previous`, `open_next` | Previous, next |
+| `toggle_mute`, `cycle_playback_mode`, `choose_playback_mode` | Mute; switch to the next playback mode; choose one |
+| `choose_variant` | Choose the video or audio quality |
+| `play_group`, `cancel_group` | Play a whole folder; stop loading it |
+| `resume_entry`, `play_from_beginning` | Continue from last time; start over |
+| `queue_next`, `replace_queue` | Play next; replace the whole playlist (Iris asks the user first) |
+| `retry_stream` | Load again |
+
+New bindings:
+
+| `bind` | Contents |
+|---|---|
+| `playback.duration`, `paused`, `buffering`, `seekable`, `volume`, `muted`, `mode`, `variant`, `group_progress` | Playback state, all starting with `playback.` |
+| `audio.codec`, `sample_rate`, `channels`, `bit_depth`, `bitrate`, `format` | Audio details, all starting with `audio.` |
+| `media.creator`, `media.collection` | The current media's creator, and its album or collection |
+| `item.creator`, `item.collection`, `item.unavailable_reason` | This item's creator, its collection, and why it can't be played |
+
+A Wasm plugin supplies synchronized text with `ui::playback::set_timed_text`; the format is in the [playback guide](https://github.com/Alpenl/iris/blob/v0.0.62/docs/PLUGIN_PLAYBACK.md) (in Chinese).
+
+## Folders and seasons
+
+<Since v="0.0.62" /> Needs `api_version` `0.1.8`. For interfaces with posters and episodes, such as TV series.
+
+| `kind` | Use | Main fields |
+|---|---|---|
+| `search_field` | A search box that shows results on the `target` page | `placeholder`, `target` |
+| `source_filters` | The filters the current source offers | |
+| `number_grid` | Episode numbers, in sections of 100 | `bind` is `source.entries`; `target` |
+| `sibling_picker` | Switches seasons | |
+
+With `source`, a `list` or `grid` shows a folder from your own plugin, at most 4 per page. A row of posters on a home page looks like this:
+
+```json
+{
+  "kind": "grid",
+  "id": "new-shows",
+  "title": "New shows",
+  "source": { "source_id": "shows", "folder_id": "new" },
+  "bind": "source.entries",
+  "min_column_width": 180,
+  "max_rows": 1,
+  "item": {
+    "kind": "button",
+    "id": "poster",
+    "action": "open_entry",
+    "target": "player",
+    "folder_target": "series",
+    "show_progress": true,
+    "label": { "bind": "item.name" },
+    "subtitle": { "bind": "item.subtitle" },
+    "badge": { "bind": "item.badge" },
+    "image": { "bind": "item.thumbnail", "aspect": [2, 3] }
+  }
+}
+```
+
+- `max_rows` is the most rows to show, 1–16.
+- `folder_target` is the page for folders and `target` the page for videos.
+- `show_progress` shows on the poster how far the user has watched.
+- A detail page can bind `selection.thumbnail`, `selection.description`, `selection.badge` and `selection.subtitle`.
+- A `run_entry_action` button runs one of the entry's own actions; `target` is the action's ID.
+- The source plugin supplies the seasons with `siblings` in `PageBuilder`: at most 64, including the current one.
+
 ## Several languages
 
 `locales` lets a plugin ship its text in several languages. Each file is a table of keys and text:
@@ -185,7 +268,7 @@ The interface refers to them with `message_key`. If a language lacks a key, the 
 
 A Wasm plugin can draw a `region`, for example to mark chapters. It receives `WorkbenchRegionRequest` and answers with `SetWorkbenchRegion`, holding at most 256 shapes: lines, arcs, circles and polylines. They can't be clicked and can't contain text.
 
-If chapters are all you need, request `read_chapters` rather than the broader `read_state`. For a complete example, see [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial-marks).
+If chapters are all you need, request `read_chapters` rather than the broader `read_state`. For a complete example, see [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/amber-dial-marks).
 
 ## Component slots
 
@@ -197,6 +280,25 @@ A workbench can leave room with a `slot`, and other plugins put components there
 ]
 ```
 
+Since v0.0.60, a component can show its own data and run its own commands <Since v="0.0.60" />. It needs `api_version` `0.1.2`, Wasm and a subscription to `component_use`:
+
+```json title="assets/tools.json"
+{
+  "kind": "flow",
+  "direction": "row",
+  "gap": 6,
+  "children": [
+    { "kind": "component_value", "id": "elapsed", "field": "watched_ms", "format": "duration_ms" },
+    { "kind": "button", "id": "reset_timer", "action": "invoke_component_command",
+      "target": "reset", "label": { "message_key": "watch.reset" } },
+    { "kind": "component_switch", "id": "hud", "field": "hud_enabled", "target": "toggle_hud",
+      "presentation": "overlay", "label": { "message_key": "watch.hud" } }
+  ]
+}
+```
+
+`component_value` shows a duration and `component_switch` is a switch; `field` names data the plugin supplies. The `target` of a button or switch is a command declared in `commands`, and each run must be answered with one result: applied, rejected or failed. Components from different authors can share a workbench without seeing each other's data. For a complete example, see [watch-stats](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/watch-stats); the code side is in the [component guide](https://github.com/Alpenl/iris/blob/v0.0.62/docs/PLUGIN_COMPONENTS.md) (in Chinese).
+
 ## What the user sees
 
 - Installing a workbench plugin **doesn't switch the interface**. The user switches from the plugin's detail page or the window's Iris menu, and Iris asks for confirmation first.
@@ -206,8 +308,11 @@ A workbench can leave room with a `slot`, and other plugins put components there
 
 ## Examples
 
-- [amber-dial](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial): a round dial with an arc-shaped seek bar, a lyrics window and three languages;
-- [deep-cinema](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/deep-cinema): a list of sources, a wall of posters, a detail page and a player page;
-- [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial-marks): chapter marks for the dial, drawn with Wasm.
+- [amber-dial](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/amber-dial): a round dial with an arc-shaped seek bar, a lyrics window and three languages;
+- [deep-cinema](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/deep-cinema): a list of sources, a wall of posters, a detail page and a player page, with search, filters and seasons;
+- [skyline](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/skyline): leaves room for components from other plugins;
+- [playback-desk](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/playback-desk): the playlist, synchronized text and audio analysis;
+- [reading-layout](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/reading-layout): content from another plugin next to the video;
+- [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/amber-dial-marks): chapter marks for the dial, drawn with Wasm.
 
 When it's ready, follow [Package and publish](/iris-website/en/plugins/publish/) to release it on GitHub.

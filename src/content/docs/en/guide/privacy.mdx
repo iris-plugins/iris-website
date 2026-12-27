@@ -1,12 +1,14 @@
 ---
 title: Data, privacy and backup
 description: What Iris keeps on your computer, when it uses the network, and how to use privacy mode, clear history and back up settings.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import Since from '../../../../components/Since.astro';
 
-Iris has no account, collects no usage data and never uploads what you play. It never changes your media files.
+You can use Iris without signing in, and it never uploads your history, file names or media addresses. It doesn't change your media files, unless you [move a photo to the trash](/iris-website/en/guide/photos/#move-to-the-trash).
+
+From v0.0.62, Iris **sends anonymous usage data once a day by default**. You can turn it off at any time; see [Usage data](#usage-data).
 
 ## When Iris uses the network
 
@@ -18,8 +20,31 @@ Only in these cases:
 | Opening a link or WebDAV | The address you entered | Don't open it |
 | Browsing the community directory, installing or updating plugins from GitHub | GitHub | Turn off automatic updates on the plugin's page |
 | Using a plugin | The addresses you approved when you installed it | Disable or remove the plugin |
+| Usage data and error summaries <Since v="0.0.62" /> | Iris's service | See [Usage data](#usage-data) |
+| Signing in, refreshing private plugins <Since v="0.0.62" /> | Google or GitHub, and Iris's service | Don't sign in |
 
 Notify Only still checks for new versions but doesn't download them. With Off, Iris checks only when you click Check Updates.
+
+## Usage data
+
+<Since v="0.0.62" /> Both switches are in Settings → General → Account & diagnostics:
+
+| Switch | What is sent | Default |
+|---|---|---|
+| Allow telemetry | A random installation ID, the Iris version, your system and processor architecture, once a day, to count how many people use Iris | On |
+| Share error summaries | The type, code and number of errors | On. Stops too when Allow telemetry is off |
+
+File names, media addresses, raw logs and account details are never sent, and the data isn't linked to an account you sign in with. It is kept for 30 days. After installing, Iris waits at least a minute before sending anything, so you have time to turn it off first.
+
+Nothing is sent in privacy mode or Safe Mode. Builds you compile yourself have no service configured and send nothing either.
+
+When you want us to look into a problem, you can send an error log yourself; see [Troubleshooting](/iris-website/en/guide/troubleshooting/#send-an-error-log).
+
+## Sign in
+
+<Since v="0.0.62" /> Signing in is optional and only needed to install [private plugins](/iris-website/en/guide/plugins/#my-private-plugins). Use Google or GitHub in Settings → General → Account & diagnostics, and finish in the browser within 5 minutes. You can link the other one afterwards; both then sign in to the same account.
+
+Iris never sees your Google or GitHub password. Click Sign out when you no longer need it; plugins you've installed stay.
 
 ## Privacy mode
 
@@ -30,7 +55,10 @@ Turn it on with <kbd>⌘</kbd><kbd>⇧</kbd><kbd>N</kbd> / <kbd>Ctrl</kbd><kbd>S
 - clears its entries from the system taskbar and recent documents;
 - hides photo ratings, color labels and rejects, and doesn't let you change them or copy photos <Since v="0.0.38" />;
 - pauses [skipping intros and outros by folder](/iris-website/en/guide/playback/#skip-intros-and-outros) <Since v="0.0.38" />;
-- saves screenshots as files only, without copying them to the clipboard <Since v="0.0.56" />.
+- saves screenshots as files only, without copying them to the clipboard <Since v="0.0.56" />;
+- doesn't let you copy or save media info, or move photos to the trash <Since v="0.0.62" />;
+- doesn't insert times, pictures or subtitles into [notes](/iris-website/en/guide/notes/), or let plugins hear what's playing <Since v="0.0.62" />;
+- pauses usage data and error summaries <Since v="0.0.62" />.
 
 Your earlier records are kept and come back when you turn it off. The queue also returns to what it was before, and temporary changes are dropped <Since v="0.0.35" />.
 
@@ -79,6 +107,11 @@ The main files in the data folder:
 | `folder-skips.json` | Seconds to skip at the start and end, per folder |
 | `records.tsv`, `recent.tsv` | Favorites, resume positions and recent items |
 | `plugins-v2/`, `plugin-v2-state/` | Installed plugins and their settings |
+| `notes/` | [Notes](/iris-website/en/guide/notes/) and the pictures in them <Since v="0.0.62" /> |
+| `panel-layout/` | Where panels are docked, and their size |
+| `telemetry.json` | The random installation ID for usage data and the date it was last sent <Since v="0.0.62" /> |
+
+In [portable mode](/iris-website/en/guide/install/#portable-mode) all of these are in `portable_data` next to Iris, with the log in `portable_data/logs/`. Passwords stay in the keychain or Credential Manager <Since v="0.0.60" />.
 
 Links that carry a user name, a query or a `#` fragment are kept for the current session only and never written to history. Sensitive values are removed before anything is logged.
 

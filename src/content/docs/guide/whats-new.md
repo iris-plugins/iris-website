@@ -1,7 +1,7 @@
 ---
 title: 每个版本加了什么
-description: 从 v0.0.7 到 v0.0.59，Iris 每个版本新增的功能、改进和重要修复。
-iris: 0.0.59
+description: 从 v0.0.7 到 v0.0.62，Iris 每个版本新增的功能、改进和重要修复。
+iris: 0.0.62
 tableOfContents:
   minHeadingLevel: 2
   maxHeadingLevel: 2
@@ -10,6 +10,46 @@ tableOfContents:
 这里用几句话说明每个版本对使用有什么影响。逐条的技术记录见 [GitHub Releases](https://github.com/Alpenl/iris/releases)，插件接口的变化见[版本与变更](/iris-website/reference/versions/)。
 
 Iris 会自动检查更新。也可以在「设置 → 关于」里手动检查，或者[下载安装包](/iris-website/guide/install/)覆盖安装，设置和记录都会保留。
+
+## v0.0.62
+
+2026-12-26 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.62)
+
+- **双字幕**：同时显示两条字幕。把字幕文件拖到画面上半部分作副字幕，拖到下半部分作主字幕，副字幕可以单独调位置，也可以跟着主字幕走。见[双语字幕](/iris-website/guide/subtitles-audio/#双语字幕)。
+- **音乐和歌词**：听歌时一起显示封面、歌手、专辑和滚动歌词，点一行就跳过去，按 <kbd>V</kbd> 隐藏。见[音乐和歌词](/iris-website/guide/playback/#音乐和歌词)。
+- **进度条上的曲线**：显示哪里声音大、哪里安静，可以关。声音设置里新增 5.1、7.1 输出和音频透传。
+- **播放列表**：单击只预览，双击才播放；可以多选，按 <kbd>Delete</kbd> 移出列表，磁盘上的文件不动。能直接浏览 ZIP 和 CBZ 压缩包。
+- **笔记**：笔记可以展开成大界面，和视频、字幕放在一起。插件想往笔记里写内容，每次都要你点头。见[边看边记笔记](/iris-website/guide/notes/)。
+- **照片**：可以把照片[移到废纸篓](/iris-website/guide/photos/#移到废纸篓)。
+- **登录和私有插件**：可以用 Google 或 GitHub 登录，安装自己私有仓库里的插件。不登录也能播放和安装公开插件。
+- **使用统计默认开启**：Iris 开始统计活跃安装数和错误类型，不包含文件名、路径和播放地址，可以在「设置 → 常规 → 账号与诊断」里关掉。见[使用统计](/iris-website/guide/privacy/#使用统计)。
+- 「发现」页换了新的目录格式，v0.0.61 及更早的版本要升级后才能浏览社区目录。
+- 修复 Windows 上硬件解码偶尔花屏，以及退出全屏后窗口跑到另一块屏幕。
+
+## v0.0.61
+
+2026-12-25 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.61)
+
+- **设置有了自己的窗口**，可以改大小、放到另一块屏幕，边调边看效果。
+- 播放列表里拖动一行可以换顺序，把文件拖到某一行的上半或下半，就插到它前面或后面。
+- 双击或按 <kbd>Esc</kbd> 退出全屏后，窗口回到原来的大小和位置。
+- 第一次安装时默认立体声输出，多声道的声音会混成两声道，戴耳机也听得全。以前选过的声道不变。
+- 投屏控制台可以打开播放列表，也可以切到目录看当前文件夹。
+- 侧栏的文件夹能显示插件提供的封面，长名字也看得清。
+- Windows 上别的软件占着视频缩略图时，可以选「优先使用 Iris 缩略图」。
+
+## v0.0.60
+
+2026-12-24 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.60)
+
+- 把文件拖到「播放列表」标签或空白处就加到末尾，拖到某一行就插在它前面。
+- <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd>–<kbd>4</kbd> 把窗口调成视频的 0.5、1、1.5、2 倍，<kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> 适应屏幕。
+- 看照片时按空格换下一张、暂停动图或停下幻灯片；右键可以[设为桌面背景](/iris-website/guide/photos/#设为桌面背景)。媒体详情可以复制或存成文本。
+- 访达和 Windows 资源管理器可以[显示视频缩略图](/iris-website/guide/getting-started/#在文件夹里显示视频封面)，默认关闭。
+- 换文件后[保留哪些播放设置](/iris-website/guide/playback/#换文件后保留哪些设置)可以自己选；新增[便携模式](/iris-website/guide/install/#便携模式)、单窗口模式和倍速步长；纯音频也能显示字幕。
+- 能播 8 位和 10 位的 AVS3 视频，用软件解码。AVS2 仍不支持。
+- Windows 上贴边的窗口更容易拖开，投屏时按 <kbd>F11</kbd>、<kbd>F12</kbd> 换显示器。
+- 弹幕滚动更稳，HLS 直播打开更快。
 
 ## v0.0.59
 

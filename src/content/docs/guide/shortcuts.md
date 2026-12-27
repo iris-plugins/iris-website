@@ -1,7 +1,7 @@
 ---
 title: 快捷键与鼠标
 description: 四套快捷键方案的完整对照表，怎么改键，以及鼠标、滚轮和触控板的用法。
-iris: 0.0.59
+iris: 0.0.62
 tableOfContents:
   maxHeadingLevel: 3
 ---
@@ -64,7 +64,7 @@ tableOfContents:
 | 增大音量 | <kbd>↑</kbd> | <kbd>0</kbd> | <kbd>↑</kbd> | <kbd>↑</kbd> |
 | 减小音量 | <kbd>↓</kbd> | <kbd>9</kbd> | <kbd>↓</kbd> | <kbd>↓</kbd> |
 | 静音 / 取消静音 | <kbd>M</kbd> | <kbd>M</kbd> | <kbd>M</kbd> | <kbd>M</kbd> |
-| 显示 / 隐藏字幕 | <kbd>V</kbd> | <kbd>V</kbd> | <kbd>Alt</kbd><kbd>H</kbd> | <kbd>V</kbd> |
+| 显示 / 隐藏字幕和歌词 | <kbd>V</kbd> | <kbd>V</kbd> | <kbd>Alt</kbd><kbd>H</kbd> | <kbd>V</kbd> |
 | 切换字幕轨道 | <kbd>J</kbd> | <kbd>J</kbd> | <kbd>L</kbd> | <kbd>Shift</kbd><kbd>S</kbd> |
 | 跳到上一句字幕 | <kbd>Shift</kbd><kbd>,</kbd> | <kbd>Ctrl</kbd><kbd>←</kbd> | <kbd>Shift</kbd><kbd>,</kbd> | <kbd>Shift</kbd><kbd>,</kbd> |
 | 跳到下一句字幕 | <kbd>Shift</kbd><kbd>.</kbd> | <kbd>Ctrl</kbd><kbd>→</kbd> | <kbd>Shift</kbd><kbd>.</kbd> | <kbd>Shift</kbd><kbd>.</kbd> |
@@ -93,7 +93,8 @@ tableOfContents:
 |---|---|---|---|---|
 | 上一张照片 | <kbd>←</kbd> | <kbd>←</kbd> | <kbd>←</kbd> | <kbd>←</kbd> |
 | 下一张照片 | <kbd>→</kbd> | <kbd>→</kbd> | <kbd>→</kbd> | <kbd>→</kbd> |
-| 切换 1:1 原始尺寸 | <kbd>空格</kbd> | <kbd>1</kbd> | <kbd>空格</kbd> | <kbd>空格</kbd> |
+| 下一张 / 暂停动图或轮播 | <kbd>空格</kbd> | <kbd>空格</kbd> | <kbd>空格</kbd> | <kbd>空格</kbd> |
+| 切换 1:1 原始尺寸 | <kbd>Alt</kbd><kbd>I</kbd> | <kbd>1</kbd> | <kbd>Alt</kbd><kbd>I</kbd> | <kbd>Alt</kbd><kbd>I</kbd> |
 | 适应窗口大小 | <kbd>0</kbd> | <kbd>Alt</kbd><kbd>0</kbd> | <kbd>0</kbd> | <kbd>0</kbd> |
 | 放大画面 | <kbd>=</kbd> | <kbd>=</kbd> | <kbd>=</kbd> | <kbd>=</kbd> |
 | 缩小画面 | <kbd>-</kbd> | <kbd>-</kbd> | <kbd>-</kbd> | <kbd>-</kbd> |
@@ -113,8 +114,9 @@ tableOfContents:
 | 切换照片淘汰标记 | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> |
 | 撤销照片标记 | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> |
 | 重做照片标记 | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> |
+| 移至废纸篓 / 回收站 | <kbd>Delete</kbd> | <kbd>Delete</kbd> | <kbd>Delete</kbd> | <kbd>Delete</kbd> |
 
-v0.0.38 起才有幻灯片之后的这些键。mpv 方案里 <kbd>1</kbd> 已经用来切换原始尺寸，所以评分要加 <kbd>Mod</kbd>。
+<kbd>Delete</kbd> 在 macOS 上是 <kbd>⌦</kbd>（<kbd>fn</kbd><kbd>⌫</kbd>），按下后[不会再确认](/iris-website/guide/photos/#移到废纸篓)，v0.0.62 起才有。<kbd>空格</kbd> 换下一张从 v0.0.60 开始，之前是切换原始尺寸。v0.0.38 起才有随机播放、图库、比较和评分这些键。mpv 方案里 <kbd>1</kbd> 已经用来切换原始尺寸，所以评分要加 <kbd>Mod</kbd>。
 
 ### 列表与文件
 
@@ -143,6 +145,11 @@ v0.0.38 起才有幻灯片之后的这些键。mpv 方案里 <kbd>1</kbd> 已经
 | 缩小界面 | <kbd>Mod</kbd><kbd>-</kbd> | — | <kbd>Mod</kbd><kbd>-</kbd> | <kbd>Mod</kbd><kbd>-</kbd> |
 | 恢复标准大小 | <kbd>Mod</kbd><kbd>0</kbd> | — | <kbd>Mod</kbd><kbd>0</kbd> | <kbd>Mod</kbd><kbd>0</kbd> |
 | 循环切换窗口大小 | <kbd>Enter</kbd> | <kbd>Enter</kbd> | <kbd>Alt</kbd><kbd>Enter</kbd> | <kbd>Enter</kbd> |
+| 视频窗口 · 适应屏幕 | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> |
+| 视频窗口 · 0.5× | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd> |
+| 视频窗口 · 1× | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>2</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>2</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>2</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>2</kbd> |
+| 视频窗口 · 1.5× | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>3</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>3</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>3</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>3</kbd> |
+| 视频窗口 · 2× | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>4</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>4</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>4</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>4</kbd> |
 | 切换窗口置顶 | <kbd>T</kbd> | <kbd>Shift</kbd><kbd>T</kbd> | <kbd>T</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>T</kbd> |
 | 切换无边框窗口 | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> |
 | 媒体详情 | <kbd>I</kbd> | <kbd>I</kbd> | <kbd>Tab</kbd> | <kbd>I</kbd> |
@@ -171,3 +178,5 @@ v0.0.38 起才有幻灯片之后的这些键。mpv 方案里 <kbd>1</kbd> 已经
 | 右键 | 菜单 | 菜单 |
 
 双击和中键还可以设成播放暂停、静音、置顶、命令面板或打开文件。
+
+有的插件会用到双指滑动和双击，比如上下滑动换一个视频。不想让插件使用这些手势，关掉同一页的「插件手势」（v0.0.62 起）。

@@ -1,7 +1,7 @@
 ---
 title: Theme
 description: Every field of the theme object in plugin.json, with defaults and ranges, plus the shell appearance fields.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -156,6 +156,34 @@ SVG limits:
 
 If any icon breaks these rules, the whole theme fails validation and the plugin is refused at install. SVG exported from design tools often has an `<?xml` declaration, `<!-- -->` comments, `style` attributes or `xmlns:xlink`; remove them first.
 
+## Bundled fonts and text direction
+
+<Since v="0.0.62" /> Needs `api_version` `0.1.5`. Fonts ship inside the plugin, so users don't have to install them:
+
+```json
+"theme": {
+  "name": "Midnight",
+  "fonts": { "ui": "assets/ui.ttf", "mono": "assets/mono.ttf" },
+  "direction": "ltr"
+}
+```
+
+- `fonts` has two slots, `ui` for the interface and `mono` for monospaced text; either one alone is fine. Put `.ttf` or `.otf` files under `assets/`, at most 4 MiB each. Font collections and web fonts aren't supported.
+- `direction` is `ltr` or `rtl`. `rtl` mirrors the interface for scripts such as Arabic and Hebrew.
+- Security dialogs such as the permission review always use Iris's own font.
+- Check that the font's license lets you distribute it with a plugin.
+
+Workbenches take the same two fields inside `workbench`.
+
+## Illustration
+
+<Since v="0.0.62" /> A theme can bring an illustration. It appears in the empty area of the home page, on audio cards without a cover, and in the media title bar of wide windows. Put it at `assets/theme/illustration.png` in the package; nothing goes in `plugin.json`.
+
+- A static PNG, at most 1 MiB and 768 pixels per side. A square works best.
+- For a decorative frame on the home page, add `illustration-frame` to `icons`: a 3:1 single-color SVG, tinted with `accent`, with the middle third left empty for the illustration.
+- When space runs out, the frame goes first and then the illustration on the home page.
+- It never replaces album art or covers photos and video. If the file is missing or invalid, nothing is shown and no space is reserved.
+
 ## Full example
 
 ```json
@@ -183,4 +211,4 @@ If any icon breaks these rules, the whole theme fails validation and the plugin 
 }
 ```
 
-For real, working examples, see [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) and [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins) in the iris repository.
+For real, working examples, see [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) and [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins) in the iris repository.

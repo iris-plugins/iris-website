@@ -1,13 +1,15 @@
 ---
 title: Sidebar
-description: Where a plugin's sources, commands, episodes and settings appear in the new two-page sidebar (Playlist / Browse), and a few rules for plugin authors.
-iris: 0.0.59
+description: Where a plugin's sources, commands, episodes and settings appear in the new two-page sidebar (Playlist / Files), and a few rules for plugin authors.
+iris: 0.0.62
 ---
 
 import Since from '../../../../components/Since.astro';
 
 :::note
-The two-page sidebar is available from Iris v0.0.29. For how users work with it, see [Sidebar: Playlist and Browse](/iris-website/en/guide/sidebar/). v0.0.28 and earlier have four tabs: Files, Library, Plugins and Queue.
+The two-page sidebar is available from Iris v0.0.29. For how users work with it, see [Sidebar: Playlist and Files](/iris-website/en/guide/sidebar/). v0.0.28 and earlier have four tabs: Files, Library, Plugins and Queue.
+
+The page now labeled Files was called Browse in v0.0.60 and earlier, and presets still use the value `browse`. "Browse page" below means this page.
 
 When v0.0.29 introduced the two-page sidebar it **didn't change the plugin API**: plugins published then worked without a rebuild; only where things were shown changed. The preset field that picks a sidebar page, `sidebar_mode`, only changed to `browse` / `playlist` in API `0.0.2`; see [Presets](/iris-website/en/reference/presets/#layout).
 :::
@@ -16,8 +18,8 @@ When v0.0.29 introduced the two-page sidebar it **didn't change the plugin API**
 
 The new sidebar has only two pages:
 
-- **Playlist**: what plays next. From top to bottom: the source header (source name + "n / N · play next when done"), the [plugin action buttons](#plugin-action-buttons), now playing, your queue, up next (from the source), and played (collapsed by default).
-- **Browse**: find something else to watch. The home page has Continue watching, Locations and Plugin panels; open one and use the breadcrumb to go back. Local folders, NAS and video sites are all in Locations. Browsing never changes the playlist.
+- **Playlist**: what plays next. From top to bottom: the source header (source name + "n / N · play next when done"), the [plugin action buttons](#plugin-action-buttons), now playing, the play queue, auto-continue (the rest of the source), and played (collapsed by default).
+- **Files** (the Browse page): find something else to watch. The home page has Continue watching, Locations and Plugin panels; open one and use the breadcrumb to go back. Local folders, NAS and video sites are all in Locations. Browsing never changes the playlist.
 
 Plugins no longer get a page of their own.
 
@@ -29,7 +31,7 @@ Plugins no longer get a page of their own.
 | Search (`supports_search`) | The search box above the tab row, using the existing search flow. A plugin can also treat a pasted link or ID as a search query | Pasting a video link or `PL…` playlist ID into YouTube's Home tab |
 | Sign-in (`requires_auth`) | When signed out, a sign-in card in place of the tab: the plugin name and a Sign in button. The button runs the `auth_command_id` command; the modal flow after that is unchanged | Bilibili QR sign-in |
 | Actions for the current video (`commands` with `context_menu: true`) | A row of buttons under the Playlist page header; see [plugin action buttons](#plugin-action-buttons) | Danmaku on/off, skip sponsor, switch line |
-| Episodes / parts (`playlist` in the resolved media) | Listed by the host under Up next on the Playlist page. Many episodes with number-only titles use the [number grid](#number-grid) | A 96-episode short drama, Bilibili parts |
+| Episodes / parts (`playlist` in the resolved media) | Listed by the host under Auto-continue on the Playlist page. Many episodes with number-only titles use the [number grid](#number-grid) | A 96-episode short drama, Bilibili parts |
 | Settings (the sidebar panel, `SetSidebar`) | Plugins with sources: the gear on the right of the breadcrumb opens Home / plugin name / Settings. Plugins without sources: listed under Plugin panels at the end of the Browse home page; opening one shows its panel | Quality, subtitles, default line; composition guides |
 | Account status | On that settings page | The signed-in account, sign out |
 | Connection storage (`source_provider`, such as WebDAV) | Like any other sources: one item in Locations, each connection a tab. The add button on the home page uses `short_name`, as in Add WebDAV | A NAS at home |
@@ -77,7 +79,7 @@ When the item playing doesn't belong to the plugin, its buttons don't appear.
 
 ### Number grid
 
-Episodes or parts a plugin returns in `playlist` of the resolved media are listed by the host under Up next. They are shown as a number grid (6 columns, 30 per section, watched ones dimmed) when both hold:
+Episodes or parts a plugin returns in `playlist` of the resolved media are listed by the host under Auto-continue. They are shown as a number grid (6 columns, 30 per section, watched ones dimmed) when both hold:
 
 - there are more than 30 items;
 - every item's title is a number: digits only, 「第 N 集」 / 「第 N 话」 (episode N), or `PN`.

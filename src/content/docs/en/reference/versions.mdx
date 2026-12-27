@@ -1,7 +1,7 @@
 ---
 title: Versions and changes
 description: Which Iris release these docs describe, where the docs for older releases are, and what changed for plugins in each Iris release.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import docs from '../../../../versions.json';
@@ -25,7 +25,8 @@ Each time the docs move to a newer Iris release, the docs repository gets an `ir
 
 | Iris release | Docs snapshot |
 |---|---|
-| v0.0.44 and later | This site. Version badges mark what differs between releases |
+| v0.0.60 and later | This site. Version badges mark what differs between releases |
+| v0.0.44–v0.0.59 | [`iris-v0.0.59`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.59/src/content/docs) |
 | v0.0.41–v0.0.43 | [`iris-v0.0.43`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.43/src/content/docs) |
 | v0.0.31–v0.0.39 | [`iris-v0.0.35`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.35/src/content/docs) |
 | v0.0.27–v0.0.30 | [`iris-v0.0.30`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.30/src/content/docs) |
@@ -39,6 +40,35 @@ The snapshots are source files on GitHub, not a built site.
 ## Changes by release
 
 Only changes that matter for writing or using plugins are listed. For the full changelog, see [Iris Releases](https://github.com/Alpenl/iris/releases).
+
+### v0.0.62
+
+2026-12-26 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.62)
+
+- The plugin API moves to `0.1.8`, and the Rust crates `iris-api` and `iris-plugin-sdk` to `0.8.0`. Plugins with `0.0.3` and `0.1.0`–`0.1.8` all run; see [Compatibility](/iris-website/en/plugins/overview/#compatibility).
+- The community directory moves to format 2. Iris v0.0.61 and earlier can no longer browse it, but can still install plugins with `owner/repo` or from a package.
+- Adds [optional dependencies and text delivery](/iris-website/en/reference/manifest/#dependencies-and-text-delivery): a plugin can name companion plugins, and can add text to the notes in Iris once the user confirms.
+- Adds [gestures on the picture](/iris-website/en/reference/manifest/#gestures-on-the-picture), bundled fonts and right-to-left layout; see [Theme](/iris-website/en/reference/theme/#bundled-fonts-and-text-direction).
+- Adds the permissions `read_media_audio` and `read_local_files`.
+- Workbenches can have a search field, filters, an episode grid and a season picker; see [Custom workbench](/iris-website/en/plugins/workbench/#folders-and-seasons).
+- Users can install plugins from their own private GitHub repositories.
+
+### v0.0.61
+
+2026-12-25 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.61)
+
+- The plugin API moves to `0.1.4`. No Rust crates were published under that number; use `0.8.0`.
+- Adds [dockable panels and multi-line text](/iris-website/en/reference/manifest/#dockable-panels), content panels, and the permissions `ui_dock_panel`, `ui_text_changes`, `insert_video_frame`, `read_subtitle_cue`, `transcribe_audio` and `upload_selection`.
+- Workbenches can use the playlist, synchronized text, covers, volume and audio analysis; see [Playback controls](/iris-website/en/plugins/workbench/#playback-controls).
+- Folder rows in the sidebar show covers supplied by plugins.
+
+### v0.0.60
+
+2026-12-24 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.60)
+
+- The plugin API moves to `0.1.2`. No Rust crates were published under that number; use `0.8.0`.
+- Components in a slot can show their own data and run their own commands, so tools from different authors fit in one workbench; see [Component slots](/iris-website/en/plugins/workbench/#component-slots).
+- When a subtitle translator declares several addresses, the plugin is told which one the user chose.
 
 ### v0.0.59
 
@@ -213,7 +243,7 @@ No change to the plugin API. The built-in Minimal preset is gone; anyone using i
 
 2026-12-11 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.29)
 
-- **The sidebar has two pages, Playlist and Browse**: a plugin's sources become one entry in Locations on the Browse page, its settings panel opens from the gear, and a preset that takes over the sidebar locks Browse to that plugin. The plugin API didn't change, so published plugins work without a rebuild. For where plugin content appears, see [Sidebar](/iris-website/en/plugins/sidebar/); for how users work with it, see [Sidebar: Playlist and Browse](/iris-website/en/guide/sidebar/).
+- **The sidebar has two pages, Playlist and Browse**: a plugin's sources become one entry in Locations on the Browse page, its settings panel opens from the gear, and a preset that takes over the sidebar locks Browse to that plugin. The plugin API didn't change, so published plugins work without a rebuild. For where plugin content appears, see [Sidebar](/iris-website/en/plugins/sidebar/); for how users work with it, see [Sidebar: Playlist and Files](/iris-website/en/guide/sidebar/).
 - In a narrow window the sidebar becomes a drawer over the video.
 - Next and Previous stay in the source that is playing instead of jumping to another folder or source being browsed in the sidebar.
 

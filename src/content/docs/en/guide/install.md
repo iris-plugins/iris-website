@@ -1,7 +1,7 @@
 ---
 title: Install Iris
 description: Download Iris, and get past the first-launch warning.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 Iris runs on macOS (Apple Silicon and Intel) and Windows (x86_64). Linux is not supported yet.
@@ -25,19 +25,29 @@ You don't need the other files to use Iris:
 
 The installers are **not notarized by Apple or signed with a commercial Windows certificate** yet, so your OS blocks the first launch.
 
-- **macOS**: drag Iris into Applications and open it. When macOS says it can't verify the developer, go to System Settings → Privacy & Security, find the message about Iris near the bottom, and click Open Anyway.
+- **macOS**: open the `.dmg`, follow the arrow to drag Iris into Applications, then open it. When macOS says it can't verify the developer, go to System Settings → Privacy & Security, find the message about Iris near the bottom, and click Open Anyway.
 - **Windows**: if SmartScreen appears when you run the installer, click More info, then Run anyway.
 
 Only download from the GitHub Releases page above. An installer from anywhere else may have been changed.
 
 ## Where your data lives
 
-Iris never writes to your local or remote media. Settings, watch history and plugin data are kept in the platform's application data directory:
+Iris doesn't change your media files, unless you [move a photo to the trash](/iris-website/en/guide/photos/#move-to-the-trash). Settings, watch history and plugin data are kept in the platform's application data directory:
 
 | Platform | Data | Credentials | Log |
 |---|---|---|---|
 | macOS | `~/Library/Application Support/Iris/` | Keychain | `~/Library/Logs/Iris/iris.log` |
 | Windows | `%APPDATA%\Iris\` | Credential Manager | `%LOCALAPPDATA%\Iris\iris.log` |
+
+To keep the data next to Iris, for example on an external drive, use portable mode below. For what each file holds, see [Where files are](/iris-website/en/guide/privacy/#where-files-are).
+
+## Portable mode
+
+From v0.0.60, create a folder named `portable_data` next to `Iris.app` or `iris.exe` and restart Iris. Settings, history, plugins and logs are then all kept in that folder, and updating Iris keeps it.
+
+- The first time, if this computer already has an Iris configuration, Iris asks whether to Import Config (Copy) or Start Fresh. Importing only makes a copy; the original data stays as it is.
+- To copy it later, click Import Config from System Folder in Settings → General → Data & Backup.
+- Passwords stay in the system keychain or Credential Manager, so you sign in again on another computer. Plugins you installed yourself aren't copied either; install them again.
 
 ## Updates
 
@@ -52,7 +62,7 @@ Once Iris is installed, continue with [Getting started](/iris-website/en/guide/g
 You need Rust 1.100.0 (the repository's `rust-toolchain.toml` makes rustup install it) and libmpv. On macOS, run `brew install mpv`. For Windows, see the [iris README](https://github.com/Alpenl/iris#build-from-source).
 
 ```bash
-git clone --branch v0.0.59 https://github.com/Alpenl/iris.git
+git clone --branch v0.0.62 https://github.com/Alpenl/iris.git
 cd iris
 cargo build --release
 ./target/release/iris

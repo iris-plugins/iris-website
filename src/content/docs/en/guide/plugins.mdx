@@ -1,7 +1,7 @@
 ---
 title: Install and manage plugins
 description: Install plugins from the community directory, GitHub or a local package, review permissions, and manage updates.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -15,6 +15,10 @@ There are three ways to install a plugin. All of them end in the same permission
 ### From the community directory
 
 Open Settings → Plugins → Discover. The **Community Directory** at the top lets you browse themes and plugins by category or keyword. Click Install… on an entry.
+
+:::note
+The current community directory needs Iris v0.0.62 or later. If an older version can't open it, update Iris or use one of the two ways below.
+:::
 
 The community directory is only an index for browsing. Installing from it uses the GitHub install flow below, with the same digest check and review.
 
@@ -36,6 +40,16 @@ Iris reads the `SHA256SUMS` file from the repository's GitHub Release and checks
 
 Under Manual Install, click Local Package… and choose an `.irisplugin` file.
 
+### My private plugins
+
+<Since v="0.0.62" /> You can also install a plugin from a private GitHub repository:
+
+1. In Settings → General → Account & diagnostics, sign in and click Authorize GitHub.
+2. Click Select repositories and choose on GitHub which ones Iris may read. Iris can only read them, not change them.
+3. Install the plugin in Settings → Plugins → Discover → My private plugins.
+
+The list shows only repositories of yours and of organizations you belong to, and uses the latest stable Release. The `.irisplugin` file can be up to 32 MiB and needs a SHA-256 to check against. Private plugins don't update by themselves; install a new version from the same list. Plugins you've installed keep working after you sign out.
+
 ## Permission review
 
 Before installing, Iris shows a review dialog that lists the permissions the plugin asks for and the network addresses it wants to reach. The plugin is only installed and run if you approve.
@@ -43,6 +57,8 @@ Before installing, Iris shows a review dialog that lists the permissions the plu
 The **Package Digest (SHA-256)** in the dialog is computed by Iris over the files inside the package. It is **not the same value** as the SHA-256 of the `.irisplugin` file on the Release page. Some authors put the digest the dialog should show in their release notes so you can compare.
 
 A SHA-256 match only shows that you got the file the publisher uploaded. It does not show that the plugin is safe or who wrote it. Only install plugins from authors you trust.
+
+Some plugins list optional features in the dialog that need another plugin to work <Since v="0.0.62" />. Clear the ones you don't want; the rest of the plugin isn't affected. You install and review the companion plugin separately.
 
 For what each permission means, see the [manifest and permissions reference](/iris-website/en/reference/manifest/#permissions).
 
@@ -52,7 +68,7 @@ Each plugin states which version of the plugin API it was written for. A plugin 
 
 Iris v0.0.43 moved the plugin API to 0.0.3 <Since v="0.0.43" />, and plugins built for the older APIs, 0.0.1 and 0.0.2, don't run on that release or later ones. One that is already installed still appears on the Installed tab but doesn't start, and its detail page says its plugin API version is too old. In the community directory such an entry shows a "Plugin needs update" badge instead of an install button, and installing it from GitHub or a local package is refused too.
 
-The other way round, a plugin made for a newer API won't install on an older Iris. Iris asks you to update it first.
+The other way round, a plugin made for a newer API won't install on an older Iris; API 0.1.8, for example, needs v0.0.62. Iris asks you to update it first.
 
 When a plugin is too old, check for updates on the detail page; if there is no new version yet, wait for the plugin's author to release one. A plugin with automatic updates on switches to the new version once it is released.
 
@@ -67,7 +83,7 @@ Click a plugin on the Installed tab to open its detail page. There you can:
 - see the permissions it was granted;
 - open its Settings, if the plugin provides them;
 - expand Runtime Diagnostics to see the plugin's log and quota usage, and use Copy Report to copy a redacted diagnostic report;
-- remove the plugin.
+- remove the plugin. If other plugins need it for some of their features, Iris lists them first <Since v="0.0.62" />.
 
 The Permissions tab groups the permissions held by all installed plugins by category, so you can check them in one place.
 
@@ -101,7 +117,7 @@ If a theme makes the UI unusable, press <kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kb
 
 A plugin can bring workspace presets, such as "Focus" or "Browse". They sit next to Iris's built-in presets, grouped under Plugin Presets, and you switch to them in Settings → Appearance → Presets, the preset menu or the command palette. Switching back to Default Workspace restores your own settings.
 
-Some presets let the plugin take over the sidebar <Since v="0.0.26" />: the sidebar keeps Playlist and Browse, but Browse opens straight into the plugin, and other plugins' buttons and badges are hidden for the time being. See [Presets that give a plugin the whole sidebar](/iris-website/en/guide/sidebar/#presets-that-give-a-plugin-the-whole-sidebar). Switch back to Default Workspace or another preset and the sidebar returns to normal; your saved sidebar settings aren't changed. v0.0.26–v0.0.28 still have the four-tab sidebar, where taking over leaves only that plugin's panel.
+Some presets let the plugin take over the sidebar <Since v="0.0.26" />: the sidebar keeps Playlist and Files, but Files opens straight into the plugin, and other plugins' buttons and badges are hidden for the time being. See [Presets that give a plugin the whole sidebar](/iris-website/en/guide/sidebar/#presets-that-give-a-plugin-the-whole-sidebar). Switch back to Default Workspace or another preset and the sidebar returns to normal; your saved sidebar settings aren't changed. v0.0.26–v0.0.28 still have the four-tab sidebar, where taking over leaves only that plugin's panel.
 
 ## Use a custom workbench
 

@@ -1,7 +1,7 @@
 ---
 title: 清单与权限
-description: plugin.json 全部字段、取值限制和 19 项权限的说明。
-iris: 0.0.59
+description: plugin.json 全部字段、取值限制和 27 项权限的说明。
+iris: 0.0.62
 ---
 
 import Since from '../../../components/Since.astro';
@@ -46,7 +46,7 @@ import Since from '../../../components/Since.astro';
 | `version` | 字符串 | 是 | 版本号，单行，最多 64 字节。建议用 SemVer，如 `0.1.0` |
 | `protocol` | 数字 | 是 | 固定为 `2` |
 | `abi` | 数字 | 是 | 固定为 `2` |
-| `api_version` <Since v="0.0.27" /> | 字符串 | 是 | 插件至少需要的接口版本。必须是 `主.次.修订` 三段，最多 32 字节。写 `"0.0.3"` 能用在 v0.0.43 及以后的版本上，`"0.1.0"` 需要 v0.0.44，`"0.1.1"` 需要 v0.0.54，见[选哪个接口版本](/iris-website/plugins/overview/#选哪个接口版本)。不写或不兼容时拒绝安装和加载，并提示该更新插件还是 Iris。Rust 插件和 `iris-plugin-sdk` 的版本保持一致 |
+| `api_version` <Since v="0.0.27" /> | 字符串 | 是 | 插件至少需要的接口版本。必须是 `主.次.修订` 三段，最多 32 字节。写 `"0.0.3"` 能用在 v0.0.43 及以后的版本上，`"0.1.0"` 需要 v0.0.44，`"0.1.8"` 需要 v0.0.62，全部对应关系见[选哪个接口版本](/iris-website/plugins/overview/#选哪个接口版本)。不写或不兼容时拒绝安装和加载，并提示该更新插件还是 Iris。它和 `iris-plugin-sdk` 的版本号不是一回事 |
 | `author` | 字符串 | 否 | 作者，最多 256 字节 |
 | `description` | 字符串 | 否 | 简介，最多 2048 字节 |
 | `entry` | 字符串或 `null` | 是 | Wasm 插件写 `"plugin.wasm"`（只能是这个值），声明式插件写 `null`。`entry` 为 `null` 时，`theme`、`preset`、`workbench`、`component_slots` 至少要写一个 |
@@ -62,9 +62,14 @@ import Since from '../../../components/Since.astro';
 | `component_slots` <Since v="0.0.43" /> | 数组 | 否 | 放进别的工作台里的组件，见[组件插槽](/iris-website/plugins/workbench/#组件插槽)。最多 16 个 |
 | `auto_rules` <Since v="0.0.43" /> | 数组 | 否 | 自动调整播放的规则，见[自动化规则](#自动化规则)。最多 16 条 |
 | `subtitle_transfer` <Since v="0.0.43" /> | 对象 | 否 | 字幕翻译时怎么传输字幕，见[字幕翻译](#字幕翻译)。有 `subtitle_translate` 权限时必填，没有时不能写 |
+| `dock_panels` <Since v="0.0.61" /> | 数组 | 否 | 可以停靠在窗口四边的面板，见[停靠面板](#停靠面板)。最多 4 个 |
+| `viewport_gestures` <Since v="0.0.62" /> | 对象 | 否 | 播放区手势，见[播放区手势](#播放区手势) |
+| `local_files` <Since v="0.0.62" /> | 字符串数组 | 否 | 要读取的本机文件，见[读取本机文件](#读取本机文件)。最多 8 个 |
+| `dependencies` <Since v="0.0.62" /> | 数组 | 否 | 配套插件，见[依赖和文本交付](#依赖和文本交付)。最多 8 项 |
+| `delivery_contracts` <Since v="0.0.62" /> | 数组 | 否 | 本插件能接收哪些文本，见[依赖和文本交付](#依赖和文本交付)。最多 8 项 |
 | `url_patterns` | 字符串数组 | 否 | `url_resolver` 插件能处理的网页地址，见[地址匹配](#地址匹配)。最多 64 条 |
 | `sensitive_keys` | 字符串数组 | 否 | 插件特有的敏感参数名（如 Cookie 名），宿主写日志时会把它们的值打码。最多 64 个，每个 3–128 字节，只能含字母、数字、`_`、`-`，不区分大小写去重 |
-| `subscribe_events` | 字符串数组 | 否 | 额外订阅的宿主事件：`media_closed`、`media_ended`、`seeked`、`workspace_changed`、`queue_changed`。不订阅就收不到。不能重复，最多 64 个 |
+| `subscribe_events` | 字符串数组 | 否 | 额外订阅的宿主事件：`media_closed`、`media_ended`、`seeked`、`workspace_changed`、`queue_changed`，以及 `component_use`（动态组件）<Since v="0.0.60" />、`content`（内容面板）、`dock_panel`（停靠面板）、`text_area`（多行文本）<Since v="0.0.61" />。不订阅就收不到。不能重复，最多 64 个 |
 | `settings_command_id` | 字符串 | 否 | 在插件详情页显示「插件设置」按钮，点击时执行这条命令。必须是 `commands` 里声明过的 ID |
 
 清单的每一层都只接受文档列出的字段 <Since v="0.0.41" />：顶层、`theme`、`theme.shell`、`preset` 里写了不认识的字段或取值，都会拒绝安装。写 `"api_version": "0.0.3"` 的插件需要 Iris v0.0.43 或更新的版本，见[兼容性](/iris-website/plugins/overview/#兼容性)。
@@ -219,7 +224,96 @@ import Since from '../../../components/Since.astro';
 | `max_payload_bytes` | 一次最多传多少，1 字节到 1 MiB |
 | `disclosure` | 确认框里给用户看的说明，最多 512 字节 |
 
-完整例子见 [subtitle-translator](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/subtitle-translator)。
+完整例子见 [subtitle-translator](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/subtitle-translator)。
+
+## 停靠面板
+
+<Since v="0.0.61" /> 停靠面板可以贴在窗口的上下左右，也可以独立成窗口，适合笔记、转写这类要和视频并排看的内容。需要 `api_version` `0.1.4`、Wasm、`ui_dock_panel` 权限，并订阅 `dock_panel`，这几项要同时写。
+
+```json
+"api_version": "0.1.4",
+"entry": "plugin.wasm",
+"permissions": ["ui_dock_panel"],
+"subscribe_events": ["dock_panel", "text_area"],
+"dock_panels": [
+  { "id": "journal", "title": "记录", "default_edge": "right" }
+]
+```
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `id` | 是 | 符合 ID 规则，插件内唯一 |
+| `title` | 是 | 面板标题，单行，最多 128 字节 |
+| `default_edge` | 否 | 第一次打开时停在哪边：`left`、`right`、`top`、`bottom`，默认 `right` |
+| `speech` | 否 | 语音转写服务，写 `endpoint` 和 `model`。和 `transcribe_audio` 权限必须同时有 |
+
+用户从命令面板打开面板，插件也可以在用户点击时打开。一个窗口里所有插件加起来最多 16 个面板。面板里有多行文本时要订阅 `text_area`；要在用户输入的同时收到内容，再申请 `ui_text_changes`。
+
+往笔记里插入画面、字幕或转写文字（`insert_video_frame`、`read_subtitle_cue`、`transcribe_audio`）时，插件还要有停靠面板、订阅 `text_area`、申请 `read_state`，而且不能申请任何网络权限。
+
+完整例子见 [notes](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/notes) 和 [study](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/study)，编程接口见[停靠面板开发指南](https://github.com/Alpenl/iris/blob/v0.0.62/docs/PLUGIN_PANELS.md)。帖子、评论这类内容用[内容面板](https://github.com/Alpenl/iris/blob/v0.0.62/docs/PLUGIN_CONTENT.md)，需要 `0.1.3`。
+
+## 播放区手势
+
+<Since v="0.0.62" /> 播放你的来源里的内容时，可以让滑动和双击执行指定操作。需要 `api_version` `0.1.6`、Wasm，以及 `media_source` 和 `control_playback` 权限。
+
+```json
+"viewport_gestures": {
+  "swipe_up": "next_episode",
+  "swipe_down": "prev_episode",
+  "double_click": "toggle_favorite"
+}
+```
+
+键是手势：`swipe_up`、`swipe_down`、`swipe_left`、`swipe_right`、`double_click`；值是要执行的命令 ID，必须在 `commands` 里声明过。用户可以在「设置 → 播放 → 鼠标与手势」里关掉插件手势。
+
+## 读取本机文件
+
+<Since v="0.0.62" /> 用来读取本机其他工具已有的登录信息。需要 `api_version` `0.1.5` 和 `read_local_files` 权限，并逐个写明文件：
+
+```json
+"permissions": ["read_local_files"],
+"local_files": ["~/.demo/auth.json"]
+```
+
+- 只能写用户主目录下的完整路径，以 `~/` 开头，最多 256 字节；不能写目录、通配符或 `..`；
+- 每个文件最多读 256 KiB，只读；
+- 安装时这些路径会逐条列给用户，升级后有变化要重新确认；
+- 文件里的密钥字段名要加进 `sensitive_keys`，日志里才会打码。
+
+## 依赖和文本交付
+
+<Since v="0.0.62" /> 需要 `api_version` `0.1.8`。`dependencies` 写明哪些功能要靠另一个插件，都是可选的：没装配套插件，你的插件照样能装、能用，只是少了那项功能。
+
+```json
+"dependencies": [
+  {
+    "id": "vendor.notes",
+    "github_spec": "vendor/notes",
+    "min_version": "0.2.0",
+    "feature": "记到笔记",
+    "feature_en": "Save to notes",
+    "contract": { "id": "notes.append", "version": 1 }
+  }
+]
+```
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `id` | 是 | 配套插件的 ID，不能是自己，也不能重复 |
+| `github_spec` | 社区插件必填 | `owner/repo`，不带标签。`iris.` 开头的不写 |
+| `min_version` | 是 | 最低版本，三段数字，如 `0.2.0` |
+| `feature` | 是 | 缺了它会少什么功能，最多 120 字节 |
+| `feature_en` | 否 | 上面这句的英文，最多 120 字节。不写就用 `feature` |
+| `contract` | 否 | 要交付文本时写，`version` 为 1–65535 |
+
+用户安装时能看到这些配套插件，可以取消勾选；每个配套插件都单独审核权限。
+
+**交付文本**：在用户点击时调用 `ui::deliver_text(request_id, id, text)`，每次点击只能发一条，最多 16 KiB 纯文本。接收方在自己的清单里写 `"delivery_contracts": [{ "id": "notes.append", "version": 1 }]`，收到 `ReceiveText` 后处理，再用 `ui::resolve_delivery` 回复结果。发送方从 `DeliveryResult` 得到 `Completed`、`Rejected`、`Failed` 或 `Unknown`；15 秒没有回复就是 `Unknown`，这时不要自动重发，以免写两遍。
+
+**写进 Iris 的笔记**：把 `id` 写成 `iris.notes`，`min_version` 写 `"0.1.8"`（指插件接口版本），不写 `github_spec`，`contract` 用 `notes.append` 第 1 版。Iris 每次都会让用户确认，你的插件看不到笔记里已有的内容。用户正开着通用笔记时会返回 `Rejected`。
+
+完整例子见 [minutes](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/minutes)（发送）和 [study](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/study)（接收）。
 
 ## 权限
 
@@ -244,6 +338,14 @@ import Since from '../../../components/Since.astro';
 | `net_tcp` | 原始 TCP / TLS 连接 | 同上 |
 | `read_chapters` <Since v="0.0.43" /> | 读取当前媒体的章节列表 | 播放进度和其他播放状态（用 `read_state`） |
 | `subtitle_translate` <Since v="0.0.43" /> | 翻译用户选中的一条字幕，每次都要用户确认 | 网络权限，见[字幕翻译](#字幕翻译) |
+| `ui_dock_panel` <Since v="0.0.61" /> | 可停靠、可独立成窗口的面板 | 见[停靠面板](#停靠面板) |
+| `ui_text_changes` <Since v="0.0.61" /> | 用户输入时就收到文本框里的内容 | 其他输入框 |
+| `insert_video_frame` <Since v="0.0.61" /> | 用户点击后把当前画面插入笔记 | 图片数据本身 |
+| `read_subtitle_cue` <Since v="0.0.61" /> | 用户点击后摘录当前这句字幕 | 整条字幕 |
+| `transcribe_audio` <Since v="0.0.61" /> | 用户确认后，把一段声音发到清单里写明的转写服务 | 其他网络访问 |
+| `upload_selection` <Since v="0.0.61" /> | 上传用户选好并确认的文件，需要 `net_http` 和订阅 `content` | 读取其他文件 |
+| `read_media_audio` <Since v="0.0.62" /> | 读取当前影片的声音，每次最多 15 秒，需要 Wasm 和 `read_state` | 隐私模式下不可用 |
+| `read_local_files` <Since v="0.0.62" /> | 读取安装时列出的本机文件 | 其他文件，见[读取本机文件](#读取本机文件) |
 
 不需要任何权限就能做的事：通过 `Log` 命令写日志（宿主限流到每秒 20 条，并统一脱敏）。
 

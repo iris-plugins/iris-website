@@ -1,7 +1,7 @@
 ---
 title: What each release added
-description: New features, improvements and notable fixes in every Iris release from v0.0.7 to v0.0.59.
-iris: 0.0.59
+description: New features, improvements and notable fixes in every Iris release from v0.0.7 to v0.0.62.
+iris: 0.0.62
 tableOfContents:
   minHeadingLevel: 2
   maxHeadingLevel: 2
@@ -10,6 +10,46 @@ tableOfContents:
 A few lines per release on what changes for you. For the full technical list, see [GitHub Releases](https://github.com/Alpenl/iris/releases). For plugin API changes, see [Versions and changes](/iris-website/en/reference/versions/).
 
 Iris checks for updates by itself. You can also check in Settings → About, or [download the installer](/iris-website/en/guide/install/) and install over the old version. Your settings and history stay.
+
+## v0.0.62
+
+2026-12-26 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.62)
+
+- **Two subtitles at once**: drop a subtitle file on the upper half of the picture for the secondary track, or on the lower half for the primary one. Place the secondary track yourself or have it follow the primary. See [Two languages at once](/iris-website/en/guide/subtitles-audio/#two-languages-at-once).
+- **Music and lyrics**: see the cover, artist, album and scrolling lyrics together. Click a line to jump to it, or press <kbd>V</kbd> to hide the lyrics. See [Music and lyrics](/iris-website/en/guide/playback/#music-and-lyrics).
+- **A curve on the seek bar** shows where the sound is loud or quiet; you can turn it off. Sound settings add 5.1 and 7.1 output and audio passthrough.
+- **Playlist**: a click previews, a double-click plays. Select several items and press <kbd>Delete</kbd> to take them off the list; the files on disk stay. ZIP and CBZ archives open like folders.
+- **Notes** expand to sit alongside the video and subtitles. A plugin that wants to add to your notes has to ask each time. See [Take notes while you watch](/iris-website/en/guide/notes/).
+- **Photos** can be [moved to the trash](/iris-website/en/guide/photos/#move-to-the-trash).
+- **Sign-in and private plugins**: sign in with Google or GitHub to install plugins from your own private repositories. Playback and public plugins still need no account.
+- **Usage data is on by default**: Iris now counts active installs and error types, never file names, paths or playback addresses. Turn it off in Settings → General → Account & diagnostics. See [Usage data](/iris-website/en/guide/privacy/#usage-data).
+- Discover uses a new directory format, so v0.0.61 and earlier need an update before they can browse the community directory.
+- Fixes occasional picture corruption with hardware decoding on Windows, and windows landing on another screen after fullscreen.
+
+## v0.0.61
+
+2026-12-25 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.61)
+
+- **Settings opens in its own window.** Resize it, move it to another screen, and watch the effect as you change things.
+- Drag a playlist row to reorder it, or drop files on the upper or lower half of a row to insert them before or after it.
+- Leaving fullscreen with a double-click or <kbd>Esc</kbd> brings the window back to its earlier size and place.
+- New installs use stereo output, so multichannel sound is mixed down and nothing goes missing on headphones. A channel setting you already chose stays.
+- The presenter console can open the playlist, or switch to the current folder.
+- Folders in the sidebar show covers from plugins, and long names stay readable.
+- On Windows, choose Prefer Iris thumbnails when another app already provides video thumbnails.
+
+## v0.0.60
+
+2026-12-24 · [Release notes](https://github.com/Alpenl/iris/releases/tag/v0.0.60)
+
+- Drop files on the Playlist tab or its empty area to add them at the end, or on a row to insert them before it.
+- <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd>–<kbd>4</kbd> size the window to 0.5, 1, 1.5 or 2 times the video, and <kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> fits it to the screen.
+- With a photo open, Space goes to the next one, pauses an animation or stops a slideshow. Right-click to [set it as your desktop background](/iris-website/en/guide/photos/#set-as-desktop-background). Media details can be copied or saved as text.
+- Finder and Windows File Explorer can [show video thumbnails](/iris-website/en/guide/getting-started/#show-video-thumbnails-in-your-folders). This is off by default.
+- Choose [which playback settings stay when you change files](/iris-website/en/guide/playback/#what-stays-when-you-change-files). Also new: [portable mode](/iris-website/en/guide/install/#portable-mode), single-window mode, a speed step, and subtitles for audio files.
+- Plays 8-bit and 10-bit AVS3 video with software decoding. AVS2 is still unsupported.
+- On Windows, snapped windows are easier to drag away, and <kbd>F11</kbd> and <kbd>F12</kbd> switch displays while presenting.
+- Danmaku scroll more steadily, and HLS live streams start faster.
 
 ## v0.0.59
 

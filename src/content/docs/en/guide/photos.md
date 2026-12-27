@@ -1,7 +1,7 @@
 ---
 title: View photos
-description: Browse, zoom, the gallery, side-by-side comparison, ratings and color labels, copying originals, slideshows, EXIF, wide-gamut color and remote photos.
-iris: 0.0.59
+description: Browse, zoom, the gallery, side-by-side comparison, ratings and color labels, copying originals, moving photos to the trash, slideshows, EXIF, wide-gamut color and remote photos.
+iris: 0.0.62
 ---
 
 Open a photo or a whole folder, then move through it with the arrow keys. If you're already viewing a photo, double-clicking another one in your file manager opens a new window (from v0.0.59). Photos and videos can share a folder; the sidebar can filter by type.
@@ -18,7 +18,8 @@ From v0.0.41, local photos in common formats open in Iris's own viewer: a previe
 | Previous / next file (including videos) | <kbd>Page Up</kbd> <kbd>Page Down</kbd> |
 | Zoom in / out | Scroll, pinch on a trackpad, or <kbd>=</kbd> <kbd>-</kbd> |
 | Move around | Drag when zoomed in |
-| Switch between fit and 1:1 | <kbd>Space</kbd> |
+| Next photo; pauses or resumes an animation or slideshow | <kbd>Space</kbd> (from v0.0.60) |
+| Switch between fit and 1:1 | <kbd>Alt</kbd><kbd>I</kbd> (<kbd>Space</kbd> in v0.0.59 and earlier) |
 | 1:1 centered on the pointer | Double-click |
 | Fit to window | <kbd>0</kbd> |
 | Peek at 1:1 or the whole photo | Hold <kbd>Z</kbd> |
@@ -32,6 +33,8 @@ From v0.0.41, local photos in common formats open in Iris's own viewer: a previe
 Zoom is centered on the pointer. Click the zoom percentage on the controls to pick a scale, or to fit a long image to the window width. For transparent images, choose a dark, light or checkerboard background. Rotating and flipping change only what you see, never the file.
 
 Local GIF, APNG and animated WebP files loop on their own; press <kbd>Space</kbd> to pause or resume. Supported local RAW and JPEG XL files can be previewed too.
+
+Open a ZIP or CBZ archive to go through the pictures inside without unpacking it (from v0.0.62). You can view what's inside but not change it.
 
 ## Gallery
 
@@ -60,13 +63,27 @@ Ratings, color labels and rejects are kept in your profile and **never change th
 
 Right-click a photo to copy the image itself, copy the file, or copy all the originals in the current filter to a folder (from v0.0.38). If the folder already has a file with the same name, Iris gives the new one a different name instead of overwriting.
 
+## Move to the trash
+
+While viewing a photo, press <kbd>Delete</kbd> (<kbd>⌦</kbd> on macOS, that is <kbd>fn</kbd><kbd>⌫</kbd>), or choose Move to Trash from the context menu (from v0.0.62). On Windows it goes to the Recycle Bin.
+
+:::caution
+**Iris doesn't ask first**; the file moves right away. If it was a mistake, restore it from the system trash or Recycle Bin.
+:::
+
+This works only for photos on this computer, not for photos on WebDAV, on network shares, from plugins or inside archives, and not in privacy mode.
+
+## Set as desktop background
+
+Right-click a local photo and choose Set as Desktop Background (from v0.0.60).
+
 ## Slideshow
 
 Press <kbd>P</kbd> to start or pause, or <kbd>Shift</kbd><kbd>P</kbd> to shuffle. Each photo stays for 3, 5 or 10 seconds. Choose under More on the controls; the default is 5. The timer starts once the photo is ready, and zooming in pauses the slideshow. When shuffling, photos that can't be opened are skipped (from v0.0.53).
 
 ## Photo info
 
-Press <kbd>I</kbd> for the size, color space, camera, lens, exposure and date taken, read from EXIF. When only a reduced preview could be read, the info says so.
+Press <kbd>I</kbd> for the size, color space, camera, lens, exposure and date taken, read from EXIF. When only a reduced preview could be read, the info says so. You can copy everything, or click Save Details… to save it as a text file (from v0.0.60).
 
 ## Color
 
@@ -78,7 +95,7 @@ Photos on WebDAV or behind a link aren't downloaded whole just to read their det
 
 ## Privacy mode
 
-In [privacy mode](/iris-website/en/guide/privacy/#privacy-mode), ratings, color labels and rejects are hidden, and photos can't be marked or copied.
+In [privacy mode](/iris-website/en/guide/privacy/#privacy-mode), ratings, color labels and rejects are hidden, and photos can't be marked, copied or moved to the trash.
 
 ## Change the defaults
 

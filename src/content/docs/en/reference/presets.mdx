@@ -1,7 +1,7 @@
 ---
 title: Workspace presets
 description: How a plugin provides workspace presets — the preset field in plugin.json, every setting it can change, the permissions it needs, and the runtime commands and events.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -79,7 +79,7 @@ Every setting in `layout` and `playback` is optional. Anything you leave out kee
 | `directory_side` | `left` / `right` | Which side the sidebar is on |
 | `directory_width` | number | Sidebar width, 160–640 |
 | `directory_open` | boolean | Whether the sidebar is open |
-| `sidebar_mode` | `browse` / `playlist` | Which [sidebar page](/iris-website/en/guide/sidebar/) to show: Browse or Playlist |
+| `sidebar_mode` | `browse` / `playlist` | Which [sidebar page](/iris-website/en/guide/sidebar/) to show: Files (`browse`) or Playlist |
 | `always_on_top` | boolean | Keep the window on top. Needs `control_playback`; ignored without it |
 | `photo_filmstrip` | boolean | Whether to show the filmstrip when viewing photos |
 | `osd_anchor` | `top_center` / `top_left` / `top_right` / `bottom_center` | Where on-screen messages appear |

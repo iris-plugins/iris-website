@@ -1,7 +1,7 @@
 ---
 title: Subtitles and audio
 description: Switch subtitle and audio tracks, load external subtitles, show two languages, adjust timing and style, and set channels, EQ and output device.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 ## Choose subtitles
@@ -10,7 +10,7 @@ The subtitle button on the controls lists every subtitle track. The keys you'll 
 
 | Action | Key |
 |---|---|
-| Show / hide subtitles | <kbd>V</kbd> |
+| Show / hide subtitles and lyrics | <kbd>V</kbd> |
 | Next subtitle track | <kbd>J</kbd> |
 | Previous / next line | <kbd>Shift</kbd><kbd>,</kbd> / <kbd>Shift</kbd><kbd>.</kbd> |
 
@@ -24,7 +24,13 @@ To load one yourself, drag it into the window, or press <kbd>⌘</kbd><kbd>⌥</
 
 ## Two languages at once
 
-In the subtitle menu, click 2nd next to a track. It shows at the top of the picture together with the main subtitles. Click again to turn it off.
+In the subtitle menu, click 2nd next to a track. It shows together with the main subtitles, at the top of the picture by default. Click again to turn it off.
+
+From v0.0.62 you can also:
+
+- **Drop a subtitle file**: on the upper half of the picture it becomes the secondary subtitle, on the lower half the main one.
+- **Keep the two together**: in Settings → Subtitles & Audio → Subtitles, set Secondary Follows Primary to Follow Primary. The secondary subtitle then sits above the main one and moves with it. Secondary Subtitle Gap sets the distance, 10% by default.
+- **Place the secondary subtitle on its own**: with Independent, use Secondary Subtitle Position. 0% is the top, 100% the bottom.
 
 ## Subtitles out of sync
 
@@ -40,7 +46,7 @@ The subtitle menu also has controls for delay, vertical position and scale.
 
 Settings → Subtitles & Audio → Subtitles has the font, size, outline, shadow, background and vertical position. Changes apply right away.
 
-The vertical position goes from 0 to 150%. 100% is the original place, lower numbers move subtitles up, and anything above 100% moves them down into the black bar below the picture (from v0.0.46; the limit was 100% before).
+The vertical position goes from 0 to 150%. 100% is the original place, lower numbers move subtitles up, and anything above 100% moves them down into the black bar below the picture (from v0.0.46; the limit was 100% before). When there is sound but no picture, 0% is the top of the window and 100% the bottom (from v0.0.61).
 
 Picture-based subtitles such as PGS and SUP can't be resized or moved.
 
@@ -62,9 +68,20 @@ Click the audio button on the controls, or press <kbd>A</kbd> for the next track
 These are in Settings → Subtitles & Audio → Audio. Some are in the audio menu too:
 
 - **Output device**: switch to headphones or speakers; it takes effect at once.
-- **Audio Channels**: for surround sound on headphones or two speakers, leave it on Auto Safe, or fix it to stereo or mono.
+- **Audio Channels**: use Stereo for headphones or two speakers; it's the default on new installs (from v0.0.61). With surround speakers or a receiver, choose 5.1 or 7.1 (from v0.0.62). Auto follows the layout your device reports.
+- **Dolby / DTS Passthrough**: sends the original audio to a receiver or soundbar that can decode it (from v0.0.62). While it's on, the mixing and EQ settings below do nothing.
 - **Audio EQ Preset**: presets for voices, bass, cinema and late night. Late Night narrows the gap between loud and quiet.
+- **Audio Gain**: turns everything up or down, from -12 to +12 dB (from v0.0.62).
 - **Boost Volume Up to 200%**: for quiet files; it may distort slightly. The limit is 150% in v0.0.55 and earlier. You can turn it on in the audio menu too.
 - **Speed Pitch Correction**: keeps voices at their normal pitch when you change the speed.
+
+For surround sound on headphones or two speakers, there's more to adjust (from v0.0.62):
+
+- **Voices too quiet**: raise Center Channel Mix Level.
+- **Background too loud**: lower Surround Channel Mix Level.
+- **Thin bass**: turn on Mix LFE Channel in Downmix.
+- **Uneven volume or distortion**: turn on Normalize Downmix.
+
+Reset Processing puts it all back.
 
 Right-click the volume on the controls to go back to 100% (from v0.0.56). From v0.0.57, volume between 0 and 100% changes the way it does in browsers and most players, so the same number may not sound as loud as it did before.

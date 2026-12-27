@@ -1,7 +1,7 @@
 ---
 title: 主题
 description: plugin.json 里 theme 对象的全部字段、默认值、取值范围，以及 shell 外观字段。
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import Since from '../../../components/Since.astro';
@@ -156,6 +156,34 @@ SVG 的限制：
 
 任何一个图标不合规，整个主题校验失败，插件会被拒绝安装。从设计工具导出的 SVG 常带 `<?xml` 声明、`<!-- -->` 注释、`style` 属性或 `xmlns:xlink`，要先删掉。
 
+## 自带字体和文字方向
+
+<Since v="0.0.62" /> 需要 `api_version` `0.1.5`。字体文件随插件一起打包，用户不用另外安装：
+
+```json
+"theme": {
+  "name": "Midnight",
+  "fonts": { "ui": "assets/ui.ttf", "mono": "assets/mono.ttf" },
+  "direction": "ltr"
+}
+```
+
+- `fonts` 只有两个位置：`ui`（界面）和 `mono`（等宽），可以只写一个。文件放在 `assets/` 下，用 `.ttf` 或 `.otf`，每个最多 4 MiB；不支持字体合集和网页字体。
+- `direction` 写 `ltr` 或 `rtl`，`rtl` 会让界面左右对调，适合阿拉伯语、希伯来语这类文字。
+- 权限审核这类安全窗口始终用 Iris 自己的字体。
+- 确认字体的许可证允许随插件分发。
+
+工作台也能用这两个字段，写在 `workbench` 里。
+
+## 插画
+
+<Since v="0.0.62" /> 主题可以带一张插画，显示在首页的空白处、没有封面的音频卡片，以及宽窗口的媒体标题栏。把它放在包里的 `assets/theme/illustration.png`，不用在 `plugin.json` 里声明。
+
+- 静态 PNG，最大 1 MiB，宽高都不超过 768 像素，建议用正方形；
+- 想给首页的插画加装饰边，在 `icons` 里加一个 `illustration-frame`：3:1 的单色 SVG，按 `accent` 着色，中间三分之一留空放插画；
+- 窗口太小放不下时，先隐藏装饰边，再隐藏首页插画；
+- 插画不会替换专辑封面，也不会盖住照片和视频。图片缺失或不合格时不显示，也不留空位。
+
 ## 完整示例
 
 ```json
@@ -183,4 +211,4 @@ SVG 的限制：
 }
 ```
 
-真实可用的例子见 [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) 和 iris 仓库的 [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins)。
+真实可用的例子见 [iris-plugins/iris-plugin-slate](https://github.com/iris-plugins/iris-plugin-slate) 和 iris 仓库的 [`examples/plugins`](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins)。

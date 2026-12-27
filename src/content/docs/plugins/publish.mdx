@@ -1,8 +1,10 @@
 ---
 title: 打包与发布
 description: 把插件发布到 GitHub Releases，让用户用 owner/repo 安装和自动更新，以及提交到社区目录。
-iris: 0.0.59
+iris: 0.0.62
 ---
+
+import Since from '../../../components/Since.astro';
 
 用户安装插件最方便的方式，是在 Iris 里输入你的 GitHub 仓库地址。为此，你需要在仓库的 GitHub Release 里放两样东西：`.irisplugin` 安装包和 `SHA256SUMS`。
 
@@ -93,7 +95,7 @@ Iris → 设置 → 插件 → 发现 → 手动安装 → GitHub 仓库…，�
 
 收录要求（开源许可证、最小权限、README 要写什么等）见组织的[贡献指南](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md)。
 
-Iris v0.0.30 起，目录显示所有收录的条目。v0.0.27–v0.0.29 只显示 iris-plugins 组织下的条目，其他仓库的条目会被跳过；用这些版本的用户仍可以用 `owner/repo` 手动安装你的插件。
+目录从 2026-12-27 起使用格式 2，Iris v0.0.62 及以后的版本才能浏览。更早版本的用户仍可以用 `owner/repo` 手动安装你的插件，所以 README 里要写上安装方法。
 
 ```json
 {
@@ -117,8 +119,9 @@ Iris v0.0.30 起，目录显示所有收录的条目。v0.0.27–v0.0.29 只显�
 - `kind` 是 `theme`、`source` 或 `tool`。
 - `github_spec` 的写法和用户手动安装时一样，填你自己的仓库。
 - `author` 写你的名字或 GitHub 用户名。目录卡片会同时显示仓库地址，用户以仓库地址为准。
-- `min_iris_version`（可选）：Iris 版本低于它时不允许安装。按[设置最低版本](/iris-website/plugins/overview/#设置最低版本)来定，按接口 `0.0.3` 打包的插件写 `"0.0.43"`，`0.1.0` 写 `"0.0.44"`，`0.1.1` 写 `"0.0.54"`。
+- `min_iris_version`（可选）：Iris 版本低于它时不允许安装。按[设置最低版本](/iris-website/plugins/overview/#设置最低版本)来定，按接口 `0.0.3` 打包的插件写 `"0.0.43"`，`0.1.0` 写 `"0.0.44"`，其他版本见那一节。
 - `api_version`：v0.0.41 起必填，和包里 `plugin.json` 的 `api_version` 一致。Iris 发现不兼容时不允许安装，并提示更新插件或 Iris。
+- `dependencies`（可选）<Since v="0.0.62" />：包里声明了[可选依赖](/iris-website/reference/manifest/#依赖和文本交付)时，这里要写一样的内容，CI 会比对。没有依赖就不写。
 - `permissions_hint` 只是浏览时的提示，实际权限以包里的 `plugin.json` 和审核框为准。
 
-完整字段和长度限制见[社区目录规范](https://github.com/Alpenl/iris/blob/v0.0.59/docs/PLUGIN_REGISTRY.md)。v0.0.26 及更早的 Iris 读的是 iris 仓库里的 [`examples/registry.json`](https://github.com/Alpenl/iris/blob/main/examples/registry.json)，只为这些旧版本保留，新插件不用提交到那里。
+完整字段和长度限制见[社区目录规范](https://github.com/Alpenl/iris/blob/v0.0.62/docs/PLUGIN_REGISTRY.md)。v0.0.26 及更早的 Iris 读的是 iris 仓库里的 [`examples/registry.json`](https://github.com/Alpenl/iris/blob/main/examples/registry.json)，只为这些旧版本保留，新插件不用提交到那里。

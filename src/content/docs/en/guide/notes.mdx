@@ -1,0 +1,94 @@
+---
+title: Notes
+description: Take Markdown notes in Iris while you watch. Insert the time, the picture or a subtitle, and click to go back to that moment.
+iris: 0.0.62
+---
+
+import Since from '../../../../components/Since.astro';
+
+<Since v="0.0.62" /> Notes come with Iris; there's no plugin to install. Write while you watch a course, a talk or a film, add the time, the picture or a subtitle, and later click to go back to that moment. Without a video it's an ordinary Markdown notebook.
+
+Some labels in the notes panel are only in Chinese for now. This page gives them with a translation.
+
+## Open notes
+
+Right-click the picture, or press <kbd>⌘</kbd><kbd>P</kbd> / <kbd>Ctrl</kbd><kbd>P</kbd> and search for "notes":
+
+- **Open Notes**: one general notebook, the same whatever you're watching.
+- **Open Current Media Notes**: notes that belong to the file you're playing.
+
+You can have several open at once. Notes that are open stay as they are when you move to another video.
+
+To save, press <kbd>⌘</kbd><kbd>S</kbd> / <kbd>Ctrl</kbd><kbd>S</kbd> or click ✓ at the top right.
+
+## Write while you watch
+
+The bottom of the panel shows the playback time. The buttons next to it insert something at the cursor:
+
+- **Bookmark**: the time.
+- **Camera**: the current picture.
+- **Subtitle**: the current subtitle line. Picture-based subtitles, such as PGS on Blu-ray, contain no text to quote.
+
+Click a time in your notes and the video goes back to that moment. To land on an exact frame or line, click 更多 (More) for frame-by-frame and line-by-line buttons.
+
+Times, pictures and subtitles work only while the video they belong to is playing. The buttons are hidden in [privacy mode](/iris-website/en/guide/privacy/#privacy-mode).
+
+## Formatting
+
+Write Markdown and see it formatted right away. You don't need to know Markdown:
+
+| To | Do this |
+|---|---|
+| Insert a heading, list, table, code block, formula and more | Type `/` on an empty line and pick from the menu |
+| Make text bold, italic, a link and so on | Select it and use the toolbar that appears |
+| Add a to-do | Type `[]` and a space; click the box to check it off |
+| Bold / italic | <kbd>⌘</kbd><kbd>B</kbd> / <kbd>⌘</kbd><kbd>I</kbd>, or <kbd>Ctrl</kbd> on Windows |
+| Find and replace | <kbd>⌘</kbd><kbd>F</kbd>, or <kbd>Ctrl</kbd> on Windows |
+
+Click Aa in the title bar for reading options or to switch to the source. For quiet writing, 专注 (Focus) hides the video tools, 段落 (Paragraph) dims the other paragraphs, and 打字机 (Typewriter) keeps the line you're writing near the middle.
+
+Formulas are shown as you typed them, not typeset.
+
+## Adjust a picture
+
+Click a picture in your notes to:
+
+- drag a corner to resize it, or align it left, center or right;
+- crop it. The original stays the same, so you can crop again or go back at any time;
+- add a one-line caption;
+- copy it and paste it into another app.
+
+## Expand to the full window
+
+Click 展开 (Expand) next to the title. Notes fill the window, the video moves to the top left, and the current subtitle shows as text below it.
+
+- To keep only the sound, click 收起画面 (Hide picture).
+- To go back to the panel, click 收回到侧边 (Back to the side).
+- Fullscreen shows only the picture; leave it and you're back in the expanded view.
+
+You can also drag the notes panel to another side of the window, or detach it into its own window.
+
+## Earlier notes
+
+历史笔记 (History) lists your saved notes, last changed first, and you can search by title. Click one to open it; what's playing carries on.
+
+## Turn speech into text
+
+转写原文 (Transcript) lists transcribed text and the subtitles you quoted in time order, with the part now playing highlighted. Click a paragraph to go there, or 加入笔记 (Add to notes) to put it in your text.
+
+Iris **doesn't include speech recognition**. You need a service first, which can run on your own computer. Before any audio is sent, Iris shows where it goes and which part, and waits for you to click 确认发送 (Send). Each piece is up to 8 seconds, and transcribing along with playback runs for up to 5 minutes at a time.
+
+:::note
+Transcripts you haven't added to your notes and saved are gone once you close them.
+:::
+
+## Where notes are stored
+
+Notes are plain `.md` files in `notes/` inside the [data folder](/iris-website/en/guide/privacy/#where-files-are). They are never uploaded. The general notebook is `notes.md`.
+
+- Notes for a file are matched by where the file is. **After you move or rename a video, Open Current Media Notes may not find them**; look in 历史笔记 (History) instead.
+- If the same notes were changed in two windows, the later save is refused so it can't overwrite the earlier one. Copy your unsaved text first, then open the notes again.
+
+## Let a plugin add to your notes
+
+Some plugins can add text to the end of the general notebook. You confirm every time, and the plugin can't see what's already there. Save first, and close the general notebook in every window.
