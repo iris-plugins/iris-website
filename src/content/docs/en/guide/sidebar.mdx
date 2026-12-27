@@ -1,19 +1,23 @@
 ---
-title: 'Sidebar: Playlist and Browse'
-description: How the two sidebar pages work. Playlist is what plays next, Browse is for finding something else. Covers the queue, locations, plugin tabs and settings, and the sidebar in narrow windows.
-iris: 0.0.59
+title: 'Sidebar: Playlist and Files'
+description: How the two sidebar pages work. Playlist is what plays next, Files is for finding something else. Covers the queue, locations, plugin tabs and settings, and the sidebar in narrow windows.
+iris: 0.0.62
 ---
+
+import Since from '../../../../components/Since.astro';
 
 :::note
 The two-page sidebar is available from Iris v0.0.29. v0.0.28 and earlier have four tabs: Files, Library, Plugins and Queue.
+
+Files was called Browse in v0.0.60 and earlier; what it contains is the same.
 :::
 
-The two buttons at the top of the sidebar switch between its two pages:
+The two tabs at the top of the sidebar switch between its two pages:
 
-- **Playlist**: what plays next.
-- **Browse**: find something else to watch.
+- **Files**: find something else to watch.
+- **Playlist**: what plays next. The tab shows a number when the play queue has items.
 
-Looking around other folders or sites in Browse never changes what is playing or what plays next.
+Looking around other folders or sites in Files never changes what is playing or what plays next.
 
 ## Playlist
 
@@ -26,23 +30,34 @@ From top to bottom:
 | Title | Where the current item came from (a folder or plugin name), with "n / N" and what happens at the end, such as Then next, Pause at end or Repeat all |
 | Plugin buttons | While a plugin's video plays, a few buttons from that plugin, such as toggling danmaku or switching streams. See [Plugin buttons](#plugin-buttons) |
 | Now Playing | The current file |
-| Your Queue | What you added yourself. See [The queue](#the-queue) |
-| Up Next · From Source | What comes after the current file in its source, such as the next episode in the same folder |
+| Play Queue | What you added yourself. See [The queue](#the-queue) |
+| Auto-continue | What comes after the current file in its source, such as the next episode in the same folder. The heading names the source; click it to expand or collapse the section |
 | Played | Collapsed by default; expand it to go back |
 
-Click any row to play from there.
+In Play Queue, double-click a row to play from there; a single click only selects it and shows a preview below (from v0.0.62), where <kbd>Enter</kbd> plays it and <kbd>Esc</kbd> closes the preview. In Auto-continue, a single click plays the row.
+
+:::note
+These two sections were called Your Queue and Up Next · From Source in v0.0.59 and earlier.
+:::
 
 ### The queue
 
-Right-click any file, folder or plugin item and choose Add to Queue to put it in Your Queue. The queue **comes before the source**: when the current file ends, the queue plays first, and when the queue is done Iris goes back to the source and plays its next item.
+Right-click any file, folder or plugin item and choose Add to Queue to put it in Play Queue. The queue **comes before the source**: when the current file ends, the queue plays first, and when the queue is done Iris goes back to the source and plays its next item.
 
 For example: you are watching episode 2 from a folder and add a film to the queue. After episode 2 the film plays, and after the film Iris continues with episode 3.
 
-Use the + next to the queue to add files, and the folder button to import or export `.m3u` / `.m3u8` playlists or clear the queue. Queue items that have played move to Played.
+To arrange the queue <Since v="0.0.62" />:
+
+- **Select several**: hold <kbd>⌘</kbd> / <kbd>Ctrl</kbd> and click each one, or hold <kbd>Shift</kbd> to select a range.
+- **Remove from the queue**: select and press <kbd>Delete</kbd>. The files themselves stay.
+- **Change the order**: drag a row <Since v="0.0.61" />.
+- **Drop files in**: drop them on the Playlist button or an empty part of the list to add them at the end <Since v="0.0.60" />, or on the upper or lower half of a row to insert them before or after it <Since v="0.0.61" />.
+
+Use the + next to the queue to add files, and the folder button to import `.m3u` / `.m3u8` playlists, export the queue as `.m3u8`, or clear it. Queue items that have played move to Played.
 
 ### Episodes and parts
 
-Episodes and parts listed by a plugin also go under Up Next. When there are more than 30 and every title is a plain number such as "Episode N", they are shown as a number grid instead: 6 per row, in blocks of 30, with watched episodes dimmed.
+Episodes and parts listed by a plugin also go under Auto-continue. When there are more than 30 and every title is a plain number such as "Episode N", they are shown as a number grid instead: 6 per row, in blocks of 30, with watched episodes dimmed.
 
 ### Plugin buttons
 
@@ -50,11 +65,11 @@ While a plugin's video is playing, a row of that plugin's buttons appears under 
 
 The row is hidden when what is playing doesn't come from a plugin.
 
-## Browse
+## Files
 
-![The Browse page showing a local folder](../../../../assets/shots/browse-en.webp)
+![The Files page showing a local folder](../../../../assets/shots/browse-en.webp)
 
-The Browse home page has three parts:
+The Files home page has three parts:
 
 - **Continue Watching**: what you didn't finish, with how far you got. Prune Missing removes files that can no longer be found; Clear removes the whole list.
 - **Locations**: local folders, your bookmarks, WebDAV storage and plugins. Below them are + Add WebDAV and Open Network Stream…. Each WebDAV server has its own entry here; the dot next to it shows whether it can be reached, and right-clicking lets you edit or remove it.
@@ -76,7 +91,9 @@ A plugin's account and settings are behind the **gear** to the right of the brea
 
 ### Local folders
 
-Open a folder from Locations to filter, sort, switch between the compact list and large covers, or pin the folder as a bookmark so it appears in Locations next time.
+Open a folder from Locations to show only videos, audio, photos or favorites, sort, switch between the compact list and large covers, or pin the folder as a bookmark so it appears in Locations next time.
+
+ZIP and CBZ archives open like folders, so you can look at the photos and videos inside without unpacking them <Since v="0.0.62" />. You can view what's inside but not change it.
 
 ### WebDAV storage
 
@@ -98,9 +115,18 @@ NAS boxes, Nextcloud, AList, dufs and other WebDAV servers all work. If Iris can
 The WebDAV dialog is currently written only in Chinese.
 :::
 
+## Put files and the playlist somewhere else
+
+<Since v="0.0.61" /> Files and Playlist start docked together, with tabs to switch between them. You can also split them up and see both at once: files on the left and the playlist on the right, for example.
+
+1. Drag the Files or Playlist tab to the left, right, top or bottom of the window. Or click ··· at the panel's top right and choose a side, 浮动 (Floating) or 独立窗口 (Separate window). This menu is only in Chinese for now.
+2. If you closed one by accident, press <kbd>⌘</kbd><kbd>P</kbd> / <kbd>Ctrl</kbd><kbd>P</kbd> and search for Open Files Panel or Open Playlist Panel.
+
+Drag the divider to change the width; double-click it to reset. Iris remembers where each panel goes. When the window is too narrow, panels share one side, and move to the bottom if it gets narrower still.
+
 ## Presets that give a plugin the whole sidebar
 
-Some plugins bring presets such as a binge-watching mode or a Bilibili mode. While such a preset is active, the sidebar still has Playlist and Browse, but Browse opens straight into that plugin with no home page. Switch back to Default or another preset and the sidebar returns to normal.
+Some plugins bring presets such as a binge-watching mode or a Bilibili mode. While such a preset is active, the sidebar still has Files and Playlist, but Files opens straight into that plugin with no home page. Switch back to Default or another preset and the sidebar returns to normal.
 
 ## The sidebar in narrow windows
 

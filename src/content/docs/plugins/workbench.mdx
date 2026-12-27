@@ -1,7 +1,7 @@
 ---
 title: 自定义工作台
 description: 用 JSON 给 Iris 换一整套播放界面：圆形唱盘、影院式海报墙或极简播放条。不写代码，也不需要权限。
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import Since from '../../../components/Since.astro';
@@ -18,10 +18,10 @@ import Since from '../../../components/Since.astro';
 
 ## 快速开始
 
-需要 Python 3.11 以上和 Iris v0.0.59 的源码，不需要 Rust。
+需要 Python 3.11 以上和 Iris v0.0.62 的源码，不需要 Rust。
 
 ```bash
-git clone --depth 1 --branch v0.0.59 https://github.com/Alpenl/iris.git
+git clone --depth 1 --branch v0.0.62 https://github.com/Alpenl/iris.git
 python3 iris/scripts/iris-plugin.py init my-workbench \
   --template workbench --id yourname.my-workbench --name "My Workbench"
 python3 iris/scripts/iris-plugin.py pack my-workbench
@@ -29,7 +29,7 @@ python3 iris/scripts/iris-plugin.py pack my-workbench
 
 在「设置 → 插件 → 发现」的「手动安装」里点「本地安装包…」，选打出来的 `.irisplugin`。装好后在插件详情页点「切换到工作台」。
 
-脚手架在 `plugin.json` 里写的 `api_version` 是 `"0.1.1"`，需要 Iris v0.0.54 及以上。把它改成 `"0.0.3"` 再打包，v0.0.43 起的版本就都能装。
+脚手架在 `plugin.json` 里写的 `api_version` 是 `"0.1.8"`，需要 Iris v0.0.62 及以上。没用到下文标着 v0.0.60 及以后版本的功能时，把它改成 `"0.0.3"` 再打包，v0.0.43 起的版本就都能装。
 
 脚手架生成的文件：
 
@@ -77,6 +77,7 @@ python3 iris/scripts/iris-plugin.py pack my-workbench
 | `window.initial_size` | 否 | `[宽, 高]`，宽 240–3840，高 120–2160 |
 | `icons` | 否 | 图标名到 `assets/` 下 `.svg` 的对应表，最多 128 个 |
 | `auxiliary` | 否 | 辅助窗，最多 8 个。由 `open_auxiliary` 按钮打开，不能放视频画面 |
+| `fonts`、`direction` <Since v="0.0.62" /> | 否 | 自带字体和文字方向，写法见[主题](/iris-website/reference/theme/#自带字体和文字方向)。`flow` 也可以用 `layout_direction` 单独指定方向 |
 
 ## 界面文件
 
@@ -131,7 +132,7 @@ python3 iris/scripts/iris-plugin.py pack my-workbench
 |---|---|---|
 | `viewport` | 视频画面 | 同时最多显示一个，不能放进辅助窗、列表或 `region` |
 | `button` | 按钮 | `action`、`target`、`label`、`icon`、`image`、`shape`（`circle` / `rect`）、`fill`、`foreground` |
-| `range` | 进度条 | `bind` 只能是 `playback.position`，`action` 只能是 `seek_absolute`。`step` 是键盘步长（秒），`hit_width` 是可拖动的宽度。形状是直条 `bar` 或圆弧 `arc` |
+| `range` | 进度条 | `bind` 写 `playback.position`，`action` 写 `seek_absolute`。做音量条时写 `playback.volume` 和 `set_volume` <Since v="0.0.61" />。`step` 是键盘步长（秒），`hit_width` 是可拖动的宽度。形状是直条 `bar` 或圆弧 `arc` |
 | `text` | 文字 | `bind`、`value`、`message_key` 三选一；`format`（`time` / `percent` / `speed` / `plain`）、`font_size`（6–160）、`foreground` |
 | `slot` | 给其他插件的组件留位置 | `accept`，见[组件插槽](#组件插槽) |
 | `svg_decor` | 图片装饰 | `asset`、`center`、`size`、`tint`。`rotate_clock` 让它跟着播放转动，由 Iris 驱动 |
@@ -166,6 +167,88 @@ python3 iris/scripts/iris-plugin.py pack my-workbench
 
 `thumbnail` 写在按钮的 `image` 里，例如 `"image": { "bind": "item.thumbnail", "aspect": [2, 3] }`。
 
+## 播放控件
+
+<Since v="0.0.61" /> 需要 `api_version` `0.1.3`。
+
+| `kind` | 用途 | 说明 |
+|---|---|---|
+| `playback_list` | 播放列表 | 只能放在主界面 |
+| `media_cover` | 当前媒体的封面 | `size` 16–160 |
+| `timed_text` | 跟着播放滚动的歌词或文稿 | 点一段跳过去；主窗口里可以切换来源、调整延迟 |
+| `audio_levels` | 每个声道的音量 | 见下 |
+| `audio_spectrum` | 六段频谱 | 只支持单声道和立体声，采样率至少 12 kHz |
+| `content_panel` | 显示另一个插件的内容 | 用户自己选由哪个插件提供 |
+
+`timed_text`、`audio_levels`、`audio_spectrum` 在一个界面里各用一次，直接放在 `flow` 里，不能放进画布、列表模板或组件。音量和频谱要用户对当前媒体和音轨同意后才显示，插件拿不到声音数据。
+
+新增的按钮动作：
+
+| `action` | 作用 |
+|---|---|
+| `open_previous`、`open_next` | 上一个、下一个 |
+| `toggle_mute`、`cycle_playback_mode`、`choose_playback_mode` | 静音，换播放模式，选播放模式 |
+| `choose_variant` | 选画质或音质 |
+| `play_group`、`cancel_group` | 播放整个文件夹，停止加载 |
+| `resume_entry`、`play_from_beginning` | 接着上次看，从头播放 |
+| `queue_next`、`replace_queue` | 插到下一个播放，换掉整个播放列表（会先问用户） |
+| `retry_stream` | 重新加载 |
+
+新增的绑定：
+
+| `bind` | 内容 |
+|---|---|
+| `playback.duration`、`paused`、`buffering`、`seekable`、`volume`、`muted`、`mode`、`variant`、`group_progress` | 播放状态，都以 `playback.` 开头 |
+| `audio.codec`、`sample_rate`、`channels`、`bit_depth`、`bitrate`、`format` | 音频参数，都以 `audio.` 开头 |
+| `media.creator`、`media.collection` | 当前媒体的作者、专辑或合集 |
+| `item.creator`、`item.collection`、`item.unavailable_reason` | 列表里这一项的作者、合集、不能播放的原因 |
+
+同步文本由 Wasm 插件用 `ui::playback::set_timed_text` 提供，格式见[播放控件开发指南](https://github.com/Alpenl/iris/blob/v0.0.62/docs/PLUGIN_PLAYBACK.md)。
+
+## 目录与分季
+
+<Since v="0.0.62" /> 需要 `api_version` `0.1.8`，用来做剧集、番剧这类有海报墙和选集的界面。
+
+| `kind` | 用途 | 主要字段 |
+|---|---|---|
+| `search_field` | 搜索框，结果显示在 `target` 页 | `placeholder`、`target` |
+| `source_filters` | 当前来源提供的筛选条件 | |
+| `number_grid` | 选集号码格，每 100 集一段 | `bind` 写 `source.entries`、`target` |
+| `sibling_picker` | 换季 | |
+
+`list` 和 `grid` 可以用 `source` 直接显示自己插件里的某个文件夹，一页最多 4 个。首页的一排海报这样写：
+
+```json
+{
+  "kind": "grid",
+  "id": "new-shows",
+  "title": "新剧",
+  "source": { "source_id": "shows", "folder_id": "new" },
+  "bind": "source.entries",
+  "min_column_width": 180,
+  "max_rows": 1,
+  "item": {
+    "kind": "button",
+    "id": "poster",
+    "action": "open_entry",
+    "target": "player",
+    "folder_target": "series",
+    "show_progress": true,
+    "label": { "bind": "item.name" },
+    "subtitle": { "bind": "item.subtitle" },
+    "badge": { "bind": "item.badge" },
+    "image": { "bind": "item.thumbnail", "aspect": [2, 3] }
+  }
+}
+```
+
+- `max_rows` 是最多显示几行，1–16；
+- `folder_target` 是点到文件夹时去的页面，`target` 是点到视频时去的页面；
+- `show_progress` 在海报上显示看到哪了；
+- 详情页可以绑定 `selection.thumbnail`、`selection.description`、`selection.badge`、`selection.subtitle`；
+- `run_entry_action` 按钮执行条目自带的操作，`target` 写操作的 ID；
+- 换季的列表由来源插件用 `PageBuilder` 的 `siblings` 提供，最多 64 季，要包含当前这一季。
+
 ## 多语言
 
 `locales` 让插件自带多种语言的文字。每个文件是一张键值表：
@@ -185,7 +268,7 @@ python3 iris/scripts/iris-plugin.py pack my-workbench
 
 `region` 可以由 Wasm 插件来画，比如按章节画刻度。插件收到 `WorkbenchRegionRequest` 后，用 `SetWorkbenchRegion` 返回最多 256 个图形（线、圆弧、圆、折线）。这些图形不能点击，也不能带文字。
 
-只需要章节的话，申请 `read_chapters` 权限就够了，不用申请范围更大的 `read_state`。完整例子见 [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial-marks)。
+只需要章节的话，申请 `read_chapters` 权限就够了，不用申请范围更大的 `read_state`。完整例子见 [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/amber-dial-marks)。
 
 ## 组件插槽
 
@@ -197,6 +280,25 @@ python3 iris/scripts/iris-plugin.py pack my-workbench
 ]
 ```
 
+从 v0.0.60 起，组件可以显示自己的数据、执行自己的命令 <Since v="0.0.60" />。需要 `api_version` `0.1.2`、Wasm，并订阅 `component_use`：
+
+```json title="assets/tools.json"
+{
+  "kind": "flow",
+  "direction": "row",
+  "gap": 6,
+  "children": [
+    { "kind": "component_value", "id": "elapsed", "field": "watched_ms", "format": "duration_ms" },
+    { "kind": "button", "id": "reset_timer", "action": "invoke_component_command",
+      "target": "reset", "label": { "message_key": "watch.reset" } },
+    { "kind": "component_switch", "id": "hud", "field": "hud_enabled", "target": "toggle_hud",
+      "presentation": "overlay", "label": { "message_key": "watch.hud" } }
+  ]
+}
+```
+
+`component_value` 显示时长，`component_switch` 是开关，`field` 对应插件提供的数据。按钮和开关的 `target` 是 `commands` 里声明过的命令，每次执行都要回复一个结果：已完成、已拒绝或失败。不同作者的组件可以放在同一个工作台里，互相看不到数据。完整例子见 [watch-stats](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/watch-stats)，编程接口见[组件作者指南](https://github.com/Alpenl/iris/blob/v0.0.62/docs/PLUGIN_COMPONENTS.md)。
+
 ## 用户怎么使用
 
 - 装好工作台插件后，界面**不会自动切换**。用户在插件详情页或窗口的 Iris 菜单里切换，Iris 先显示确认框。
@@ -206,8 +308,11 @@ python3 iris/scripts/iris-plugin.py pack my-workbench
 
 ## 例子
 
-- [amber-dial](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial)：圆形唱盘，圆弧进度条，带歌词辅助窗和三种语言；
-- [deep-cinema](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/deep-cinema)：来源列表、海报墙、详情页和播放页；
-- [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/amber-dial-marks)：用 Wasm 给唱盘画章节刻度。
+- [amber-dial](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/amber-dial)：圆形唱盘，圆弧进度条，带歌词辅助窗和三种语言；
+- [deep-cinema](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/deep-cinema)：来源列表、海报墙、详情页和播放页，带搜索、筛选和换季；
+- [skyline](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/skyline)：给其他插件的组件留了位置；
+- [playback-desk](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/playback-desk)：播放列表、同步文本和音频分析；
+- [reading-layout](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/reading-layout)：视频旁边显示另一个插件的内容；
+- [amber-dial-marks](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/amber-dial-marks)：用 Wasm 给唱盘画章节刻度。
 
 做好之后，按[打包与发布](/iris-website/plugins/publish/)发到 GitHub。

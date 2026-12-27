@@ -1,7 +1,7 @@
 ---
 title: 版本与变更
 description: 本站文档对应哪个 Iris 版本，旧版本的文档在哪里，以及每个 Iris 版本里和插件有关的变化。
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import docs from '../../../versions.json';
@@ -25,7 +25,8 @@ Iris 还在 0.1.0 之前，建议一直用最新版，Iris 会在应用内提示
 
 | Iris 版本 | 文档快照 |
 |---|---|
-| v0.0.44 及更新 | 当前站点。各版本的区别标在各处的版本徽标上 |
+| v0.0.60 及更新 | 当前站点。各版本的区别标在各处的版本徽标上 |
+| v0.0.44–v0.0.59 | [`iris-v0.0.59`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.59/src/content/docs) |
 | v0.0.41–v0.0.43 | [`iris-v0.0.43`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.43/src/content/docs) |
 | v0.0.31–v0.0.39 | [`iris-v0.0.35`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.35/src/content/docs) |
 | v0.0.27–v0.0.30 | [`iris-v0.0.30`](https://github.com/iris-plugins/iris-website/tree/iris-v0.0.30/src/content/docs) |
@@ -39,6 +40,35 @@ Iris 还在 0.1.0 之前，建议一直用最新版，Iris 会在应用内提示
 ## 各版本的变化
 
 这里只列和插件开发、插件使用有关的变化。完整的更新日志见 [Iris Releases](https://github.com/Alpenl/iris/releases)。
+
+### v0.0.62
+
+2026-12-26 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.62)
+
+- 插件接口升到 `0.1.8`，Rust 包 `iris-api` 和 `iris-plugin-sdk` 升到 `0.8.0`。写 `0.0.3` 和 `0.1.0`–`0.1.8` 的插件都能运行，见[兼容性](/iris-website/plugins/overview/#兼容性)。
+- 社区目录换成格式 2。v0.0.61 及更早的 Iris 不能再浏览目录，仍可用 `owner/repo` 或安装包安装插件。
+- 新增[可选依赖和文本交付](/iris-website/reference/manifest/#依赖和文本交付)：插件可以声明配套插件，也可以在用户确认后把文字追加到 Iris 的笔记。
+- 新增[播放区手势](/iris-website/reference/manifest/#播放区手势)、自带字体和从右到左的布局，见[主题](/iris-website/reference/theme/#自带字体和文字方向)。
+- 新增权限 `read_media_audio`、`read_local_files`。
+- 工作台可以做搜索框、筛选、选集号码格和换季，见[自定义工作台](/iris-website/plugins/workbench/#目录与分季)。
+- 用户可以安装自己私有 GitHub 仓库里的插件。
+
+### v0.0.61
+
+2026-12-25 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.61)
+
+- 插件接口升到 `0.1.4`。这一版没有发布同号的 Rust 包，写代码用 `0.8.0`。
+- 新增[停靠面板和多行文本](/iris-website/reference/manifest/#停靠面板)、内容面板，以及配套权限 `ui_dock_panel`、`ui_text_changes`、`insert_video_frame`、`read_subtitle_cue`、`transcribe_audio`、`upload_selection`。
+- 工作台可以使用播放列表、同步文本、封面、音量和音频分析，见[播放控件](/iris-website/plugins/workbench/#播放控件)。
+- 侧栏里的文件夹行会显示插件提供的封面。
+
+### v0.0.60
+
+2026-12-24 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.60)
+
+- 插件接口升到 `0.1.2`。这一版没有发布同号的 Rust 包，写代码用 `0.8.0`。
+- 组件插槽里的组件可以显示自己的数据、执行自己的命令，不同作者的工具能放进同一个工作台，见[组件插槽](/iris-website/plugins/workbench/#组件插槽)。
+- 字幕翻译声明了多个地址时，插件能知道用户选了哪一个。
 
 ### v0.0.59
 
@@ -213,7 +243,7 @@ Iris 还在 0.1.0 之前，建议一直用最新版，Iris 会在应用内提示
 
 2026-12-11 · [发布说明](https://github.com/Alpenl/iris/releases/tag/v0.0.29)
 
-- **侧栏改为「播放列表」「浏览」两页**：插件的数据源合成浏览页「位置」里的一项，设置面板从齿轮进入；独占侧栏的预设把浏览页的根锁定为该插件。插件接口没变，已发布的插件不用重新编译。插件内容出现在哪里见[侧栏](/iris-website/plugins/sidebar/)，用户怎么用见[侧栏：播放列表与浏览](/iris-website/guide/sidebar/)。
+- **侧栏改为「播放列表」「浏览」两页**：插件的数据源合成浏览页「位置」里的一项，设置面板从齿轮进入；独占侧栏的预设把浏览页的根锁定为该插件。插件接口没变，已发布的插件不用重新编译。插件内容出现在哪里见[侧栏](/iris-website/plugins/sidebar/)，用户怎么用见[侧栏：播放列表与文件目录](/iris-website/guide/sidebar/)。
 - 窗口太窄时侧栏改成浮在画面上的抽屉。
 - 「下一个」「上一个」只在正在播放的来源里切换，不会跳到侧栏里正在浏览的其他文件夹或数据源。
 

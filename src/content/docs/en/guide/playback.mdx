@@ -1,7 +1,7 @@
 ---
 title: Play video and audio
 description: Seeking, speed, chapters, loops, playback modes, skipping intros and outros, time markers, screenshots, picture adjustments, media info, several windows and a second screen.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -23,7 +23,7 @@ Change the small step in Settings → Playback → Video.
 
 ## Speed
 
-<kbd>[</kbd> slows down, <kbd>]</kbd> speeds up, <kbd>Backspace</kbd> returns to normal. The range is 0.25×–4×. A tap changes the speed by 0.01×; hold the key and it changes faster and faster. You can also click the speed on the controls to pick one, or right-click it to go back to 1×.
+<kbd>[</kbd> slows down, <kbd>]</kbd> speeds up, <kbd>Backspace</kbd> returns to normal. The range is 0.25×–4×. A tap changes the speed by 0.01×; hold the key and it changes faster and faster. To make each tap 0.05, 0.1 or 0.25 instead, change Speed Shortcut Step in Settings → Playback → Video <Since v="0.0.60" />. You can also click the speed on the controls to pick one, or right-click it to go back to 1×.
 
 **Hold to speed up** <Since v="0.0.55" />: turn on Hold Right Arrow for Temporary Speed in Settings → Playback → Video. While a file plays, hold <kbd>→</kbd> for more than 0.3 seconds to speed up, and let go to return to your speed; a short press still seeks. The rate can be 2×, 2.5× or 3×, and is 3× by default. Both settings are also in the speed menu on the controls <Since v="0.0.56" />. To use another key, bind Hold for Temporary Speed in Settings → Shortcuts; that key speeds up as soon as you press it.
 
@@ -41,7 +41,7 @@ Press <kbd>Shift</kbd><kbd>L</kbd> to cycle through the modes, choose one in the
 | Repeat One | Plays the same file again. <kbd>L</kbd> toggles it too |
 | Shuffle | Plays files from the list in random order |
 
-To stop after this file only, choose Pause After Current in the playback mode menu. It applies once.
+To stop after this file only, choose Pause After Current in the playback mode menu. It stays selected and stops after every file <Since v="0.0.61" /> until you pick another mode or clear the queue. In earlier versions it applies once.
 
 The Playlist page of the sidebar decides which file is next. See [Queue: play something next](/iris-website/en/guide/sidebar/#the-queue).
 
@@ -59,13 +59,25 @@ Press <kbd>Shift</kbd><kbd>M</kbd> to mark a moment. It shows on the seek bar. <
 
 Search for "marker" in the command palette to copy markers and chapters as Markdown or FFmetadata. Markers are kept in Iris's own data folder, never in your media files.
 
+## The curve on the seek bar
+
+<Since v="0.0.62" /> A curve above the seek bar can show where a file is loud and where it's quiet. Supported local files are analyzed automatically. When a streaming plugin knows which parts are popular, the curve shows that instead, as with Bilibili.
+
+To hide it, turn off Timeline Curve under Window & Controls in Settings → Appearance.
+
 ## Resume
 
-Iris remembers where you stopped in each file and continues from there, for local and remote media alike. Unfinished items appear under Continue Watching on the Browse page.
+Iris remembers where you stopped in each file and continues from there, for local and remote media alike. Unfinished items appear under Continue Watching on the Files page.
 
 - To stop remembering: turn off Resume Playback in Settings → Playback.
 - To clear one file: right-click it under Continue Watching and choose Reset Playback Progress.
 - To leave no trace for a while: turn on [privacy mode](/iris-website/en/guide/privacy/#privacy-mode).
+
+## What stays when you change files
+
+<Since v="0.0.60" /> Speed, volume, mute, whether subtitles show, and the subtitle language you picked yourself all stay when you move to the next file or restart Iris. The same goes for photos: the background of transparent images, keeping the view between photos, and the slideshow's interval and shuffle.
+
+Changing them in one window doesn't affect other windows that are already open.
 
 ## Skip intros and outros
 
@@ -101,6 +113,8 @@ All of this changes only what you see, never the file.
 
 Press <kbd>I</kbd> for the resolution, codec, frame rate, bitrate, color space, HDR format, whether decoding is in hardware or software, and dropped frames. Average and live bitrate are listed separately, and so are frames dropped by the output and by the decoder <Since v="0.0.56" />. A screenshot of this panel helps a lot when you report a playback problem.
 
+You can copy everything in the panel, or click Save Details… to save it as a text file <Since v="0.0.60" />. Both are hidden in [privacy mode](/iris-website/en/guide/privacy/#privacy-mode).
+
 Drag the top of the panel to move it, and double-click there to put it back. Click the pin and <kbd>Esc</kbd> no longer closes it <Since v="0.0.58" />.
 
 To keep an eye on a few numbers while you watch, press <kbd>Shift</kbd><kbd>I</kbd> for the Stats HUD <Since v="0.0.56" />: a small block of transparent text at the top left that never gets in the way of the mouse.
@@ -115,10 +129,38 @@ If the current window holds a video (playing or paused), is playing audio or sho
 
 When one window starts playing video or audio, the others pause <Since v="0.0.43" />. Photos and animations are not affected, so you can browse photos while music plays. To play in several windows at once, turn on Allow Simultaneous Multi-Window Playback in Settings → Playback → Video <Since v="0.0.58" />.
 
-<kbd>T</kbd> keeps the window on top. <kbd>Enter</kbd> cycles through window sizes.
+If you prefer one window, turn on Single-Window Mode <Since v="0.0.60" />: whatever you open from your system or with Open File then plays in the current window. A file dropped onto a window always opens in that window.
+
+<kbd>T</kbd> keeps the window on top.
+
+## Window size
+
+<kbd>Enter</kbd> cycles through window sizes. To size the window from the video itself, use these keys <Since v="0.0.60" />:
+
+| Window size | Key |
+|---|---|
+| Fit the screen | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> |
+| 0.5× / 1× | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd> / <kbd>Alt</kbd><kbd>Shift</kbd><kbd>2</kbd> |
+| 1.5× / 2× | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>3</kbd> / <kbd>Alt</kbd><kbd>Shift</kbd><kbd>4</kbd> |
+
+With [Fit Window to Video](/iris-website/en/guide/appearance/#fit-the-window-to-the-video) on, <kbd>=</kbd> and <kbd>-</kbd> resize the window along with the picture <Since v="0.0.60" />.
+
+To choose the size a video opens at, set Video Window Size on Open in Settings → Appearance <Since v="0.0.60" />: default, 50%, 100%, 150%, 200% or fullscreen. A size too big for the screen is reduced to fit.
+
+After fullscreen, the window returns to the size and place it had <Since v="0.0.61" />.
+
+## Music and lyrics
+
+<Since v="0.0.62" /> When you play local music with cover art, the window shows the cover, the song details and scrolling lyrics.
+
+- Click a line to play from there.
+- If there's a translation, choose it as the [secondary subtitle](/iris-website/en/guide/subtitles-audio/#two-languages-at-once) to see both.
+- <kbd>V</kbd> hides or shows the lyrics.
+
+For a small window, turn on Fit Window to Album Cover in Settings → Appearance: the window takes the shape of the cover and shows one line of lyrics at a time.
 
 ## Play on another screen (Windows)
 
 <Since v="0.0.46" /> With several displays on Windows, press <kbd>F11</kbd> for fullscreen on display 1 or <kbd>F12</kbd> for display 2. Display 1 is the main display; the others count from left to right. The title bar has Fullscreen 1 and Fullscreen 2 buttons too, which show only the number when the window is narrow.
 
-When the picture goes to another screen, a **presenter console** opens on the original one <Since v="0.0.59" />. There you can play and pause, seek, change volume and speed, open a file or switch within the list, and no messages appear over the picture your audience sees. Click Exit Fullscreen or press <kbd>Esc</kbd> to finish: the player returns to the original screen and the console closes.
+When the picture goes to another screen, a **presenter console** opens on the original one <Since v="0.0.59" />. There you can play and pause, seek, change volume and speed, open a file or switch within the list, and no messages appear over the picture your audience sees. The console can also open the playlist, or switch to Directory to look through folders on its own <Since v="0.0.61" />. While presenting, <kbd>F11</kbd> and <kbd>F12</kbd> move the picture to the other display <Since v="0.0.60" />. Click Exit Fullscreen or press <kbd>Esc</kbd> to finish: the player returns to the original screen and the console closes.

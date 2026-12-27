@@ -1,7 +1,7 @@
 ---
 title: Appearance and presets
 description: Themes, window and control styles, interface size, fonts, and workspace presets that switch a whole layout at once.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -81,6 +81,12 @@ There are four sizes: Small, Standard, Large and Extra large <Since v="0.0.34" /
 
 Turn on Fit Window to Video under Layout & Overlays and the window takes the video's shape, with no black bars, and keeps it while you resize. It pauses while the sidebar is open. Off by default.
 
+To open every video at the same size, choose one in Video Window Size on Open <Since v="0.0.60" />. To shrink the window to the cover while you listen to music, turn on Fit Window to Album Cover <Since v="0.0.62" />. See [Window size](/iris-website/en/guide/playback/#window-size) and [Music and lyrics](/iris-website/en/guide/playback/#music-and-lyrics).
+
+## Which side panels open on
+
+Default Panel Side and Default Panel Width set whether the sidebar and other panels open on the left or right, and how wide <Since v="0.0.61" />. A panel you've moved yourself stays where you put it.
+
 ## Workspace presets
 
 A preset keeps a whole layout and some playback settings together, so you can switch in one step. Press <kbd>Alt</kbd><kbd>W</kbd> to cycle, click the preset button at the top of the window, or search in the command palette.
@@ -88,7 +94,7 @@ A preset keeps a whole layout and some playback settings together, so you can sw
 | Built-in preset | What it sets |
 |---|---|
 | Default Workspace | Your own settings |
-| Cinema | Pure black theme, frameless window, floating controls, sidebar hidden |
+| Cinema | Pure black theme, frameless window, floating controls, sidebar hidden. What happens at the end of a file stays as you set it <Since v="0.0.62" /> |
 | Study | 3-second seek, subtitles at 1.15×, pitch correction, sidebar open, [Dock Precision Controls](#dock-precision-controls) on <Since v="0.0.43" /> |
 | Compact Pin | A 640×360 frameless window that stays on top and fits the video |
 

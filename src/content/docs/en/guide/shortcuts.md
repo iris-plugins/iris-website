@@ -1,7 +1,7 @@
 ---
 title: Shortcuts and mouse
 description: The full table for all four shortcut schemes, how to rebind keys, and what the mouse, wheel and trackpad do.
-iris: 0.0.59
+iris: 0.0.62
 tableOfContents:
   maxHeadingLevel: 3
 ---
@@ -64,7 +64,7 @@ These are the same in every scheme and can't be changed:
 | Volume Up | <kbd>↑</kbd> | <kbd>0</kbd> | <kbd>↑</kbd> | <kbd>↑</kbd> |
 | Volume Down | <kbd>↓</kbd> | <kbd>9</kbd> | <kbd>↓</kbd> | <kbd>↓</kbd> |
 | Mute / Unmute | <kbd>M</kbd> | <kbd>M</kbd> | <kbd>M</kbd> | <kbd>M</kbd> |
-| Show / Hide Subtitles | <kbd>V</kbd> | <kbd>V</kbd> | <kbd>Alt</kbd><kbd>H</kbd> | <kbd>V</kbd> |
+| Show / Hide Subtitles and Lyrics | <kbd>V</kbd> | <kbd>V</kbd> | <kbd>Alt</kbd><kbd>H</kbd> | <kbd>V</kbd> |
 | Cycle Subtitle Track | <kbd>J</kbd> | <kbd>J</kbd> | <kbd>L</kbd> | <kbd>Shift</kbd><kbd>S</kbd> |
 | Previous Subtitle Line | <kbd>Shift</kbd><kbd>,</kbd> | <kbd>Ctrl</kbd><kbd>←</kbd> | <kbd>Shift</kbd><kbd>,</kbd> | <kbd>Shift</kbd><kbd>,</kbd> |
 | Next Subtitle Line | <kbd>Shift</kbd><kbd>.</kbd> | <kbd>Ctrl</kbd><kbd>→</kbd> | <kbd>Shift</kbd><kbd>.</kbd> | <kbd>Shift</kbd><kbd>.</kbd> |
@@ -93,7 +93,8 @@ These are the same in every scheme and can't be changed:
 |---|---|---|---|---|
 | Previous Photo | <kbd>←</kbd> | <kbd>←</kbd> | <kbd>←</kbd> | <kbd>←</kbd> |
 | Next Photo | <kbd>→</kbd> | <kbd>→</kbd> | <kbd>→</kbd> | <kbd>→</kbd> |
-| Toggle 1:1 Actual Size | <kbd>Space</kbd> | <kbd>1</kbd> | <kbd>Space</kbd> | <kbd>Space</kbd> |
+| Next Photo / Pause Animation or Slideshow | <kbd>Space</kbd> | <kbd>Space</kbd> | <kbd>Space</kbd> | <kbd>Space</kbd> |
+| Toggle 1:1 Actual Size | <kbd>Alt</kbd><kbd>I</kbd> | <kbd>1</kbd> | <kbd>Alt</kbd><kbd>I</kbd> | <kbd>Alt</kbd><kbd>I</kbd> |
 | Fit to Window | <kbd>0</kbd> | <kbd>Alt</kbd><kbd>0</kbd> | <kbd>0</kbd> | <kbd>0</kbd> |
 | Zoom In | <kbd>=</kbd> | <kbd>=</kbd> | <kbd>=</kbd> | <kbd>=</kbd> |
 | Zoom Out | <kbd>-</kbd> | <kbd>-</kbd> | <kbd>-</kbd> | <kbd>-</kbd> |
@@ -113,8 +114,9 @@ These are the same in every scheme and can't be changed:
 | Toggle Photo Rejection | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> | <kbd>Shift</kbd><kbd>X</kbd> |
 | Undo Photo Mark | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Z</kbd> |
 | Redo Photo Mark | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>Z</kbd> |
+| Move to Trash | <kbd>Delete</kbd> | <kbd>Delete</kbd> | <kbd>Delete</kbd> | <kbd>Delete</kbd> |
 
-The keys after the slideshow are new in v0.0.38. mpv Classic already uses <kbd>1</kbd> for actual size, so its ratings add <kbd>Mod</kbd>.
+On macOS, <kbd>Delete</kbd> is <kbd>⌦</kbd> (<kbd>fn</kbd><kbd>⌫</kbd>). It [doesn't ask first](/iris-website/en/guide/photos/#move-to-the-trash) and is new in v0.0.62. <kbd>Space</kbd> goes to the next photo from v0.0.60; before that it toggled actual size. Shuffle, the gallery, comparing and ratings are new in v0.0.38. mpv Classic already uses <kbd>1</kbd> for actual size, so its ratings add <kbd>Mod</kbd>.
 
 ### Files and library
 
@@ -143,6 +145,11 @@ The keys after the slideshow are new in v0.0.38. mpv Classic already uses <kbd>1
 | Decrease Interface Size | <kbd>Mod</kbd><kbd>-</kbd> | — | <kbd>Mod</kbd><kbd>-</kbd> | <kbd>Mod</kbd><kbd>-</kbd> |
 | Reset Interface Size | <kbd>Mod</kbd><kbd>0</kbd> | — | <kbd>Mod</kbd><kbd>0</kbd> | <kbd>Mod</kbd><kbd>0</kbd> |
 | Cycle Window Size | <kbd>Enter</kbd> | <kbd>Enter</kbd> | <kbd>Alt</kbd><kbd>Enter</kbd> | <kbd>Enter</kbd> |
+| Video Window · Fit Screen | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>0</kbd> |
+| Video Window · 0.5× | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd> |
+| Video Window · 1× | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>2</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>2</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>2</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>2</kbd> |
+| Video Window · 1.5× | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>3</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>3</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>3</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>3</kbd> |
+| Video Window · 2× | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>4</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>4</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>4</kbd> | <kbd>Alt</kbd><kbd>Shift</kbd><kbd>4</kbd> |
 | Toggle Always on Top | <kbd>T</kbd> | <kbd>Shift</kbd><kbd>T</kbd> | <kbd>T</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>T</kbd> |
 | Toggle Frameless Window | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>B</kbd> |
 | Media Info | <kbd>I</kbd> | <kbd>I</kbd> | <kbd>Tab</kbd> | <kbd>I</kbd> |
@@ -171,3 +178,5 @@ These are the defaults. Change them in Settings → Playback → Mouse & Gesture
 | Right-click | Menu | Menu |
 
 Double-click and middle click can also play or pause, mute, pin the window, open the command palette or open a file.
+
+Some plugins use two-finger swipes and double-click, for example to swipe to the next video. To keep plugins from using them, turn off Plugin Gestures on the same page (from v0.0.62).

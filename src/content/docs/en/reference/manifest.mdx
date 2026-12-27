@@ -1,7 +1,7 @@
 ---
 title: Manifest and permissions
-description: Every plugin.json field, its limits, and the 19 permissions.
-iris: 0.0.59
+description: Every plugin.json field, its limits, and the 27 permissions.
+iris: 0.0.62
 ---
 
 import Since from '../../../../components/Since.astro';
@@ -46,7 +46,7 @@ Every plugin package has a `plugin.json` at its root. It is strictly checked JSO
 | `version` | string | yes | Version: one line, at most 64 bytes. SemVer such as `0.1.0` is recommended |
 | `protocol` | number | yes | Always `2` |
 | `abi` | number | yes | Always `2` |
-| `api_version` <Since v="0.0.27" /> | string | yes | The lowest plugin API version the plugin needs. Must be `major.minor.patch`, at most 32 bytes. `"0.0.3"` works on v0.0.43 and later, `"0.1.0"` needs v0.0.44 and `"0.1.1"` needs v0.0.54; see [Which API version to use](/iris-website/en/plugins/overview/#which-api-version-to-use). When the field is missing or incompatible, install and loading are refused with a message saying whether the plugin or Iris needs updating. For Rust plugins it matches the `iris-plugin-sdk` version |
+| `api_version` <Since v="0.0.27" /> | string | yes | The lowest plugin API version the plugin needs. Must be `major.minor.patch`, at most 32 bytes. `"0.0.3"` works on v0.0.43 and later, `"0.1.0"` needs v0.0.44 and `"0.1.8"` needs v0.0.62; for the full list see [Which API version to use](/iris-website/en/plugins/overview/#which-api-version-to-use). When the field is missing or incompatible, install and loading are refused with a message saying whether the plugin or Iris needs updating. It isn't the same number as the `iris-plugin-sdk` version |
 | `author` | string | no | Author, at most 256 bytes |
 | `description` | string | no | Summary, at most 2048 bytes |
 | `entry` | string or `null` | yes | `"plugin.wasm"` for a Wasm plugin (no other value is allowed), `null` for a declarative plugin. When `entry` is `null`, at least one of `theme`, `preset`, `workbench` and `component_slots` must be present |
@@ -62,9 +62,14 @@ Every plugin package has a `plugin.json` at its root. It is strictly checked JSO
 | `component_slots` <Since v="0.0.43" /> | array | no | Components placed in other workbenches; see [Component slots](/iris-website/en/plugins/workbench/#component-slots). At most 16 |
 | `auto_rules` <Since v="0.0.43" /> | array | no | Rules that adjust playback automatically; see [Automation rules](#automation-rules). At most 16 |
 | `subtitle_transfer` <Since v="0.0.43" /> | object | no | How subtitles travel when they are translated; see [Subtitle translation](#subtitle-translation). Required with the `subtitle_translate` permission and not allowed without it |
+| `dock_panels` <Since v="0.0.61" /> | array | no | Panels that dock to any side of the window; see [Dockable panels](#dockable-panels). At most 4 |
+| `viewport_gestures` <Since v="0.0.62" /> | object | no | Gestures on the picture; see [Gestures on the picture](#gestures-on-the-picture) |
+| `local_files` <Since v="0.0.62" /> | array of strings | no | Files on this computer to read; see [Read local files](#read-local-files). At most 8 |
+| `dependencies` <Since v="0.0.62" /> | array | no | Companion plugins; see [Dependencies and text delivery](#dependencies-and-text-delivery). At most 8 |
+| `delivery_contracts` <Since v="0.0.62" /> | array | no | The kinds of text this plugin accepts; see [Dependencies and text delivery](#dependencies-and-text-delivery). At most 8 |
 | `url_patterns` | array of strings | no | Web page addresses a `url_resolver` plugin can handle; see [URL patterns](#url-patterns). At most 64 |
 | `sensitive_keys` | array of strings | no | Sensitive parameter names specific to the plugin (such as cookie names). The host masks their values in logs. At most 64, each 3–128 bytes, only letters, digits, `_` and `-`, deduplicated without regard to case |
-| `subscribe_events` | array of strings | no | Extra host events to receive: `media_closed`, `media_ended`, `seeked`, `workspace_changed`, `queue_changed`. Without subscribing, the plugin doesn't get them. No duplicates, at most 64 |
+| `subscribe_events` | array of strings | no | Extra host events to receive: `media_closed`, `media_ended`, `seeked`, `workspace_changed`, `queue_changed`, plus `component_use` (dynamic components) <Since v="0.0.60" />, `content` (content panels), `dock_panel` (dockable panels) and `text_area` (multi-line text) <Since v="0.0.61" />. Without subscribing, the plugin doesn't get them. No duplicates, at most 64 |
 | `settings_command_id` | string | no | Shows a Settings button on the plugin's detail page that runs this command. Must be an ID declared in `commands` |
 
 Every level of the manifest accepts only the documented fields <Since v="0.0.41" />: an unknown field or value at the top level, in `theme`, in `theme.shell` or in `preset` means the install is refused. A plugin with `"api_version": "0.0.3"` needs Iris v0.0.43 or later; see [Compatibility](/iris-website/en/plugins/overview/#compatibility).
@@ -219,7 +224,96 @@ A setting the user changes by hand stays theirs until the next media opens. When
 | `max_payload_bytes` | The most that can be sent at once, from 1 byte to 1 MiB |
 | `disclosure` | What the confirmation tells the user, at most 512 bytes |
 
-For a complete example, see [subtitle-translator](https://github.com/Alpenl/iris/tree/v0.0.59/examples/plugins/subtitle-translator).
+For a complete example, see [subtitle-translator](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/subtitle-translator).
+
+## Dockable panels
+
+<Since v="0.0.61" /> A dockable panel sits on any side of the window or opens as a window of its own. It suits notes, transcripts and anything else you read next to the video. It needs `api_version` `0.1.4`, Wasm, the `ui_dock_panel` permission and a subscription to `dock_panel`, all together.
+
+```json
+"api_version": "0.1.4",
+"entry": "plugin.wasm",
+"permissions": ["ui_dock_panel"],
+"subscribe_events": ["dock_panel", "text_area"],
+"dock_panels": [
+  { "id": "journal", "title": "Journal", "default_edge": "right" }
+]
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | Follows the ID rules; unique within the plugin |
+| `title` | yes | The panel's title: one line, at most 128 bytes |
+| `default_edge` | no | Where it docks the first time: `left`, `right`, `top` or `bottom`. Defaults to `right` |
+| `speech` | no | A transcription service, with `endpoint` and `model`. Goes together with the `transcribe_audio` permission |
+
+Users open the panel from the command palette, and the plugin can open it when the user clicks something. One window holds at most 16 panels from all plugins. Subscribe to `text_area` if the panel has multi-line text, and request `ui_text_changes` if you need the text while the user is typing.
+
+To add frames, subtitles or transcribed text to notes (`insert_video_frame`, `read_subtitle_cue`, `transcribe_audio`), the plugin also needs a dockable panel, the `text_area` subscription and `read_state`, and it can't request any network permission.
+
+For complete examples, see [notes](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/notes) and [study](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/study). The code side is in the [panel guide](https://github.com/Alpenl/iris/blob/v0.0.62/docs/PLUGIN_PANELS.md) (in Chinese). For posts, comments and similar content, use [content panels](https://github.com/Alpenl/iris/blob/v0.0.62/docs/PLUGIN_CONTENT.md) (in Chinese), which need `0.1.3`.
+
+## Gestures on the picture
+
+<Since v="0.0.62" /> While something from your source is playing, swipes and double-clicks can run your commands. This needs `api_version` `0.1.6`, Wasm, and the `media_source` and `control_playback` permissions.
+
+```json
+"viewport_gestures": {
+  "swipe_up": "next_episode",
+  "swipe_down": "prev_episode",
+  "double_click": "toggle_favorite"
+}
+```
+
+The keys are the gestures `swipe_up`, `swipe_down`, `swipe_left`, `swipe_right` and `double_click`; the values are command IDs declared in `commands`. Users can turn plugin gestures off in Settings → Playback, under Mouse & gestures.
+
+## Read local files
+
+<Since v="0.0.62" /> For reusing a sign-in that another tool on this computer already has. It needs `api_version` `0.1.5` and the `read_local_files` permission, and every file has to be named:
+
+```json
+"permissions": ["read_local_files"],
+"local_files": ["~/.demo/auth.json"]
+```
+
+- Only full paths in the user's home folder, starting with `~/`, at most 256 bytes; no folders, wildcards or `..`.
+- At most 256 KiB per file, read-only.
+- The paths are listed for the user at install, and any change in an update has to be confirmed again.
+- Add the names of secret fields in the file to `sensitive_keys` so they are masked in logs.
+
+## Dependencies and text delivery
+
+<Since v="0.0.62" /> Needs `api_version` `0.1.8`. `dependencies` says which features rely on another plugin. They are always optional: without the companion, your plugin still installs and works, minus that feature.
+
+```json
+"dependencies": [
+  {
+    "id": "vendor.notes",
+    "github_spec": "vendor/notes",
+    "min_version": "0.2.0",
+    "feature": "记到笔记",
+    "feature_en": "Save to notes",
+    "contract": { "id": "notes.append", "version": 1 }
+  }
+]
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | The companion's plugin ID. Not your own, and no duplicates |
+| `github_spec` | for community plugins | `owner/repo` without a tag. Leave it out for IDs starting with `iris.` |
+| `min_version` | yes | The lowest version, three numbers such as `0.2.0` |
+| `feature` | yes | What is missing without it, at most 120 bytes |
+| `feature_en` | no | The same in English, at most 120 bytes. Defaults to `feature` |
+| `contract` | no | Only for delivering text; `version` is 1–65535 |
+
+Users see the companions when they install your plugin and can untick them. Each one gets its own permission review.
+
+**Delivering text**: when the user clicks, call `ui::deliver_text(request_id, id, text)`. One click sends one message, at most 16 KiB of plain text. The receiver lists `"delivery_contracts": [{ "id": "notes.append", "version": 1 }]` in its manifest, handles `ReceiveText`, and answers with `ui::resolve_delivery`. The sender gets `Completed`, `Rejected`, `Failed` or `Unknown` in `DeliveryResult`. No answer within 15 seconds means `Unknown`; don't resend on your own, or the text may be written twice.
+
+**Adding to the notes in Iris**: set `id` to `iris.notes` and `min_version` to `"0.1.8"` (here it means the plugin API version), leave out `github_spec`, and use version 1 of the `notes.append` contract. Iris asks the user every time, and your plugin can't see what the notes already contain. If the user has the general notes open, the result is `Rejected`.
+
+For complete examples, see [minutes](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/minutes) (sends) and [study](https://github.com/Alpenl/iris/tree/v0.0.62/examples/plugins/study) (receives).
 
 ## Permissions
 
@@ -244,6 +338,14 @@ For a complete example, see [subtitle-translator](https://github.com/Alpenl/iris
 | `net_tcp` | Raw TCP / TLS connections | Same as above |
 | `read_chapters` <Since v="0.0.43" /> | Reading the current media's chapter list | The position and other playback state (use `read_state`) |
 | `subtitle_translate` <Since v="0.0.43" /> | Translating one subtitle track the user picked, confirmed each time | Network permissions; see [Subtitle translation](#subtitle-translation) |
+| `ui_dock_panel` <Since v="0.0.61" /> | Panels that dock or open as their own window | See [Dockable panels](#dockable-panels) |
+| `ui_text_changes` <Since v="0.0.61" /> | Getting the text of a text box while the user types | Other inputs |
+| `insert_video_frame` <Since v="0.0.61" /> | Adding the current frame to notes when the user clicks | The image data itself |
+| `read_subtitle_cue` <Since v="0.0.61" /> | Quoting the current subtitle line when the user clicks | The whole track |
+| `transcribe_audio` <Since v="0.0.61" /> | Sending a stretch of audio to the transcription service named in the manifest, once the user confirms | Any other network access |
+| `upload_selection` <Since v="0.0.61" /> | Uploading files the user picked and confirmed. Needs `net_http` and the `content` subscription | Reading other files |
+| `read_media_audio` <Since v="0.0.62" /> | Reading the current video's audio, at most 15 seconds at a time. Needs Wasm and `read_state` | Not available in privacy mode |
+| `read_local_files` <Since v="0.0.62" /> | Reading the local files listed at install | Other files; see [Read local files](#read-local-files) |
 
 Writing logs with the `Log` command needs no permission. The host limits it to 20 lines per second and redacts it like all other logs.
 

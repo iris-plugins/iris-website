@@ -1,7 +1,7 @@
 ---
 title: Getting started
 description: Open your first file, find your way around, learn a few keys, and set Iris up if you come from mpv, PotPlayer or IINA.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 If you haven't installed Iris yet, start with [Install Iris](/iris-website/en/guide/install/).
@@ -22,6 +22,7 @@ Iris recognizes these extensions:
 | Video | mp4, m4v, mkv, mov, webm, avi, ts, m2ts, flv, wmv, mpg, mpeg |
 | Audio | mp3, flac, wav, m4a, aac, ogg, opus, alac, aiff, wma |
 | Photo | jpg, jpeg, png, apng, webp, gif, heic, heif, avif, tif, tiff, bmp; dng, cr2, nef, arw, jxl (local files only) |
+| Archive | zip, cbz (from v0.0.62). Browse the photos and videos inside like a read-only folder, without unpacking |
 
 ## 2. Find your way around
 
@@ -29,7 +30,7 @@ Iris recognizes these extensions:
 
 - **The picture**: click to pause or resume, double-click for fullscreen, scroll to change the volume, right-click for the menu.
 - **The controls**: move the pointer to the bottom of the picture to see them, with the seek bar, play, volume, subtitles, audio tracks and speed. Buttons that don't fit move into More.
-- **The sidebar**: press <kbd>Tab</kbd>. Playlist shows what's playing and what's next; Browse is for finding something else. See [Sidebar](/iris-website/en/guide/sidebar/).
+- **The sidebar**: press <kbd>Tab</kbd>. Playlist shows what's playing and what's next; Files is for finding something else. See [Sidebar](/iris-website/en/guide/sidebar/).
 - **The command palette**: press <kbd>⌘</kbd><kbd>P</kbd> / <kbd>Ctrl</kbd><kbd>P</kbd> and type a few letters to find actions, recent files, themes and plugin commands.
 
 ![The command palette](../../../../assets/shots/palette-en.webp)
@@ -52,11 +53,13 @@ The full table is in [Shortcuts and mouse](/iris-website/en/guide/shortcuts/).
 
 ## 4. Make it yours
 
-Three places in Settings are worth a look first:
+Three places in Settings are worth a look first. Settings opens in its own resizable window, so you can adjust things while you watch (from v0.0.61):
 
 - **Appearance**: pick a theme, a window style and an interface size. See [Appearance and presets](/iris-website/en/guide/appearance/).
 - **Playback**: choose what happens when a file ends, and what the scroll wheel and double-click do.
 - **Shortcuts**: pick a scheme you already know, or rebind single keys.
+
+You don't need an account to play anything. Signing in is optional, and only needed to install [private plugins](/iris-website/en/guide/plugins/#my-private-plugins).
 
 The interface follows your system language. Switch between English and Chinese in Settings → General without restarting.
 
@@ -75,9 +78,19 @@ Pick the matching scheme in Settings → Shortcuts and most keys work the way yo
 - **macOS**: right-click a file in Finder, choose Get Info, set Open with to Iris, then click Change All. Do this once per format.
 - **Windows**: in Iris, open Settings → General and click Register & Open Default Apps, then choose Iris in the system's default apps. No admin rights needed.
 
+## Show video thumbnails in your folders
+
+Turn on **Enable video thumbnails** in Settings → General (from v0.0.60), and Finder and Windows File Explorer show a frame from MP4, M4V, MOV, MKV and WebM files. It's off by default and doesn't change your default player.
+
+- **macOS**: the system decides whose thumbnails to use for each format, and its own previews may come first.
+- **Windows**: you need the installed version; the portable one doesn't have this. If an older install says it isn't supported, download the new installer and install over it once. When another app already handles some formats, click **Prefer Iris thumbnails** (from v0.0.61). Turning it off or uninstalling restores the earlier setting, and leaves alone any format another app has taken over since.
+
+The system may keep showing cached icons for a while. Files with a very high bitrate, or damaged ones, may have no thumbnail.
+
 ## Next
 
 - [Play video and audio](/iris-website/en/guide/playback/)
 - [Subtitles and audio](/iris-website/en/guide/subtitles-audio/)
+- [Take notes while you watch](/iris-website/en/guide/notes/)
 - [Install plugins](/iris-website/en/guide/plugins/) for more sources and themes
 - [What each release added](/iris-website/en/guide/whats-new/)

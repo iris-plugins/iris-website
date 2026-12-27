@@ -1,13 +1,13 @@
 ---
 title: Featured plugins
 description: 'The WebDAV and composition-guide plugins that come with Iris, plus YouTube, Baidu Netdisk, Bilibili, Hongguo and the Slate theme from the iris-plugins organization: how to install them and where they appear.'
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 import Since from '../../../../components/Since.astro';
 
 :::note
-This page describes where each plugin appears in the [two-page sidebar](/iris-website/en/guide/sidebar/) of Iris v0.0.29 and later. Iris v0.0.43 changed the plugin API <Since v="0.0.43" />, so the community plugins below need at least these versions: Bilibili 0.2.4, Hongguo 0.3.2, YouTube 0.0.8, Baidu Netdisk 0.0.7 and Slate 0.1.4. These versions work on v0.0.59 as they are. If yours are older, check for updates rather than uninstalling first. See [Plugin versions and Iris versions](/iris-website/en/guide/plugins/#plugin-versions-and-iris-versions).
+This page describes where each plugin appears in the [two-page sidebar](/iris-website/en/guide/sidebar/) of Iris v0.0.29 and later. Iris v0.0.43 changed the plugin API <Since v="0.0.43" />, so the community plugins below need at least these versions: Bilibili 0.2.4, Hongguo 0.3.2, YouTube 0.0.8, Baidu Netdisk 0.0.7 and Slate 0.1.4. These versions work on v0.0.62 as they are. The Bilibili version now in the community directory needs Iris v0.0.61 or later. If yours are older, check for updates rather than uninstalling first. See [Plugin versions and Iris versions](/iris-website/en/guide/plugins/#plugin-versions-and-iris-versions).
 :::
 
 ## Included with Iris
@@ -16,8 +16,8 @@ These two plugins are installed with Iris.
 
 | Plugin | Where | What it does |
 |---|---|---|
-| WebDAV | Browse → Locations → + Add WebDAV | Plays files from NAS, Nextcloud, AList, dufs and other WebDAV storage. See [WebDAV storage](/iris-website/en/guide/sidebar/#webdav-storage) |
-| 构图辅助线 (composition guides) | Browse → Plugin Panels | Draws rule-of-thirds, golden-ratio, center-cross, cinema-frame and safe-area guides over the picture |
+| WebDAV | Files → Locations → + Add WebDAV | Plays files from NAS, Nextcloud, AList, dufs and other WebDAV storage. See [WebDAV storage](/iris-website/en/guide/sidebar/#webdav-storage) |
+| 构图辅助线 (composition guides) | Files → Plugin Panels | Draws rule-of-thirds, golden-ratio, center-cross, cinema-frame and safe-area guides over the picture |
 
 ## Plugins from the iris-plugins organization
 
@@ -25,7 +25,7 @@ You can find them in the community directory under Settings → Plugins → Disc
 
 Their interfaces are written in Chinese.
 
-| Plugin | Repository | Tabs in Browse | Buttons on the Playlist page |
+| Plugin | Repository | Tabs in Files | Buttons on the Playlist page |
 |---|---|---|---|
 | YouTube | `iris-plugins/iris-plugin-youtube` | 首页 / 趋势 / 直播 / 订阅 / 片单 / 历史 (Home, Trending, Live, Subscriptions, Playlists, History) | Skip sponsored segments on/off; reload subtitles and chapters |
 | 百度网盘 (Baidu Netdisk) | `iris-plugins/iris-plugin-baidupan` | 文件 / 视频 / 照片 / 音频 (Files, Videos, Photos, Audio) | Switch to original file; switch to 1080P transcode |
@@ -48,16 +48,25 @@ Each plugin's account and settings are behind the gear to the right of the bread
 
 ### Bilibili
 
-- Video parts and anime episodes go under Up Next on the Playlist page.
+- Video parts and anime episodes go under Auto-continue on the Playlist page.
+- A curve above the seek bar shows the most popular parts of the video <Since v="0.0.62" />.
 - To play a BV, av or ep number or a live room number directly, run the "输入 BV / av / ep / 直播间号播放…" command from the command palette.
-- The Bilibili mode (B站模式) preset in the preset menu opens Browse straight into Bilibili and plays the next item automatically.
+- The Bilibili mode (B站模式) preset in the preset menu opens Files straight into Bilibili and plays the next item automatically.
 
 ### Hongguo
 
-- A drama's episodes go under Up Next on the Playlist page, as a number grid when there are many.
-- One binge-watching preset, 红果竖屏刷剧 9:16 (portrait 9:16). While it is active, Browse opens straight into Hongguo. Portrait, landscape and always-on-top immersive layouts are chosen in the plugin's settings, and the Playlist page also has a portrait/landscape switch under the title.
+- A drama's episodes go under Auto-continue on the Playlist page, as a number grid when there are many.
+- One binge-watching preset, 红果竖屏刷剧 9:16 (portrait 9:16). While it is active, Files opens straight into Hongguo. Portrait, landscape and always-on-top immersive layouts are chosen in the plugin's settings, and the Playlist page also has a portrait/landscape switch under the title.
 - Optionally sign in by scanning a QR code with the Hongguo app to merge favorites and watch history with your account.
 
 ### Slate Minimal
 
 A cool-gray dark theme with square controls. After installing it, choose Slate 极简 in Settings → Appearance → Theme & Fonts. For floating controls to go with it, choose them separately under Window & Controls on the same page.
+
+## Plugins from other authors
+
+| Plugin | Repository | Author | What it is |
+|---|---|---|---|
+| Aurora Glass | `leesing/iris-theme-aurora-glass` | leesing | A theme, with no tabs or buttons |
+
+It's in the community directory too. These plugins are looked after by their authors, so report problems in their repositories. To add your own, see [Package and publish](/iris-website/en/plugins/publish/).

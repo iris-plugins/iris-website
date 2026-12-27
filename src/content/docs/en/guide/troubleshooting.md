@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting
 description: What to do when Iris won't open, there's no sound, the picture or interface looks wrong, or an update fails, and what to include in a report.
-iris: 0.0.59
+iris: 0.0.62
 ---
 
 ## Try these first
@@ -43,7 +43,8 @@ This is a known problem. The mpv renderer Iris uses today doesn't support some D
 
 1. Press <kbd>M</kbd> to make sure it isn't muted, and check the volume.
 2. Click the audio button on the controls and check the track and the output device.
-3. In Settings → Subtitles & Audio → Audio, set Audio Channels back to Auto Safe and Audio EQ Preset back to its default.
+3. In Settings → Subtitles & Audio → Audio, set Audio Channels to Stereo, then click Reset Processing.
+4. If you turned on Dolby / DTS Passthrough, set it back to Off (PCM). A device that can't decode Dolby or DTS stays silent.
 
 ## Subtitles don't show
 
@@ -80,7 +81,9 @@ Iris uses your system proxy, and also reads the `HTTPS_PROXY`, `HTTP_PROXY`, `AL
 
 ## A plugin doesn't work
 
-Open the plugin in Settings → Plugins → Installed:
+If the community directory won't open, update Iris to v0.0.62 or later first; older versions can't read the current directory.
+
+Otherwise, open the plugin in Settings → Plugins → Installed:
 
 - If the API is incompatible, update the plugin or update Iris.
 - If it shows Fault Suspended, the plugin failed to start twice in a row. Check for updates, then click Retry This Version.
@@ -92,6 +95,12 @@ From v0.0.53, Settings → About says which step failed, and Iris retries by its
 
 If that doesn't help, click Retry Download. If it still fails, download the installer from [GitHub Releases](https://github.com/Alpenl/iris/releases/latest) and install over the old version. Your settings and history stay. v0.0.6 and earlier can't update themselves, so install once by hand.
 
+## Send an error log
+
+From v0.0.62 you can send us recent errors directly. In Settings → General → Account & diagnostics, under Report a specific issue, click Send error log, then Copy ID, and put the ID in the issue you open.
+
+It sends up to 32 recent errors, with sensitive values removed and without the installation ID, and they are kept for 7 days. Nothing is sent unless you click.
+
 ## Report a problem
 
 If none of this helps, [open an issue on GitHub](https://github.com/Alpenl/iris/issues/new/choose) with:
@@ -99,6 +108,6 @@ If none of this helps, [open an issue on GitHub](https://github.com/Alpenl/iris/
 - your Iris version (Settings → About) and system version;
 - the steps that cause it, what you expected and what happened;
 - a screenshot of the media info panel (<kbd>I</kbd>), above all for playback problems. If the picture stutters, add one with the Stats HUD open (<kbd>Shift</kbd><kbd>I</kbd>, from v0.0.56);
-- the log. Settings → General → Data & Backup shows its location under Config & Log Paths.
+- the ID of an error log ([how to send one](#send-an-error-log)) or the log file. Settings → General → Data & Backup shows its location under Config & Log Paths.
 
 Sensitive values are removed before anything is logged, but file names may remain. Look through it before you post it.
